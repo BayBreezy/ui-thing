@@ -1,7 +1,6 @@
 ---
 title: Snippet
 description: A command the reader can copy in one click, with a package manager switch.
-label: New
 ---
 
 ::prose-show-case

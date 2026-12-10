@@ -66,8 +66,6 @@
      * @type string
      */
     neonColors?: NeonColorsProps;
-
-    [key: string]: any;
   }
 
   export const neonGradientCardStyles = tv({

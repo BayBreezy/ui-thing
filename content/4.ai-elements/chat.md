@@ -1,7 +1,6 @@
 ---
 title: Chat
 description: The thread. Message Scroller keeps your place while the reply streams.
-label: New
 ---
 
 ::prose-show-case

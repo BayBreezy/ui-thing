@@ -49,7 +49,7 @@
       </div>
 
       <Motion :variants="childVariant">
-        <UiTabs default-value="general" class="mx-auto w-full max-w-lg">
+        <UiTabs :unmount-on-hide="false" default-value="general" class="mx-auto w-full max-w-lg">
           <UiTabsList class="mx-auto mb-8 grid w-full grid-cols-3">
             <UiTabsTrigger value="general">General</UiTabsTrigger>
             <UiTabsTrigger value="billing">Billing</UiTabsTrigger>
@@ -58,7 +58,7 @@
 
           <UiTabsContent value="general">
             <section class="mx-auto">
-              <UiAccordion type="single" collapsible>
+              <UiAccordion :unmount-on-hide="false" type="single" collapsible>
                 <UiAccordionItem v-for="i in generalFaqs" :key="i.value" :value="i.value">
                   <UiAccordionHeader>
                     <UiAccordionTrigger class="hover:text-primary text-base">{{
@@ -75,7 +75,7 @@
 
           <UiTabsContent value="billing">
             <section class="mx-auto">
-              <UiAccordion type="single" collapsible>
+              <UiAccordion :unmount-on-hide="false" type="single" collapsible>
                 <UiAccordionItem v-for="i in billingFaqs" :key="i.value" :value="i.value">
                   <UiAccordionHeader>
                     <UiAccordionTrigger class="hover:text-primary text-base">{{
@@ -92,7 +92,7 @@
 
           <UiTabsContent value="technical">
             <section class="mx-auto">
-              <UiAccordion type="single" collapsible>
+              <UiAccordion :unmount-on-hide="false" type="single" collapsible>
                 <UiAccordionItem v-for="i in technicalFaqs" :key="i.value" :value="i.value">
                   <UiAccordionHeader>
                     <UiAccordionTrigger class="hover:text-primary text-base">{{

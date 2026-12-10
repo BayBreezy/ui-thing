@@ -39,7 +39,7 @@
       </UiContainer>
       <Motion as-child :variants="childVariant">
         <section class="mx-auto max-w-[768px]">
-          <UiAccordion :default-value="['item-1']" type="multiple">
+          <UiAccordion :unmount-on-hide="false" :default-value="['item-1']" type="multiple">
             <UiAccordionItem v-for="i in items" :key="i.value" :value="i.value">
               <UiAccordionHeader>
                 <UiAccordionTrigger class="hover:text-primary text-lg">{{

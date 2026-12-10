@@ -1,6 +1,7 @@
 ---
 title: Neon Gradient Card
 description: A beautiful neon card effect
+label: Updated
 ---
 
 ## Credits
@@ -88,8 +89,6 @@ Create the the `NeonGradientCard` component in the `components` directory.
      * @type string
      */
     neonColors?: NeonColorsProps;
-
-    [key: string]: any;
   }
 
   export const neonGradientCardStyles = tv({

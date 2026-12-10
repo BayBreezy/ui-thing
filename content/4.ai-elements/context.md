@@ -1,7 +1,6 @@
 ---
 title: Context
 description: How much of the context window the conversation has used.
-label: New
 ---
 
 ::prose-show-case

@@ -1,7 +1,6 @@
 ---
 title: Inline Citation
 description: A source in the sentence that opens on hover.
-label: New
 ---
 
 ::prose-show-case

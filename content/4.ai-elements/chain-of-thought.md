@@ -1,7 +1,6 @@
 ---
 title: Chain of Thought
 description: Displays a summary that expands into the steps an agent took.
-label: New
 ---
 
 ::prose-show-case

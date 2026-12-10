@@ -1,7 +1,6 @@
 ---
 title: Sources
 description: Displays the links the agent used for a reply.
-label: New
 ---
 
 ::prose-show-case

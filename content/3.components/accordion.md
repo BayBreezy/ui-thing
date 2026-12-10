@@ -1,6 +1,7 @@
 ---
 title: Accordion
 description: A vertically stacked set of interactive headings that each reveal an associated section of content.
+label: Updated
 componentApi:
   heading: API Reference
   components:
@@ -105,6 +106,16 @@ The most common way to use the accordion is by just passing an array of items to
 <!-- /automd -->
 
 ::
+
+### Closed content
+
+Closed panels are removed from the DOM, which is Reka UI's default. Anything held inside a panel, such as an uncontrolled input, is reset when the panel closes, and the text of a closed panel is not in the server-rendered HTML.
+
+Set `:unmount-on-hide="false"` to keep closed panels mounted. It works on `UiAccordion` and on a single `UiAccordionItem`.
+
+```vue
+<UiAccordion :items :unmount-on-hide="false" />
+```
 
 ### Custom styling
 

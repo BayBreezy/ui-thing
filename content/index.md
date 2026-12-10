@@ -22,8 +22,8 @@ secondaryCta:
   icon: simple-icons:github
 badge:
   label: New
-  href: /changelog/2026-10-16-trace-code-block-ai-elements
-  text: Trace, Code Block & AI Elements!
+  href: /changelog/2026-12-09-reka-ui-2-12
+  text: Reka UI 2.12, Slider Area & more!
 ---
 ::
 

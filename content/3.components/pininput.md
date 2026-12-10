@@ -1,6 +1,7 @@
 ---
 title: Pin Input
 description: A sequence of one-character alphanumeric inputs. Useful for PIN codes, verification codes, etc.
+label: Updated
 links:
   - title: Reka UI
     href: https://reka-ui.com/docs/components/pin-input.html
@@ -95,6 +96,38 @@ The complete event is emitted when the user has entered a value in all inputs.
     </UiLabel>
   </div>
 </template>
+```
+
+<!-- /automd -->
+
+::
+
+### Require every digit
+
+With `required` alone, one filled box satisfies the form. Add `require-complete` to block submission until all of them are filled.
+
+::prose-show-case
+
+:DocsPinInputRequireComplete
+
+#code
+
+<!-- automd:file src="../../app/components/content/Docs/PinInput/DocsPinInputRequireComplete.vue" code lang="vue" -->
+
+```vue [DocsPinInputRequireComplete.vue]
+<template>
+  <form class="mx-auto flex w-fit flex-col items-center gap-4" @submit.prevent="submit">
+    <UiLabel class="flex flex-col items-start gap-3">
+      <span>Verification code</span>
+      <UiPinInput name="code" :input-count="4" required require-complete />
+    </UiLabel>
+    <UiButton type="submit">Verify</UiButton>
+  </form>
+</template>
+
+<script lang="ts" setup>
+  const submit = () => useSonner.success("Code submitted");
+</script>
 ```
 
 <!-- /automd -->

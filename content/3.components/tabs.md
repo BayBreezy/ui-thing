@@ -1,6 +1,7 @@
 ---
 title: Tabs
 description: A set of layered sections of content—known as tab panels—that are displayed one at a time.
+label: Updated
 links:
   - title: Reka UI
     href: https://reka-ui.com/docs/components/tabs.html

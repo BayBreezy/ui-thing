@@ -1,7 +1,6 @@
 ---
 title: Artifact
 description: A file the agent made, shown beside the chat with actions to copy, download or close it.
-label: New
 ---
 
 ::prose-show-case

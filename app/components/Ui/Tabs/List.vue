@@ -9,7 +9,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { TabsList } from "reka-ui";
+  import { TabsList, useForwardProps } from "reka-ui";
   import type { TabsListProps } from "reka-ui";
   import { normalizeClass } from "vue";
   import type { HTMLAttributes } from "vue";
@@ -24,7 +24,7 @@
     >(),
     { pill: true }
   );
-  const forwarded = reactiveOmit(props, "class");
+  const forwarded = useForwardProps(reactiveOmit(props, "class"));
   const styles = tv({
     base: "text-muted-foreground/70 inline-flex w-fit items-center justify-center rounded-md p-0.5",
     variants: {

@@ -44,7 +44,7 @@
         <div class="grid gap-10 lg:grid-cols-2">
           <Motion :variants="childVariant" class="space-y-4">
             <h3 class="text-xl font-semibold">Frequently Asked Questions</h3>
-            <UiAccordion type="single" collapsible>
+            <UiAccordion :unmount-on-hide="false" type="single" collapsible>
               <UiAccordionItem v-for="(faq, idx) in faqs" :key="idx" :value="`item-${idx}`">
                 <UiAccordionTrigger>{{ faq.question }}</UiAccordionTrigger>
                 <UiAccordionContent>{{ faq.answer }}</UiAccordionContent>

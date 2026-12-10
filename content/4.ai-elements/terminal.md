@@ -1,7 +1,6 @@
 ---
 title: Terminal
 description: Displays a command the agent runs, with its output as it streams.
-label: New
 ---
 
 ::prose-show-case

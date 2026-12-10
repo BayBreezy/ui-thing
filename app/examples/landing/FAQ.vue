@@ -11,7 +11,7 @@
         <p class="text-muted-foreground text-lg">Everything you need to know about UI Thing</p>
       </div>
 
-      <UiAccordion type="single" collapsible class="w-full">
+      <UiAccordion :unmount-on-hide="false" type="single" collapsible class="w-full">
         <UiAccordionItem v-for="(faq, index) in faqs" :key="index" :value="`item-${index}`">
           <UiAccordionTrigger class="text-left">{{ faq.question }}</UiAccordionTrigger>
           <UiAccordionContent>

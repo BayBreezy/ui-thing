@@ -1,7 +1,6 @@
 ---
 title: Suggestion
 description: A short prompt you can send to the agent in one click.
-label: New
 ---
 
 ::prose-show-case

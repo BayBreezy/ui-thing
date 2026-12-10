@@ -12,7 +12,13 @@
         </p>
       </div>
 
-      <UiAccordion type="single" collapsible default-value="q-1" class="mt-10">
+      <UiAccordion
+        :unmount-on-hide="false"
+        type="single"
+        collapsible
+        default-value="q-1"
+        class="mt-10"
+      >
         <UiAccordionItem v-for="faq in faqs" :key="faq.id" :value="`q-${faq.id}`">
           <UiAccordionHeader>
             <UiAccordionTrigger class="text-base hover:no-underline">{{

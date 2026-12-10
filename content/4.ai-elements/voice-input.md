@@ -1,7 +1,6 @@
 ---
 title: Voice Input
 description: Dictate into the prompt field with the browser's speech recognition.
-label: New
 ---
 
 ::prose-show-case

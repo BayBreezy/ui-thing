@@ -1,7 +1,6 @@
 ---
 title: Reasoning
 description: Displays the agent's thinking as it streams.
-label: New
 ---
 
 ::prose-show-case

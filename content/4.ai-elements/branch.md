@@ -1,7 +1,6 @@
 ---
 title: Branch
 description: Step between the versions of a reply when the person regenerates it.
-label: New
 ---
 
 ::prose-show-case

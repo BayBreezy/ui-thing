@@ -1,7 +1,6 @@
 ---
 title: Subagent
 description: Displays a subagent run, with its tool calls and result.
-label: New
 ---
 
 ::prose-show-case

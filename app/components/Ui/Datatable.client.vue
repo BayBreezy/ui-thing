@@ -1,8 +1,8 @@
 <template>
   <DataTable
     ref="table"
-    :columns="columns"
-    :ajax="ajax"
+    :columns="tableColumns"
+    :ajax="tableAjax"
     :data="data"
     :class="props.class"
     :options="options"
@@ -121,6 +121,11 @@
       class: "nowrap hover order-column row-border stripe display",
     }
   );
+
+  // DataTables Vue types these two props more narrowly than DataTables' own `Config`.
+  type TableProps = InstanceType<typeof DataTable>["$props"];
+  const tableColumns = computed(() => props.columns as TableProps["columns"]);
+  const tableAjax = computed(() => props.ajax as TableProps["ajax"]);
 
   const emits = defineEmits<{ ready: [Api<T[]> | undefined] }>();
 

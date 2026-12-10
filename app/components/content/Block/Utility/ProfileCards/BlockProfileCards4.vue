@@ -47,9 +47,7 @@
                     ><Icon name="lucide:map-pin" class="size-3.5" />{{ person.location }}</span
                   >
                   <span class="flex items-center gap-1"
-                    ><Icon name="lucide:users" class="size-3.5" />{{
-                      followers(person)
-                    }}
+                    ><Icon name="lucide:users" class="size-3.5" />{{ followers(person) }}
                     followers</span
                   >
                 </p>

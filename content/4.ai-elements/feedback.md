@@ -1,7 +1,6 @@
 ---
 title: Feedback
 description: Thumbs up and down on a reply, with a short follow-up when something went wrong.
-label: New
 ---
 
 ::prose-show-case

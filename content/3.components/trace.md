@@ -1,7 +1,6 @@
 ---
 title: Trace
 description: The building block for reasoning, tool calls, sources and more.
-label: New
 links:
   - title: Collapsible
     href: /components/collapsible

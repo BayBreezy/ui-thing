@@ -1,7 +1,6 @@
 ---
 title: Model Selector
 description: Two menus. One picks the model the agent runs, the other picks how hard it thinks.
-label: New
 ---
 
 ::prose-show-case

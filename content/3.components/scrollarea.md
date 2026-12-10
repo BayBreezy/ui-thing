@@ -1,6 +1,7 @@
 ---
 title: Scroll Area
 description: Augments native scroll functionality for custom, cross-browser styling.
+label: Updated
 links:
   - title: Reka UI
     href: https://reka-ui.com/docs/components/scroll-area.html
@@ -200,6 +201,55 @@ Use the `scrollTo` method and `top` property exposed by `UiScrollArea` to scroll
       art: "https://images.unsplash.com/photo-1494337480532-3725c85fd2ab?auto=format&fit=crop&w=300&q=80",
     },
   ];
+</script>
+```
+
+<!-- /automd -->
+
+::
+
+### Virtualized list
+
+`UiScrollAreaVirtualizer` only mounts the rows in view, so long lists stay fast. Give it the items and an estimated row size. Its slot must have a single root element.
+
+::prose-show-case
+
+:DocsScrollAreaVirtualized
+
+#code
+
+<!-- automd:file src="../../app/components/content/Docs/ScrollArea/DocsScrollAreaVirtualized.vue" code lang="vue" -->
+
+```vue [DocsScrollAreaVirtualized.vue]
+<template>
+  <div class="flex flex-col items-center gap-4">
+    <UiScrollArea class="h-72 w-full max-w-xs rounded-md border">
+      <UiScrollAreaVirtualizer
+        ref="list"
+        v-slot="{ option, virtualItem }"
+        :options="items"
+        :estimate-size="36"
+        role="list"
+      >
+        <div
+          role="listitem"
+          :aria-setsize="items.length"
+          :aria-posinset="virtualItem.index + 1"
+          class="flex h-9 items-center border-b px-4 text-sm"
+        >
+          {{ option }}
+        </div>
+      </UiScrollAreaVirtualizer>
+    </UiScrollArea>
+    <UiButton variant="outline" size="sm" @click="jump">Scroll to row 5,000</UiButton>
+  </div>
+</template>
+
+<script lang="ts" setup>
+  const items = Array.from({ length: 10000 }, (_, i) => `Row ${i + 1}`);
+  const list = useTemplateRef("list");
+
+  const jump = () => list.value?.virtualizer?.scrollToIndex(4999, { align: "start" });
 </script>
 ```
 

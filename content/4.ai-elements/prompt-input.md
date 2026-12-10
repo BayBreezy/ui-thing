@@ -1,7 +1,6 @@
 ---
 title: Prompt Input
 description: A message field with attachments and a send button.
-label: New
 ---
 
 ::prose-show-case

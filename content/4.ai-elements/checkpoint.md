@@ -1,7 +1,6 @@
 ---
 title: Checkpoint
 description: Marks a point in the conversation you can return to.
-label: New
 ---
 
 ::prose-show-case

@@ -26,5 +26,5 @@
     }
   >();
 
-  const forwarded = reactiveOmit(props, "class");
+  const forwarded = useForwardProps(reactiveOmit(props, "class"));
 </script>

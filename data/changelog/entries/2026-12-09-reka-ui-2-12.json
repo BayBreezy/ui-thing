@@ -1,0 +1,29 @@
+{
+  "slug": "2026-12-09-reka-ui-2-12",
+  "date": "2026-12-09",
+  "title": "Reka UI 2.12: Slider Area, a Second Carousel and More",
+  "category": "feature",
+  "tags": [
+    "reka-ui",
+    "carousel",
+    "slider",
+    "scroll-area",
+    "checkbox",
+    "dialog",
+    "dependencies",
+    "accordion"
+  ],
+  "summary": "Two new components (Slider Area and a Reka UI carousel), a virtualized scroll area, parent checkboxes, stacked dialog styling and updated dependencies.",
+  "body": "- [**Slider Area**](/components/slider-area): a two-dimensional slider for picking a point.\n- [**Carousel (Reka UI)**](/components/carousel-reka): indicators, autoplay and native scrolling. Reka UI marks it Alpha, and the [Embla carousel](/components/carousel) is unchanged.\n- [**`UiScrollAreaVirtualizer`**](/components/scrollarea): render long lists inside a scroll area.\n- [**Parent checkbox**](/components/checkbox): `all-values` and `parent` add a select-all box to a group.\n- [**Nested dialogs**](/components/dialog): `UiDialog` and `UiAlertDialog` scale back when another dialog opens on top.\n- New examples for [Combobox `max`](/components/combobox), [PinInput `require-complete`](/components/pininput) and [Stepper `announce`](/components/stepper).\n- **Breaking, accordion**: closed `UiAccordion` panels are now removed from the DOM, which is Reka UI's default. `unmount-on-hide` was ignored before. To keep the old behaviour, set `:unmount-on-hide=\"false\"` on [the accordion](/components/accordion). The [FAQ blocks](/blocks/faq) that use it already do, as does Contact Header 7, so their answers stay in the page.\n- **Fixes**: keyboard arrows loop through `UiTabsList` again, context submenus use the right transform origin, and `UiNeonGradientCard` no longer reports missing required props in type checks.\n- **Dependencies**: Reka UI 2.12 (needs Vue 3.5.22 or later), tailwind-variants 4, ApexCharts 8 and DataTables Vue 4. ApexCharts 8 moves a few chart types, such as waterfall, violin and sunburst, to separate imports.\n",
+  "breaking": true,
+  "links": [
+    {
+      "label": "Slider Area",
+      "href": "/components/slider-area"
+    },
+    {
+      "label": "Carousel (Reka UI)",
+      "href": "/components/carousel-reka"
+    }
+  ]
+}

@@ -1,7 +1,6 @@
 ---
 title: Stack Trace
 description: Displays a failed tool call and its stack frames.
-label: New
 ---
 
 ::prose-show-case

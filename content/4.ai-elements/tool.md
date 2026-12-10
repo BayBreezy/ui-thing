@@ -1,7 +1,6 @@
 ---
 title: Tool
 description: Displays a tool call the agent makes, from input to output.
-label: New
 ---
 
 ::prose-show-case

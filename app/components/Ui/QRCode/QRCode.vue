@@ -30,8 +30,8 @@
     },
     variants: {
       size: {
-        md: { root: "p-2", qr: "size-[96px]" },
-        lg: { root: "p-3", qr: "size-[128px]" },
+        md: { root: "p-2" },
+        lg: { root: "p-3" },
       },
     },
   });

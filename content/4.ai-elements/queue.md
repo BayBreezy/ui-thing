@@ -1,7 +1,6 @@
 ---
 title: Queue
 description: Displays the agent's todo list, split into what is left and what is done.
-label: New
 ---
 
 ::prose-show-case

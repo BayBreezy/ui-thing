@@ -1,6 +1,7 @@
 ---
 title: Dialog
 description: A window overlaid on either the primary window or another dialog window, rendering the content underneath inert.
+label: Updated
 links:
   - title: Reka UI
     href: https://reka-ui.com/docs/components/dialog.html
@@ -83,6 +84,61 @@ Click :SourceCodeLink{component="Dialog"} to see the source code for this compon
     dialog.value = false;
   };
 </script>
+```
+
+<!-- /automd -->
+
+::
+
+### Nested dialogs
+
+A dialog opened from inside another one stacks on top, and the one behind scales back.
+
+::prose-show-case
+
+:DocsDialogNested
+
+#code
+
+<!-- automd:file src="../../app/components/content/Docs/Dialog/DocsDialogNested.vue" code lang="vue" -->
+
+```vue [DocsDialogNested.vue]
+<template>
+  <div class="flex justify-center">
+    <UiDialog>
+      <UiDialogTrigger as-child>
+        <UiButton variant="outline">Open project settings</UiButton>
+      </UiDialogTrigger>
+      <UiDialogContent title="Project settings" description="Rename or delete this project.">
+        <template #footer>
+          <UiDialogFooter>
+            <UiDialog>
+              <UiDialogTrigger as-child>
+                <UiButton variant="destructive">Delete project</UiButton>
+              </UiDialogTrigger>
+              <UiDialogContent
+                class="sm:max-w-sm"
+                title="Delete this project?"
+                description="The dialog behind scales back while this one is open."
+              >
+                <template #footer>
+                  <UiDialogFooter>
+                    <UiDialogClose as-child>
+                      <UiButton variant="outline">Cancel</UiButton>
+                    </UiDialogClose>
+                    <UiDialogClose as-child>
+                      <UiButton variant="destructive">Delete</UiButton>
+                    </UiDialogClose>
+                  </UiDialogFooter>
+                </template>
+              </UiDialogContent>
+            </UiDialog>
+          </UiDialogFooter>
+        </template>
+      </UiDialogContent>
+    </UiDialog>
+  </div>
+</template>
 ```
 
 <!-- /automd -->

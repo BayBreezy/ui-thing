@@ -33,7 +33,12 @@
             </div>
           </div>
 
-          <UiAccordion v-model="open" type="multiple" class="mt-4 space-y-6">
+          <UiAccordion
+            v-model="open"
+            :unmount-on-hide="false"
+            type="multiple"
+            class="mt-4 space-y-6"
+          >
             <section v-for="group in groups" :key="group.title" :aria-label="group.title">
               <h3 class="text-muted-foreground mb-1 text-sm font-semibold tracking-wide uppercase">
                 {{ group.title }}

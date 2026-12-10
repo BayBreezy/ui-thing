@@ -1,6 +1,7 @@
 ---
 title: Alert Dialog
 description: A modal dialog that interrupts the user with important content and expects a response.
+label: Updated
 links:
   - title: Reka UI
     href: https://reka-ui.com/docs/components/alert-dialog.html
@@ -65,6 +66,10 @@ Click :SourceCodeLink{component="AlertDialog"} to see the source code for this c
 <!-- /automd -->
 
 ::
+
+### Stacked dialogs
+
+An alert dialog opened from inside a dialog stacks on top, and the one behind scales back. See [nested dialogs](/components/dialog#nested-dialogs).
 
 ### Stacked Left
 

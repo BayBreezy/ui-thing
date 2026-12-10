@@ -1,6 +1,7 @@
 ---
 title: DataTable
 description: A wrapper around DataTables 3, the dependency free table library. Search, sorting, paging, export buttons, row selection, responsive child rows and more, styled with your theme.
+label: Updated
 links:
   - title: DataTables.net
     href: https://datatables.net/

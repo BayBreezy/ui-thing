@@ -1,7 +1,6 @@
 ---
 title: Task
 description: Displays the steps the agent takes, as it takes them.
-label: New
 ---
 
 ::prose-show-case

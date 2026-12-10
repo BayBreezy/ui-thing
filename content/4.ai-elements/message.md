@@ -1,7 +1,6 @@
 ---
 title: Message
 description: One turn. The person's message, and the agent's reply with its actions.
-label: New
 ---
 
 ::prose-show-case

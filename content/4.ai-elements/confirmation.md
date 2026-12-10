@@ -1,7 +1,6 @@
 ---
 title: Confirmation
 description: Asks for approval before a tool runs.
-label: New
 ---
 
 ::prose-show-case

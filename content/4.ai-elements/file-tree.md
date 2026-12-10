@@ -1,7 +1,6 @@
 ---
 title: File Tree
 description: The files the agent changed, as a folder tree.
-label: New
 ---
 
 ::prose-show-case

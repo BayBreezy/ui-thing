@@ -18,6 +18,10 @@ Click :SourceCodeLink{component="Carousel"} to see the source code for this comp
 
 The carousel component is built using the [Embla Carousel](https://www.embla-carousel.com/){target="\_blank"} library.
 
+::prose-callout
+Looking for built-in indicators and an autoplay toggle? There is also a [Reka UI version of the carousel](/components/carousel-reka).
+::
+
 ## Installation
 
 :prose-pm-x{command="ui-thing@latest add carousel"}

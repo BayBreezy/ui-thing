@@ -1,7 +1,6 @@
 ---
 title: Code Block
 description: Displays code, terminal output and diffs with a header, line numbers, syntax highlighting and a copy button.
-label: New
 links:
   - title: Shiki
     href: https://shiki.style

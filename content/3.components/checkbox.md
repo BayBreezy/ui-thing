@@ -1,6 +1,7 @@
 ---
 title: Checkbox
 description: A control that allows the user to toggle between checked and not checked.
+label: Updated
 links:
   - title: Reka UI
     href: https://reka-ui.com/docs/components/checkbox.html
@@ -19,6 +20,48 @@ Click :SourceCodeLink{component="Checkbox"} to see the source code for this comp
 :prose-pm-x{command="ui-thing@latest add checkbox"}
 
 ## Usage
+
+### Parent checkbox
+
+Give `UiCheckboxGroup` an `all-values` list and add `parent` to one checkbox. It checks or clears the whole group, and shows an indeterminate state when only some are checked.
+
+::prose-show-case
+
+:DocsCheckboxParent
+
+#code
+
+<!-- automd:file src="../../app/components/content/Docs/Checkbox/DocsCheckboxParent.vue" code lang="vue" -->
+
+```vue [DocsCheckboxParent.vue]
+<template>
+  <UiCheckboxGroup
+    v-model="selected"
+    :all-values="fruits"
+    orientation="vertical"
+    class="mx-auto w-fit space-y-2"
+  >
+    <div class="flex items-center gap-2">
+      <UiCheckbox :id="`${id}-all`" parent />
+      <UiLabel :for="`${id}-all`">All fruits</UiLabel>
+    </div>
+    <div v-for="fruit in fruits" :key="fruit" class="flex items-center gap-2 pl-6">
+      <UiCheckbox :id="`${id}-${fruit}`" :value="fruit" />
+      <UiLabel :for="`${id}-${fruit}`">{{ fruit }}</UiLabel>
+    </div>
+  </UiCheckboxGroup>
+</template>
+
+<script setup lang="ts">
+  const id = useId();
+  const fruits = ["Apple", "Banana", "Orange"];
+  const selected = ref<string[]>(["Banana"]);
+</script>
+```
+
+<!-- /automd -->
+
+::
 
 ### Selection limit
 

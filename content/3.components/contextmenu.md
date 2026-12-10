@@ -1,6 +1,7 @@
 ---
 title: Context Menu
 description: Displays a menu located at the pointer, triggered by a right-click or a long-press.
+label: Updated
 links:
   - title: Reka UI
     href: https://reka-ui.com/docs/components/context-menu.html

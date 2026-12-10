@@ -1,7 +1,6 @@
 ---
 title: Plan
 description: Displays the steps the agent plans to take, and how far it has got.
-label: New
 ---
 
 ::prose-show-case

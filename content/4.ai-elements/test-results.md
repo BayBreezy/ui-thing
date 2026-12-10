@@ -1,7 +1,6 @@
 ---
 title: Test Results
 description: Displays a test run by the agent, with its suites and failures.
-label: New
 ---
 
 ::prose-show-case

@@ -134,7 +134,7 @@
     maybe: "Maybe",
     declined: "Declined",
   };
-  const statusColor: Record<Status, string> = { going: "green", maybe: "amber", declined: "red" };
+  const statusColor = { going: "green", maybe: "amber", declined: "red" } as const;
 
   const people = ref<Person[]>(props.attendees.map((person) => ({ ...person })));
   const tab = ref("all");
