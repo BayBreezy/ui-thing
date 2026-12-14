@@ -23,11 +23,11 @@
             </slot>
             <slot :item="item" :is-not-last-item="isNotLastItem" :index="i" name="link">
               <NuxtLink
-                v-if="item.label"
-                :to="!item?.disabled ? item.link : ''"
+                v-if="item.label && item.link && !item.disabled"
+                :to="item.link"
                 data-slot="breadcrumb-label"
                 :class="[
-                  item.link && !item.disabled && 'underline-offset-2 group-hover:underline',
+                  'underline-offset-2 group-hover:underline',
                   isNotLastItem(i)
                     ? 'text-muted-foreground group-hover:text-foreground'
                     : 'text-primary font-medium',
@@ -35,6 +35,20 @@
                 class="text-foreground text-sm transition-colors"
                 @click="item?.click?.()"
                 >{{ item.label }}</NuxtLink
+              >
+              <!-- Nowhere to go: a span, so there is no empty link for Nuxt to prefetch. -->
+              <span
+                v-else-if="item.label"
+                data-slot="breadcrumb-label"
+                :class="[
+                  isNotLastItem(i)
+                    ? 'text-muted-foreground group-hover:text-foreground'
+                    : 'text-primary font-medium',
+                ]"
+                class="text-foreground text-sm transition-colors"
+                :aria-current="isNotLastItem(i) ? undefined : 'page'"
+                @click="item?.click?.()"
+                >{{ item.label }}</span
               >
             </slot>
           </div>

@@ -33,7 +33,7 @@
         <slot name="footer" />
       </slot>
       <slot name="close">
-        <UiSheetClose :icon="icon" />
+        <UiSheetX :icon="icon" />
       </slot>
     </DialogContent>
   </UiSheetPortal>

@@ -14,6 +14,7 @@
     "
     :disabled="disabled || loading"
     v-bind="forwarded"
+    :type="isLink ? undefined : props.type"
   >
     <slot name="iconLeft">
       <div
@@ -196,6 +197,11 @@
     return "button";
   });
 
+  /** `type` belongs to buttons. On an anchor it means a MIME type, so it is left off links. */
+  const isLink = computed(() =>
+    props.as ? props.as === "a" : Boolean(props.href || props.to || props.target)
+  );
+
   const forwarded = useForwardProps(
     reactiveOmit(
       props,
@@ -210,7 +216,8 @@
       "disabled",
       "loadingIcon",
       "effect",
-      "skeuomorphic"
+      "skeuomorphic",
+      "type"
     )
   );
 </script>

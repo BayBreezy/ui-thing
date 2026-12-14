@@ -10,7 +10,7 @@
 </template>
 
 <script lang="ts">
-  import { AccordionItem } from "reka-ui";
+  import { AccordionItem, useForwardProps } from "reka-ui";
   import type { AccordionItemProps } from "reka-ui";
   import { normalizeClass } from "vue";
   import type { HTMLAttributes } from "vue";

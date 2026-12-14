@@ -2,6 +2,7 @@
   <div :class="styles({ class: normalizeClass(props.class) || undefined })">
     <UiCheckbox
       :id="inputId"
+      :aria-invalid="!!errorMessage"
       v-bind="$attrs"
       :icon="icon"
       :value="value"
