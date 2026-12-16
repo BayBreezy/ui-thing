@@ -19,7 +19,12 @@
 
   import { useCommand } from "./Command.vue";
 
-  const props = defineProps<PrimitiveProps & { class?: HTMLAttributes["class"] }>();
+  const props = defineProps<
+    PrimitiveProps & {
+      /** Extra classes for the root element, merged with the built-in styles. */
+      class?: HTMLAttributes["class"];
+    }
+  >();
 
   const forwarded = reactiveOmit(props, "class");
 
@@ -29,4 +34,9 @@
   const styles = tv({
     base: "py-6 text-center text-sm",
   });
+
+  defineSlots<{
+    /** Shown when the search has no results. */
+    default?: () => any;
+  }>();
 </script>

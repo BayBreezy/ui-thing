@@ -27,4 +27,9 @@
   const styles = tv({
     base: "bg-muted text-muted-foreground flex size-full items-center justify-center rounded-full text-sm group-data-[size=sm]/avatar:text-xs",
   });
+
+  defineSlots<{
+    /** Replaces the `fallback` text. */
+    default?: () => any;
+  }>();
 </script>

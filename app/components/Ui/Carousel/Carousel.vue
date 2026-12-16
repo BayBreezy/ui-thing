@@ -19,11 +19,24 @@
   </div>
 </template>
 
-<script setup lang="ts">
+<script lang="ts">
   import { normalizeClass } from "vue";
 
-  import type { CarouselEmits, CarouselProps, WithClassAsProps } from "~/composables/useCarousel";
+  import type {
+    CarouselApi,
+    CarouselEmits,
+    CarouselProps,
+    WithClassAsProps,
+  } from "~/composables/useCarousel";
 
+  /**
+   * Embla carousel. Compose `UiCarouselContent` with `UiCarouselItem`s, plus `UiCarouselPrevious`
+   * and `UiCarouselNext`.
+   */
+  export default {};
+</script>
+
+<script setup lang="ts">
   const styles = tv({
     base: "focus-visible:ring-border relative focus-visible:ring-1 focus-visible:outline-none",
   });
@@ -67,4 +80,17 @@
       scrollNext();
     }
   }
+
+  defineSlots<{
+    /** Content, items and controls. */
+    default?: (props: {
+      canScrollNext: boolean;
+      canScrollPrev: boolean;
+      carouselApi: CarouselApi | undefined;
+      carouselRef: HTMLElement | undefined;
+      orientation: "horizontal" | "vertical" | undefined;
+      scrollNext: () => void;
+      scrollPrev: () => void;
+    }) => any;
+  }>();
 </script>

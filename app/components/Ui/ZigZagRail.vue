@@ -43,6 +43,12 @@
         "bg-primary absolute w-full transition-[top,height] duration-200 ease-out motion-reduce:transition-none",
     },
   });
+
+  /**
+   * Draws a zig zag progress rail beside a list, following the depth and active state of the
+   * elements matched by `selector`.
+   */
+  export default {};
 </script>
 
 <script setup lang="ts">
@@ -216,4 +222,9 @@
   useEventListener(window, "resize", rafMeasure);
 
   defineExpose({ measure });
+
+  defineSlots<{
+    /** The list. */
+    default?: () => any;
+  }>();
 </script>

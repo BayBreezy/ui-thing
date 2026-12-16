@@ -27,4 +27,9 @@
   const styles = tv({
     base: "text-muted-foreground *:[a]:hover:text-foreground text-sm text-balance md:text-pretty *:[a]:underline *:[a]:underline-offset-3",
   });
+
+  defineSlots<{
+    /** Replaces the `description` text. */
+    default?: () => any;
+  }>();
 </script>

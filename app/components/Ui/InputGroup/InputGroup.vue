@@ -30,6 +30,12 @@
       "has-[[data-slot][aria-invalid=true]]:border-destructive has-[[data-slot][aria-invalid=true]]:ring-destructive/20 dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40",
     ],
   });
+
+  /**
+   * Input with addons. Compose `UiInputGroupInput` or `UiInputGroupTextarea` with
+   * `UiInputGroupAddon`.
+   */
+  export default {};
 </script>
 
 <script lang="ts" setup>
@@ -39,4 +45,9 @@
       class?: HTMLAttributes["class"];
     }
   >();
+
+  defineSlots<{
+    /** The control and its addons. */
+    default?: () => any;
+  }>();
 </script>

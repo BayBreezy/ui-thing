@@ -15,12 +15,20 @@
   </PinInputRoot>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
   import { PinInputRoot, useForwardPropsEmits } from "reka-ui";
   import type { PinInputRootEmits, PinInputRootProps } from "reka-ui";
   import { normalizeClass } from "vue";
   import type { HTMLAttributes } from "vue";
 
+  /**
+   * One time code input. `<UiPinInput v-model="code" :input-count="6" />` renders the boxes. With
+   * `type="number"` the values are numbers, so check completeness with `code.length`.
+   */
+  export default {};
+</script>
+
+<script lang="ts" setup>
   const props = withDefaults(
     defineProps<
       PinInputRootProps & {
@@ -48,4 +56,9 @@
   const styles = tv({
     base: "flex items-center gap-2",
   });
+
+  defineSlots<{
+    /** Replaces the boxes and separators. */
+    default?: () => any;
+  }>();
 </script>

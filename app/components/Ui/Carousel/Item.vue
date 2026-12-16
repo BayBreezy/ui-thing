@@ -48,4 +48,9 @@
     if (!props.grabCursor) return "";
     return isGrabbing.value ? "cursor-grabbing" : "cursor-grab";
   });
+
+  defineSlots<{
+    /** Content of one slide. */
+    default?: () => any;
+  }>();
 </script>

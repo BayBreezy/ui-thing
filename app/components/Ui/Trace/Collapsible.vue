@@ -23,6 +23,9 @@
     /** Custom class(es) to add to the collapsible. */
     class?: HTMLAttributes["class"];
   };
+
+  /** Expandable trace row. Compose `UiTraceCollapsibleTrigger` and `UiTraceCollapsibleContent`. */
+  export default {};
 </script>
 
 <script lang="ts" setup>

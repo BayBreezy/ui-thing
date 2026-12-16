@@ -34,4 +34,9 @@
   }>();
 
   const { toggleSidebar } = useSidebar();
+
+  defineSlots<{
+    /** Usually empty. */
+    default?: () => any;
+  }>();
 </script>

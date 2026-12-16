@@ -32,4 +32,9 @@
   >();
 
   const forwarded = useForwardProps(reactiveOmit(props, "class", "icon", "variant", "size"));
+
+  defineSlots<{
+    /** Replaces the icon. */
+    default?: () => any;
+  }>();
 </script>

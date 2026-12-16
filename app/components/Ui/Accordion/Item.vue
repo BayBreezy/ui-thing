@@ -16,6 +16,9 @@
   import type { HTMLAttributes } from "vue";
 
   export const accordionItemStyle = tv({ base: "border-b last:border-b-0" });
+
+  /** One section of `UiAccordion`. Needs a unique `value`. */
+  export default {};
 </script>
 
 <script setup lang="ts">
@@ -27,4 +30,9 @@
   >();
 
   const forwarded = useForwardProps(reactiveOmit(props, "class"));
+
+  defineSlots<{
+    /** The trigger (inside `UiAccordionHeader`) and the content of the section. */
+    default?: (props: { open: boolean }) => any;
+  }>();
 </script>

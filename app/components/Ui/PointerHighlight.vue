@@ -55,11 +55,16 @@
   </div>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
   import { motion } from "motion-v";
   import { normalizeClass } from "vue";
   import type { HTMLAttributes } from "vue";
 
+  /** Draws a rectangle and pointer around its content. */
+  export default {};
+</script>
+
+<script lang="ts" setup>
   const props = defineProps<{
     /** Custom class(es) for the outer container. */
     containerClass?: HTMLAttributes["class"];
@@ -79,4 +84,9 @@
   const rectangleStyles = tv({ base: "border-muted-foreground/50 absolute inset-0 border" });
 
   const pointerStyles = tv({ base: "size-5 text-blue-500" });
+
+  defineSlots<{
+    /** Text or element to highlight. */
+    default?: () => any;
+  }>();
 </script>

@@ -22,10 +22,21 @@
   export const descriptionListDetailsStyles = tv({
     base: "grid grid-cols-1 text-sm/6 sm:grid-cols-2",
   });
+
+  /**
+   * List of terms and values (`<dl>`). Compose `UiDescriptionListTerm` and
+   * `UiDescriptionListDetails`.
+   */
+  export default {};
 </script>
 
 <script lang="ts" setup>
   const props = withDefaults(defineProps<DescriptionDetailsProps>(), {
     as: "dl",
   });
+
+  defineSlots<{
+    /** Terms and details. */
+    default?: () => any;
+  }>();
 </script>

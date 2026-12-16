@@ -9,4 +9,9 @@
   import type { ComboboxEmptyProps } from "reka-ui";
 
   const props = defineProps<ComboboxEmptyProps>();
+
+  defineSlots<{
+    /** Shown when nothing matches. */
+    default?: () => any;
+  }>();
 </script>

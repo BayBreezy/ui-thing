@@ -9,4 +9,9 @@
   import type { DialogCloseProps } from "reka-ui";
 
   const props = defineProps<DialogCloseProps>();
+
+  defineSlots<{
+    /** Element that closes the dialog. Pass `as-child` when it is your own button. */
+    default?: () => any;
+  }>();
 </script>

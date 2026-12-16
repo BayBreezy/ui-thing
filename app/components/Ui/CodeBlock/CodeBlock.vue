@@ -82,6 +82,12 @@
     /** Custom class(es) to add to the block. */
     class?: HTMLAttributes["class"];
   };
+
+  /**
+   * Highlighted code. Pass `code` and `language` to `UiCodeBlock` and add `UiCodeBlockContent`;
+   * header, title and action buttons are optional.
+   */
+  export default {};
 </script>
 
 <script lang="ts" setup>
@@ -97,6 +103,7 @@
   const expanded = defineModel<boolean>("expanded", { default: false });
 
   defineSlots<{
+    /** Header, content and footer of the code block. */
     default(props: { wrap: boolean; expanded: boolean; copyValue: string | undefined }): any;
   }>();
 

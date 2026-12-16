@@ -9,12 +9,17 @@
   </Primitive>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
   import { Primitive } from "reka-ui";
   import type { PrimitiveProps } from "reka-ui";
   import { normalizeClass } from "vue";
   import type { HTMLAttributes } from "vue";
 
+  /** Page width container with horizontal padding. */
+  export default {};
+</script>
+
+<script lang="ts" setup>
   const props = withDefaults(
     defineProps<
       PrimitiveProps & {
@@ -43,4 +48,9 @@
       constrained: false,
     },
   });
+
+  defineSlots<{
+    /** Page content. */
+    default?: () => any;
+  }>();
 </script>

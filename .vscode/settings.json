@@ -8,6 +8,7 @@
   },
   "editor.defaultFormatter": "oxc.oxc-vscode",
   "editor.formatOnSave": true,
+  "vue.hover.rich": true,
   "tailwindCSS.classFunctions": ["tv", "tw"],
   "mdc.enableFormatting": true,
   "[mdc]": {

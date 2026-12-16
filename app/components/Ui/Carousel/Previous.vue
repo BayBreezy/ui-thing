@@ -69,4 +69,9 @@
       },
     },
   });
+
+  defineSlots<{
+    /** Replaces the icon and screen reader text. */
+    default?: () => any;
+  }>();
 </script>

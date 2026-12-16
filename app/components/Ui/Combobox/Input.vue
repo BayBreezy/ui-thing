@@ -30,4 +30,9 @@
   const styles = tv({
     base: "selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground size-full min-w-0 grow rounded bg-transparent focus-visible:outline-none disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm",
   });
+
+  defineSlots<{
+    /** Not rendered visibly; usually empty. */
+    default?: () => any;
+  }>();
 </script>

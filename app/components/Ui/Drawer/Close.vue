@@ -9,4 +9,9 @@
   import type { DrawerCloseProps } from "reka-ui";
 
   const props = defineProps<DrawerCloseProps>();
+
+  defineSlots<{
+    /** Element that closes the drawer. */
+    default?: () => any;
+  }>();
 </script>

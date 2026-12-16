@@ -26,4 +26,9 @@
       class?: HTMLAttributes["class"];
     }
   >();
+
+  defineSlots<{
+    /** Icon button next to the group label. */
+    default?: () => any;
+  }>();
 </script>

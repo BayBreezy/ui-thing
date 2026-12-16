@@ -80,4 +80,9 @@
     if (props.direction === "start") scrollToStart({ behavior: props.behavior });
     else scrollToEnd({ behavior: props.behavior });
   }
+
+  defineSlots<{
+    /** Replaces the icon and screen reader text. */
+    default?: () => any;
+  }>();
 </script>

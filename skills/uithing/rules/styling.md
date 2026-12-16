@@ -79,7 +79,7 @@ Do not use `class` to fight a component's design. If you are overriding colors, 
 <UiBadge variant="soft" color="green" shape="pill">Active</UiBadge>
 ```
 
-`UiButton` variants: `default`, `secondary`, `outline`, `ghost`, `link`, `destructive`, `gradient`, `shine`, `underline`. Sizes: `xs`, `sm`, default, `lg`, `icon-xs`, `icon-sm`, `icon`, `icon-lg`. Use **one** `default` button per view as the primary action; secondary actions are `outline` or `ghost`.
+`UiButton` variants: `default`, `secondary`, `outline`, `ghost`, `link`, `destructive`, `gradient`. Animations are a separate `effect` prop (`expandIcon`, `ringHover`, `shine`, `shineHover`, `gooeyRight`, `gooeyLeft`, `underline`, `hoverUnderline`, `gradientSlideShow`). Sizes: `xs`, `sm`, default, `lg`, `icon-xs`, `icon-sm`, `icon`, `icon-lg`. Use **one** `default` button per view as the primary action; secondary actions are `outline` or `ghost`.
 
 ---
 

@@ -28,4 +28,9 @@
   const styles = tv({
     base: "flex items-center px-6 [.border-t]:pt-6",
   });
+
+  defineSlots<{
+    /** Actions or notes at the bottom. */
+    default?: () => any;
+  }>();
 </script>

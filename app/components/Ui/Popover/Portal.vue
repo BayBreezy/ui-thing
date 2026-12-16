@@ -10,4 +10,9 @@
 
   const props = defineProps<PopoverPortalProps>();
   const forwarded = useForwardProps(props);
+
+  defineSlots<{
+    /** Content to render in the portal. */
+    default?: () => any;
+  }>();
 </script>

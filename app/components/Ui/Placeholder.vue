@@ -42,6 +42,9 @@
       svg: "stroke-foreground/10 absolute inset-0 size-full",
     },
   });
+
+  /** Hatched box that stands in for content during layout work. */
+  export default {};
 </script>
 
 <script lang="ts" setup>
@@ -51,4 +54,9 @@
       class?: HTMLAttributes["class"];
     }
   >();
+
+  defineSlots<{
+    /** Content on top of the pattern. */
+    default?: () => any;
+  }>();
 </script>

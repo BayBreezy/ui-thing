@@ -30,4 +30,9 @@
     as: "div",
   });
   const forwarded = useForwardProps(reactiveOmit(props, ["class"]));
+
+  defineSlots<{
+    /** Action buttons. */
+    default?: () => any;
+  }>();
 </script>

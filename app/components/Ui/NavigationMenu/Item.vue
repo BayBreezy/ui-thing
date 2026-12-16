@@ -18,7 +18,13 @@
 
   const props = defineProps<
     NavigationMenuItemProps & {
+      /** Extra classes for the root element, merged with the built-in styles. */
       class?: HTMLAttributes["class"];
     }
   >();
+
+  defineSlots<{
+    /** A trigger with content, or a link. */
+    default?: () => any;
+  }>();
 </script>

@@ -35,4 +35,9 @@
   const styles = tv({
     base: "inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-full p-0.5 opacity-70 transition outline-none hover:bg-current/15 hover:opacity-100 focus-visible:ring-2 focus-visible:ring-current/50 data-disabled:pointer-events-none data-disabled:opacity-40",
   });
+
+  defineSlots<{
+    /** Replaces the icon. */
+    default?: () => any;
+  }>();
 </script>

@@ -20,7 +20,9 @@
   const props = withDefaults(
     defineProps<
       MenubarArrowProps & {
+        /** Extra classes for the root element, merged with the built-in styles. */
         class?: HTMLAttributes["class"];
+        /** Whether to render the panel with a translucent surface. */
         translucent?: boolean;
       }
     >(),

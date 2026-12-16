@@ -9,4 +9,9 @@
   import type { EditableSubmitTriggerProps } from "reka-ui";
 
   const props = defineProps<EditableSubmitTriggerProps>();
+
+  defineSlots<{
+    /** Button that saves the edit. */
+    default?: () => any;
+  }>();
 </script>

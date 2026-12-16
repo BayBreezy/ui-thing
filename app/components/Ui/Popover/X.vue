@@ -20,8 +20,11 @@
   const props = withDefaults(
     defineProps<
       PopoverCloseProps & {
+        /** Extra classes for the root element, merged with the built-in styles. */
         class?: HTMLAttributes["class"];
+        /** Icon of the close button. */
         icon?: string;
+        /** Screen reader text. */
         srText?: string;
       }
     >(),
@@ -35,4 +38,9 @@
   const styles = tv({
     base: "ring-offset-background focus:ring-ring data-[state=open]:bg-accent data-[state=open]:text-muted-foreground absolute top-4 right-4 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-none disabled:pointer-events-none",
   });
+
+  defineSlots<{
+    /** Replaces the icon and screen reader text. */
+    default?: () => any;
+  }>();
 </script>

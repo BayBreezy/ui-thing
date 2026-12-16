@@ -19,10 +19,18 @@
   </div>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
   import { normalizeClass } from "vue";
   import type { HTMLAttributes } from "vue";
 
+  /**
+   * Dot or count pinned to the corner of its content: `<UiChip text="3"><Icon name="lucide:bell"
+   * /></UiChip>`
+   */
+  export default {};
+</script>
+
+<script lang="ts" setup>
   defineOptions({ inheritAttrs: false });
   const props = withDefaults(
     defineProps<{
@@ -70,7 +78,7 @@
     { show: true, color: "bg-primary", inset: false }
   );
 
-  const localModel = defineModel<boolean>("show", { default: true });
+  const localModel = defineModel<boolean>("show", { default: true }); // eslint-disable-line vue/no-dupe-keys
 
   const styles = tv({
     base: "text-foreground ring-background absolute flex items-center justify-center rounded-full font-medium whitespace-nowrap ring-2",
@@ -125,4 +133,11 @@
       },
     ],
   });
+
+  defineSlots<{
+    /** Element the chip is attached to. */
+    default?: () => any;
+    /** Replaces the `text` inside the chip. */
+    content?: () => any;
+  }>();
 </script>

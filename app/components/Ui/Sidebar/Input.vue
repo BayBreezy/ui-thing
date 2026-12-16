@@ -23,5 +23,11 @@
     class?: HTMLAttributes["class"];
   }>();
 
+  /** Value of the input. Bind with `v-model`. */
   const model = defineModel<any>();
+
+  defineSlots<{
+    /** Not rendered; leave empty. */
+    default?: () => any;
+  }>();
 </script>

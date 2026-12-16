@@ -59,9 +59,17 @@
   </div>
 </template>
 
-<script setup lang="ts">
+<script lang="ts">
   import { Motion } from "motion-v";
 
+  /**
+   * Row of avatars that show an animated name card on hover. Pass `items` with `title`, `image` and
+   * optional `description`.
+   */
+  export default {};
+</script>
+
+<script setup lang="ts">
   interface Item {
     /**
      * Unique identifier for the item.
@@ -78,6 +86,7 @@
   }
 
   const props = defineProps<{
+    /** People to show, one avatar each. */
     items: Item[];
   }>();
 

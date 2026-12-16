@@ -83,6 +83,9 @@
       open: () => loadPdfMake().then((lib) => lib.createPdf(doc).open()),
     }),
   });
+
+  /** DataTables.net table, client only. Pass `columns` with `data` or `ajax`, plus `options`. */
+  export default {};
 </script>
 
 <script lang="ts" setup generic="T extends Record<string, any>">
@@ -127,7 +130,10 @@
   const tableColumns = computed(() => props.columns as TableProps["columns"]);
   const tableAjax = computed(() => props.ajax as TableProps["ajax"]);
 
-  const emits = defineEmits<{ ready: [Api<T[]> | undefined] }>();
+  const emits = defineEmits<{
+    /** Fired once with the DataTables API instance. */
+    ready: [Api<T[]> | undefined];
+  }>();
 
   onMounted(() => {
     nextTick(() => {
@@ -141,6 +147,11 @@
     /** The DataTable instance's DataTables API. */
     dt: computed(() => table.value?.dt),
   });
+
+  defineSlots<{
+    /** Cell templates, named by the `name` given to the column's `render`. */
+    [name: string]: ((props: any) => any) | undefined;
+  }>();
 </script>
 
 <style>

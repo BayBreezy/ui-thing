@@ -28,4 +28,9 @@
   const props = withDefaults(defineProps<ItemFooterProps>(), {});
 
   const forwarded = reactiveOmit(props, ["class"]);
+
+  defineSlots<{
+    /** Content under the item. */
+    default?: () => any;
+  }>();
 </script>

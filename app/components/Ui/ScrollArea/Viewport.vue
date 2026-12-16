@@ -24,4 +24,9 @@
   const styles = tv({
     base: "focus-visible:ring-ring/50 size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:outline-1",
   });
+
+  defineSlots<{
+    /** Scrolled content. */
+    default?: () => any;
+  }>();
 </script>

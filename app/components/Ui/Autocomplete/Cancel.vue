@@ -9,4 +9,9 @@
   import type { ComboboxCancelProps } from "reka-ui";
 
   const props = defineProps<ComboboxCancelProps>();
+
+  defineSlots<{
+    /** Content of the clear button. */
+    default?: () => any;
+  }>();
 </script>

@@ -44,6 +44,13 @@
   import type { NuxtLinkProps } from "#app/components";
   import { badgeColorClasses } from "~/utils/badge-colors";
   import type { BadgeColor } from "~/utils/badge-colors";
+
+  /**
+   * Small status label. The text goes in the default slot: `<UiBadge variant="soft"
+   * color="green">Active</UiBadge>`. `color` applies to the `soft`, `solid`, `modern` and `outline`
+   * variants. Renders a link with `to`/`href`, a button with `onClick`.
+   */
+  export default {};
 </script>
 
 <script lang="ts" setup>
@@ -179,4 +186,13 @@
         lg: { dot: "size-2", avatar: "size-5" },
       })[props.size ?? "sm"]
   );
+
+  defineSlots<{
+    /** Replaces the dot, avatar or icon before the text. */
+    leading?: () => any;
+    /** The badge text. */
+    default?: () => any;
+    /** Replaces the icon after the text. */
+    trailing?: () => any;
+  }>();
 </script>

@@ -8,12 +8,17 @@
   </Primitive>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
   import { Primitive } from "reka-ui";
   import type { PrimitiveProps } from "reka-ui";
   import { normalizeClass } from "vue";
   import type { HTMLAttributes } from "vue";
 
+  /** Pulsing placeholder. Size it with `class`. */
+  export default {};
+</script>
+
+<script lang="ts" setup>
   const styles = tv({
     base: "bg-muted animate-pulse rounded-md",
     variants: {
@@ -36,4 +41,9 @@
   );
 
   const forwarded = reactiveOmit(props, "class", "loading");
+
+  defineSlots<{
+    /** Content the placeholder takes its size from. */
+    default?: () => any;
+  }>();
 </script>

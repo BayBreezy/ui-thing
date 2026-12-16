@@ -26,4 +26,9 @@
       "group/avatar-group *:data-[slot=avatar]:ring-background flex -space-x-2 *:data-[slot=avatar]:ring-2",
     ],
   });
+
+  defineSlots<{
+    /** `UiAvatar`s to overlap. */
+    default?: () => any;
+  }>();
 </script>

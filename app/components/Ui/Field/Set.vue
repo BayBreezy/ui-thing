@@ -34,4 +34,9 @@
       as: "fieldset",
     }
   );
+
+  defineSlots<{
+    /** Legend and fields. */
+    default?: () => any;
+  }>();
 </script>

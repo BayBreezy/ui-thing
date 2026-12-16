@@ -30,4 +30,9 @@
   });
 
   const forwarded = reactiveOmit(props, ["class"]);
+
+  defineSlots<{
+    /** Text of the marker. */
+    default?: () => any;
+  }>();
 </script>

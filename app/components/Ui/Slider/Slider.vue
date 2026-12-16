@@ -42,17 +42,26 @@
   </SliderRoot>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
   import { SliderRoot, useForwardPropsEmits } from "reka-ui";
   import type { SliderRootEmits, SliderRootProps } from "reka-ui";
   import { normalizeClass } from "vue";
   import type { HTMLAttributes } from "vue";
 
+  /**
+   * Slider with one thumb per value. `modelValue` is always an ARRAY: `<UiSlider v-model="volume"
+   * />` with `volume = ref([50])`.
+   */
+  export default {};
+</script>
+
+<script lang="ts" setup>
   const props = withDefaults(
     defineProps<
       SliderRootProps & {
         /** Custom class(es) to add to parent element. */
         class?: HTMLAttributes["class"];
+        /** Whether to show a tooltip while dragging. */
         showTooltip?: boolean;
       }
     >(),
@@ -98,4 +107,15 @@
       document.removeEventListener("pointerup", handlePointerUp);
     }
   });
+
+  defineSlots<{
+    /** Replaces the track and thumbs. */
+    default?: (props: { props: Record<string, any> }) => any;
+    /** Replaces the track. */
+    track?: (props: { props: Record<string, any> }) => any;
+    /** Replaces the filled range. */
+    range?: (props: { props: Record<string, any> }) => any;
+    /** Replaces the thumbs. */
+    thumb?: (props: { props: Record<string, any> }) => any;
+  }>();
 </script>

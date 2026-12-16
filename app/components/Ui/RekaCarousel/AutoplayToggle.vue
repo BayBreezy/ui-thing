@@ -41,4 +41,9 @@
   const styles = tv({
     base: "rounded-full",
   });
+
+  defineSlots<{
+    /** Replaces the play or pause icon. */
+    default?: (props: { playing: boolean }) => any;
+  }>();
 </script>

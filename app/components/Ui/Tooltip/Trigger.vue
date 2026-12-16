@@ -9,4 +9,9 @@
   import type { TooltipTriggerProps } from "reka-ui";
 
   const props = defineProps<TooltipTriggerProps>();
+
+  defineSlots<{
+    /** Element that shows the tooltip. Pass `as-child` when it is your own button. */
+    default?: () => any;
+  }>();
 </script>

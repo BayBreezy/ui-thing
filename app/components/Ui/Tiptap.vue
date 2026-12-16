@@ -123,7 +123,7 @@
   </div>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
   import type { Editor } from "@tiptap/core";
   import { Color } from "@tiptap/extension-color";
   import Highlight from "@tiptap/extension-highlight";
@@ -140,12 +140,21 @@
   import { EditorContent, useEditor } from "@tiptap/vue-3";
   import type { HTMLAttributes } from "vue";
 
+  /** Rich text editor with a toolbar. Bind with `v-model`. */
+  export default {};
+</script>
+
+<script lang="ts" setup>
+  /** Content of the editor. Bind with `v-model`. */
   const model = defineModel<string>({ default: "" });
 
   const props = withDefaults(
     defineProps<{
+      /** Format of the value. */
       modelType?: "html" | "json";
+      /** Extra classes for the root element, merged with the built-in styles. */
       class?: HTMLAttributes["class"];
+      /** Where the toolbar sits. */
       controlPosition?: "top" | "bottom";
     }>(),
     {

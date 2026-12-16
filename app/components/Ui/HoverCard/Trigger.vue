@@ -10,4 +10,9 @@
 
   defineOptions({ inheritAttrs: false });
   const props = defineProps<HoverCardTriggerProps>();
+
+  defineSlots<{
+    /** Element that shows the card on hover. */
+    default?: () => any;
+  }>();
 </script>

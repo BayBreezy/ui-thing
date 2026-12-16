@@ -26,4 +26,9 @@
   const props = defineProps<Props>();
 
   const styles = tv({ base: "text-muted-foreground text-sm" });
+
+  defineSlots<{
+    /** Replaces the `text`. */
+    default?: () => any;
+  }>();
 </script>

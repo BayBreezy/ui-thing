@@ -57,7 +57,7 @@
 
   const forwarded = reactiveOmit(props, "class", "modelValue", "onOpenChange");
   /** Open state for the navigation. */
-  const open = defineModel<boolean>({ default: false });
+  const open = defineModel<boolean>({ default: false }); // eslint-disable-line vue/no-dupe-keys
   /** Mobile state for the navigation. */
   const isMobile = useMediaQuery("(max-width: 767px)"); /** Toggle the navigation state. */
   const toggleNav = () => (open.value = !open.value);
@@ -74,4 +74,9 @@
     isMobile,
     toggleNav,
   });
+
+  defineSlots<{
+    /** The `UiNav` and the page content. */
+    default?: () => any;
+  }>();
 </script>

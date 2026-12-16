@@ -17,6 +17,7 @@
 
   const props = defineProps<
     StepperDescriptionProps & {
+      /** Extra classes for the root element, merged with the built-in styles. */
       class?: HTMLAttributes["class"];
     }
   >();
@@ -24,4 +25,9 @@
   const forwarded = useForwardProps(reactiveOmit(props, "class"));
 
   const styles = tv({ base: "text-muted-foreground text-sm" });
+
+  defineSlots<{
+    /** Description of the step. */
+    default?: () => any;
+  }>();
 </script>

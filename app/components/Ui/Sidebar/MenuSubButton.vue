@@ -52,4 +52,9 @@
     as: "a",
     size: "md",
   });
+
+  defineSlots<{
+    /** Icon and label. */
+    default?: () => any;
+  }>();
 </script>

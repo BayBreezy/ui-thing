@@ -38,4 +38,9 @@
   >();
 
   const forwarded = useForwardProps(reactiveOmit(props, ["class", "step"]));
+
+  defineSlots<{
+    /** Header and content of one step. */
+    default?: () => any;
+  }>();
 </script>

@@ -17,11 +17,19 @@
   </div>
 </template>
 
-<script setup lang="ts">
+<script lang="ts">
   import { normalizeClass } from "vue";
   import type { HTMLAttributes } from "vue";
 
-  defineEmits<{ load: [event: Event] }>();
+  /** Iframe that loads when it scrolls into view. */
+  export default {};
+</script>
+
+<script setup lang="ts">
+  defineEmits<{
+    /** Fired when the iframe has loaded. */
+    load: [event: Event];
+  }>();
 
   type IFrameLazyProps = {
     /** The URL of the page to embed in the iframe. */
@@ -89,4 +97,9 @@
     },
     { root: null, rootMargin: props.rootMargin, threshold: props.threshold }
   );
+
+  defineSlots<{
+    /** Shown until the iframe is visible. */
+    placeholder?: () => any;
+  }>();
 </script>

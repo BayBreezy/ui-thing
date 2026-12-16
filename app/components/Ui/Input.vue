@@ -38,6 +38,12 @@
     /** When `true`, the input will be focused when mounted. */
     autofocus?: boolean;
   };
+
+  /**
+   * Styled text input. Bind with `v-model`; other attributes go to the `<input>`. Use `UiVeeInput`
+   * in validated forms.
+   */
+  export default {};
 </script>
 
 <script lang="ts" setup>
@@ -49,6 +55,7 @@
   const inputRef = useTemplateRef("input");
 
   const emit = defineEmits<{
+    /** Fired with the input text after `pattern` and `maxlength` are applied. */
     "update:modelValue": [value: string];
   }>();
 

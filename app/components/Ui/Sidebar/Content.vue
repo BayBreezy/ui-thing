@@ -20,4 +20,9 @@
     /** Additional classes to apply to the sidebar content. */
     class?: HTMLAttributes["class"];
   }>();
+
+  defineSlots<{
+    /** `UiSidebarGroup`s. Scrolls. */
+    default?: () => any;
+  }>();
 </script>

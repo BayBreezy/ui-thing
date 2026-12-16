@@ -133,6 +133,16 @@
       },
     ],
   });
+
+  /**
+   * Inline message. Use the props: `<UiAlert variant="destructive" icon="lucide:circle-alert"
+   * title="Payment failed" description="Update your card." />` `variant` is `default`,
+   * `destructive`, `info`, `success` or `warning`; add `filled` for a solid background. The icon
+   * goes in `icon` or the `#icon` slot. A child `<Icon>` lands in the text column. The default slot
+   * REPLACES `title` and `description`. To add content under them, use `#description`. It has no
+   * `role`: add `role="alert"` or `role="status"` when it appears after an action.
+   */
+  export default {};
 </script>
 
 <script lang="ts" setup>
@@ -144,5 +154,23 @@
   const slots = useSlots();
   const hasTitle = computed(() => !!props.title || !!slots.title);
 
-  const shown = defineModel<boolean>({ default: true });
+  const shown = defineModel<boolean>({ default: true }); // eslint-disable-line vue/no-dupe-keys
+
+  defineSlots<{
+    /** Replaces the icon on the left. Without it, set the `icon` prop. */
+    icon?: (props: {
+      props: AlertProps & { modelValue: boolean; variant: NonNullable<AlertProps["variant"]> };
+    }) => any;
+    /**
+     * Replaces the whole text column. When used, `title` and `description` (props and slots) are
+     * not rendered.
+     */
+    default?: (props: {
+      props: AlertProps & { modelValue: boolean; variant: NonNullable<AlertProps["variant"]> };
+    }) => any;
+    /** Replaces the title, under the default slot. */
+    title?: () => any;
+    /** Replaces the description. Use it for rich text under the title. */
+    description?: () => any;
+  }>();
 </script>

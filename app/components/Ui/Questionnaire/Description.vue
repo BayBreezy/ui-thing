@@ -66,4 +66,9 @@
   });
 
   onBeforeUnmount(() => unregisterDescription());
+
+  defineSlots<{
+    /** Help text of the question. */
+    default?: () => any;
+  }>();
 </script>

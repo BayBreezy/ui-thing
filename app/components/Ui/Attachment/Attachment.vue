@@ -64,6 +64,12 @@
     /** Additional classes to apply to the root element. */
     class?: HTMLAttributes["class"];
   };
+
+  /**
+   * A file or image in a chat or upload list. Compose `UiAttachmentMedia`, `UiAttachmentContent`
+   * (title and description) and `UiAttachmentActions`.
+   */
+  export default {};
 </script>
 
 <script lang="ts" setup>
@@ -74,4 +80,9 @@
   });
 
   const forwarded = reactiveOmit(props, ["state", "size", "orientation", "class"]);
+
+  defineSlots<{
+    /** The parts of the attachment. */
+    default?: () => any;
+  }>();
 </script>

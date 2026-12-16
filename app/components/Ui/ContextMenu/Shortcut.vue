@@ -25,4 +25,9 @@
   const styles = tv({
     base: "text-muted-foreground ml-auto text-xs tracking-widest",
   });
+
+  defineSlots<{
+    /** Keyboard hint text. */
+    default?: () => any;
+  }>();
 </script>

@@ -11,12 +11,20 @@
   </CheckboxRoot>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
   import { CheckboxRoot, useForwardPropsEmits } from "reka-ui";
-  import type { CheckboxRootEmits, CheckboxRootProps } from "reka-ui";
+  import type { CheckboxCheckedState, CheckboxRootEmits, CheckboxRootProps } from "reka-ui";
   import { normalizeClass } from "vue";
   import type { HTMLAttributes } from "vue";
 
+  /**
+   * Checkbox. Give it an `id` and a `<UiLabel :for>`; do not wrap it in a `<label>`. Bind with
+   * `v-model`.
+   */
+  export default {};
+</script>
+
+<script lang="ts" setup>
   const props = defineProps<
     CheckboxRootProps & {
       /** Custom class(es) to add to the element. */
@@ -44,4 +52,9 @@
   const styles = tv({
     base: "peer border-input focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground dark:bg-input/30 dark:aria-invalid:ring-destructive/40 dark:data-[state=checked]:bg-primary size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50",
   });
+
+  defineSlots<{
+    /** Replaces the indicator. */
+    default?: (props: { modelValue: CheckboxCheckedState; state: CheckboxCheckedState }) => any;
+  }>();
 </script>

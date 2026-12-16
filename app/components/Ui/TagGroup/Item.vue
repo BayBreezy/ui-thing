@@ -169,4 +169,15 @@
       variant: resolved.value.variant,
     })
   );
+
+  defineSlots<{
+    /** Replaces the check, dot, avatar or icon. */
+    leading?: (props: { selected: boolean; disabled: boolean }) => any;
+    /** Replaces the label (the `value` when it is not an object). */
+    default?: (props: { selected: boolean; disabled: boolean }) => any;
+    /** Content after the label. */
+    trailing?: (props: { selected: boolean; disabled: boolean }) => any;
+    /** Replaces the remove button. Only rendered when `removable`. */
+    delete?: (props: { selected: boolean; disabled: boolean }) => any;
+  }>();
 </script>

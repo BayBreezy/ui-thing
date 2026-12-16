@@ -26,4 +26,9 @@
   const styles = tv({
     base: "text-lg leading-none font-semibold tracking-tight",
   });
+
+  defineSlots<{
+    /** Replaces the `title` text. */
+    default?: () => any;
+  }>();
 </script>

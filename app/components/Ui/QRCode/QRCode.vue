@@ -56,6 +56,9 @@
     md: { width: 96, height: 96 },
     lg: { width: 128, height: 128 },
   } as const;
+
+  /** QR code for `value`, styled through `options` of `qr-code-styling`. */
+  export default {};
 </script>
 
 <script lang="ts" setup>

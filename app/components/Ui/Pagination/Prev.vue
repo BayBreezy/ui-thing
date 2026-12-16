@@ -38,4 +38,9 @@
   );
 
   const forwarded = reactiveOmit(props, "icon");
+
+  defineSlots<{
+    /** Replaces the button. */
+    default?: () => any;
+  }>();
 </script>

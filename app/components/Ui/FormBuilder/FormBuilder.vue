@@ -185,21 +185,40 @@
   import type { HTMLAttributes } from "vue";
 
   export type FormBuilder = {
+    /** Description text, for the variants that show one (`NativeCheckbox`, `Divider`). */
     description?: string;
+    /** Help text below the field. */
     hint?: string;
+    /** Disables the field. */
     disabled?: boolean;
+    /** Label of the field. */
     label?: string;
+    /** Field name in the form values. */
     name: string;
+    /** Placeholder text. */
     placeholder?: string;
+    /** Marks the field as required. Validation comes from `rules` or the form schema. */
     required?: boolean;
+    /** Native input type, for `Input`. */
     type?: string;
+    /** Value of a checkbox when checked. */
     value?: any;
+    /** Validation rules of this field. */
     rules?: any;
+    /** Classes passed to the field component. */
     class?: HTMLAttributes["class"];
+    /** Name of the slot that replaces this field. Defaults to `name`. */
     slot?: string;
+    /** Classes of the element around the field, such as grid spans. */
     wrapperClass?: HTMLAttributes["class"];
+    /** Return `false` to hide the field. */
     renderIf?: () => boolean;
+    /**
+     * Options of `Select` and `RadioGroup` (`{ label, value }`) and of the other option based
+     * variants.
+     */
     options?: any[];
+    /** Which field component to render. */
     variant:
       | "Checkbox"
       | "Switch"
@@ -216,11 +235,19 @@
       | "TagsInput"
       | "RadioGroup"
       | "VueformSlider";
+    /** Any other key is passed to the field component as a prop. */
     [key: string]: any;
   };
   export type FormBuilderProps = {
+    /** Fields to render, in order. */
     fields: FormBuilder[];
   };
+
+  /**
+   * Renders `UiVee*` fields from a `fields` array inside your `useForm()` form. Each field needs
+   * `variant` and `name`.
+   */
+  export default {};
 </script>
 
 <script lang="ts" setup>
@@ -234,4 +261,12 @@
   const removeFields = (field: FormBuilder) => {
     return omit(field, ["wrapperClass", "renderIf", "variant", "slot"]);
   };
+
+  defineSlots<{
+    /**
+     * Replaces the field whose `slot`, or `name` when it has no `slot`, matches. Receives the field
+     * definition.
+     */
+    [name: string]: ((props: any) => any) | undefined;
+  }>();
 </script>

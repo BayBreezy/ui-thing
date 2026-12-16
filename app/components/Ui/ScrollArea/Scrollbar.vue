@@ -36,4 +36,9 @@
       },
     },
   });
+
+  defineSlots<{
+    /** Extra scrollbar content. */
+    default?: () => any;
+  }>();
 </script>

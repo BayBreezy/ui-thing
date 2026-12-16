@@ -106,6 +106,9 @@
       },
     },
   });
+
+  /** Spinner, inline or full page with `fullPage`. Shown by default; hide with `v-model`. */
+  export default {};
 </script>
 
 <script lang="ts" setup>
@@ -116,6 +119,7 @@
     closeOnEscape: true,
   });
 
+  /** Whether the loader is shown. Bind with `v-model`. */
   const open = defineModel<boolean>({ default: true });
   const isLocked = useBodyScrollLock();
 
@@ -132,4 +136,9 @@
       isLocked.value = true;
     }
   });
+
+  defineSlots<{
+    /** Replaces the `text`. */
+    default?: (props: { open: boolean }) => any;
+  }>();
 </script>

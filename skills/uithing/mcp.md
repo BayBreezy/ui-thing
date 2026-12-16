@@ -16,7 +16,7 @@ VS Code uses `servers` in `.vscode/mcp.json`, Codex uses `codex mcp add uiThingH
 
 **Discovery:** `list-components`, `list-blocks`, `list-block-pages`, `list-documentation-pages`, `search-components`, `search-documentation-pages`, `resolve-library-item` (turn a fuzzy request like "date picker" into an exact name before the detail tools).
 
-**Details:** `get-component` (full source and docs), `get-block` (full block source), `get-documentation-page`.
+**Details:** `get-component` (an `api` list of every prop, event and slot, then full source and docs), `get-block` (full block source), `get-documentation-page`.
 
 **Planning:** `get-project-setup`, `plan-app` (whole product), `plan-page` (one page type), `plan-form` (one form), `get-install-plan` (one normalized install plan for mixed components and blocks; `validate-dependencies` is an alias).
 

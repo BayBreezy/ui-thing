@@ -10,9 +10,15 @@
 
   const props = defineProps<
     ComboboxItemIndicatorProps & {
+      /** Icon that marks the selected option. */
       icon?: string;
     }
   >();
 
   const forwarded = reactiveOmit(props, "icon");
+
+  defineSlots<{
+    /** Replaces the indicator icon. */
+    default?: () => any;
+  }>();
 </script>

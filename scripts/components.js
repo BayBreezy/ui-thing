@@ -942,6 +942,7 @@ export default [
   {
     name: "Scroll Area",
     value: "scroll-area",
+    deps: ["@tanstack/vue-virtual"],
     files: [
       "ScrollArea/Corner.vue",
       "ScrollArea/ScrollArea.vue",
@@ -1236,6 +1237,7 @@ export default [
   {
     name: "Tree",
     value: "tree",
+    deps: ["@tanstack/vue-virtual"],
     files: ["Tree/Item.vue", "Tree/Tree.vue", "Tree/Virtualizer.vue"],
     docsPath: "/components/tree",
   },

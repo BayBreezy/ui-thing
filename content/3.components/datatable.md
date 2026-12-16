@@ -2135,7 +2135,8 @@ The `ajax` option can be a URL, an object or a function. Turn on `processing` to
   <div class="space-y-4">
     <div class="flex items-center justify-between gap-4">
       <p class="text-muted-foreground text-sm">Data is loaded through the `ajax` option.</p>
-      <UiButton variant="outline" size="sm" icon="lucide:refresh-cw" @click="reload">
+      <UiButton variant="outline" size="sm" @click="reload">
+        <Icon name="lucide:refresh-cw" class="size-4" />
         Reload data
       </UiButton>
     </div>
@@ -2231,7 +2232,8 @@ The example below loads products from [DummyJSON](https://dummyjson.com/docs/pro
         Last request:
         <span class="font-mono">{{ lastRequest || "waiting for the first request..." }}</span>
       </p>
-      <UiButton size="sm" variant="outline" icon="lucide:refresh-cw" @click="reload">
+      <UiButton size="sm" variant="outline" @click="reload">
+        <Icon name="lucide:refresh-cw" class="size-4" />
         Reload
       </UiButton>
     </div>
@@ -2557,14 +2559,12 @@ Pass a ref to the `data` prop. When it changes the component redraws the table, 
         {{ rows.length }} {{ rows.length === 1 ? "person" : "people" }} in the table
       </p>
       <div class="flex gap-2">
-        <UiButton size="sm" icon="lucide:plus" @click="addRow">Add person</UiButton>
-        <UiButton
-          size="sm"
-          variant="outline"
-          icon="lucide:minus"
-          :disabled="!rows.length"
-          @click="removeRow"
-        >
+        <UiButton size="sm" @click="addRow">
+          <Icon name="lucide:plus" class="size-4" />
+          Add person
+        </UiButton>
+        <UiButton size="sm" variant="outline" :disabled="!rows.length" @click="removeRow">
+          <Icon name="lucide:minus" class="size-4" />
           Remove last
         </UiButton>
       </div>

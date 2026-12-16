@@ -36,18 +36,26 @@
   </UiDrawerPortal>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
   import { DrawerContent, DrawerHandle, useForwardPropsEmits } from "reka-ui";
   import type { DrawerContentEmits, DrawerContentProps } from "reka-ui";
   import { normalizeClass } from "vue";
   import type { HTMLAttributes } from "vue";
 
+  /** Panel of a `UiDrawer`, with overlay, portal and drag handle built in. */
+  export default {};
+</script>
+
+<script lang="ts" setup>
   defineOptions({ inheritAttrs: false });
 
   const props = defineProps<
     DrawerContentProps & {
+      /** Extra classes for the root element, merged with the built-in styles. */
       class?: HTMLAttributes["class"];
+      /** Whether to hide the drag handle. */
       hideKnob?: boolean;
+      /** Whether to render the panel with a translucent surface. */
       translucent?: boolean;
       /**
        * Wrap the content in a `UiDrawerViewport` so it moves above the software keyboard. Use it
@@ -83,4 +91,15 @@
       },
     },
   });
+
+  defineSlots<{
+    /** Header, body and footer of the drawer. */
+    default?: () => any;
+    /** Replaces the drag handle. */
+    knob?: () => any;
+    /** Replaces the backdrop. */
+    overlay?: () => any;
+    /** Replaces the whole panel, including the default slot. */
+    content?: () => any;
+  }>();
 </script>

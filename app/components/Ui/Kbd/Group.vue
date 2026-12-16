@@ -27,4 +27,9 @@
 <script lang="ts" setup>
   const props = withDefaults(defineProps<KbdGroupProps>(), {});
   const forwarded = reactiveOmit(props, "class");
+
+  defineSlots<{
+    /** Several `UiKbd` keys. */
+    default?: () => any;
+  }>();
 </script>

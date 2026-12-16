@@ -102,6 +102,9 @@ Create the component `RetroGrid.vue` in the `components` directory.
      */
     darkLineColor?: string;
   };
+
+  /** Perspective grid background. Put it in a `relative overflow-hidden` parent. */
+  export default {};
 </script>
 
 <script lang="ts" setup>

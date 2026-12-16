@@ -9,4 +9,9 @@
   import { MenubarPortal } from "reka-ui";
 
   const props = defineProps<MenubarPortalProps>();
+
+  defineSlots<{
+    /** Content to render in the portal. */
+    default?: () => any;
+  }>();
 </script>

@@ -79,7 +79,11 @@
      * @default false
      */
     defaultChecked?: boolean;
-    /** @default false */
+    /**
+     * Disables this choice.
+     *
+     * @default false
+     */
     disabled?: boolean;
     /** Required. Submitted as the answer of the parent item. */
     value: string;
@@ -96,7 +100,9 @@
   });
 
   const emits = defineEmits<{
+    /** Fired by the input. Call `event.preventDefault()` to keep the current state. */
     change: [event: Event];
+    /** Fired when the checked state changes. */
     "update:checked": [checked: boolean];
   }>();
 
@@ -224,4 +230,14 @@
     unregisterControl = null;
     unregisterSelection();
   });
+
+  defineSlots<{
+    /** Label of the choice. */
+    default?: (props: {
+      checked: boolean;
+      disabled: boolean;
+      shortcut: string | null;
+      type: string;
+    }) => any;
+  }>();
 </script>

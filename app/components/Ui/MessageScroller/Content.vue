@@ -77,4 +77,9 @@
     setContentElement(null);
     setSpacerElement(null);
   });
+
+  defineSlots<{
+    /** `UiMessageScrollerItem`s. */
+    default?: () => any;
+  }>();
 </script>

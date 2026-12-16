@@ -28,4 +28,9 @@
   const styles = tv({
     base: "col-start-2 row-span-2 row-start-1 self-start justify-self-end",
   });
+
+  defineSlots<{
+    /** Control shown at the top right of the header. */
+    default?: () => any;
+  }>();
 </script>

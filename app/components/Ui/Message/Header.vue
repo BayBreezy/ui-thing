@@ -28,4 +28,9 @@
   const props = withDefaults(defineProps<MessageHeaderProps>(), {});
 
   const forwarded = reactiveOmit(props, ["class"]);
+
+  defineSlots<{
+    /** Name of the sender. */
+    default?: () => any;
+  }>();
 </script>

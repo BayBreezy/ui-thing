@@ -28,4 +28,9 @@
       "data-active:translate-y-2 data-active:scale-[calc(0.94+0.06*var(--drawer-swipe-progress,0))] data-active:overflow-hidden data-active:rounded-xl",
     ],
   });
+
+  defineSlots<{
+    /** Page content that scales back while the drawer is open. */
+    default?: () => any;
+  }>();
 </script>

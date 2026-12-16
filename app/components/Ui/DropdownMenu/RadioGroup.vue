@@ -13,4 +13,9 @@
   const emits = defineEmits<DropdownMenuRadioGroupEmits>();
 
   const forwarded = useForwardPropsEmits(props, emits);
+
+  defineSlots<{
+    /** `UiDropdownMenuRadioItem`s. */
+    default?: () => any;
+  }>();
 </script>

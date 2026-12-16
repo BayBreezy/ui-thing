@@ -10,4 +10,9 @@
 
   const props = defineProps<ListboxGroupProps>();
   const forwarded = useForwardPropsEmits(props);
+
+  defineSlots<{
+    /** Group label and items. */
+    default?: () => any;
+  }>();
 </script>

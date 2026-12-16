@@ -24,4 +24,9 @@
   const styles = tv({
     base: "fixed z-40 touch-none select-none data-[state=open]:pointer-events-none data-[swipe-direction=down]:inset-x-0 data-[swipe-direction=down]:top-0 data-[swipe-direction=down]:h-6 data-[swipe-direction=left]:inset-y-0 data-[swipe-direction=left]:left-0 data-[swipe-direction=left]:w-6 data-[swipe-direction=right]:inset-y-0 data-[swipe-direction=right]:right-0 data-[swipe-direction=right]:w-6 data-[swipe-direction=up]:inset-x-0 data-[swipe-direction=up]:bottom-0 data-[swipe-direction=up]:h-6",
   });
+
+  defineSlots<{
+    /** Usually empty. */
+    default?: () => any;
+  }>();
 </script>

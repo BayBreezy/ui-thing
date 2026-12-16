@@ -26,4 +26,9 @@
   });
 
   const forwarded = reactiveOmit(props, "class");
+
+  defineSlots<{
+    /** Group of items. */
+    default?: () => any;
+  }>();
 </script>

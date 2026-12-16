@@ -7,12 +7,17 @@
     <slot />
   </Primitive>
 </template>
-<script setup lang="ts">
+<script lang="ts">
   import { Primitive } from "reka-ui";
   import type { PrimitiveProps } from "reka-ui";
   import { normalizeClass } from "vue";
   import type { HTMLAttributes } from "vue";
 
+  /** Keyboard key. */
+  export default {};
+</script>
+
+<script setup lang="ts">
   const props = withDefaults(
     defineProps<
       PrimitiveProps & {
@@ -61,4 +66,9 @@
       variant: "solid",
     },
   });
+
+  defineSlots<{
+    /** Key label. */
+    default?: () => any;
+  }>();
 </script>

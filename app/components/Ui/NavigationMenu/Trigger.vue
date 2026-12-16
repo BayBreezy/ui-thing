@@ -38,4 +38,11 @@
     }
   >();
   const forwarded = reactiveOmit(props, "class", "icon", "title");
+
+  defineSlots<{
+    /** Replaces the `title`. */
+    default?: () => any;
+    /** Replaces the chevron. */
+    icon?: () => any;
+  }>();
 </script>

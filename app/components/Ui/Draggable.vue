@@ -941,6 +941,12 @@
       element: T;
     };
   }
+
+  /**
+   * Sortable list (vuedraggable). Bind the array with `v-model`, set `item-key` and render rows in
+   * the `item` slot. Dragging is pointer only, so offer a keyboard alternative.
+   */
+  export default {};
 </script>
 
 <script lang="ts" setup generic="T = any">

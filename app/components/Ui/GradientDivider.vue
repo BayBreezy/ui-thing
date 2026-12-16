@@ -7,12 +7,17 @@
   />
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
   import { Separator } from "reka-ui";
   import type { SeparatorProps } from "reka-ui";
   import { normalizeClass } from "vue";
   import type { HTMLAttributes } from "vue";
 
+  /** Separator that fades out at both ends. */
+  export default {};
+</script>
+
+<script lang="ts" setup>
   const props = defineProps<
     SeparatorProps & {
       /** Custom class(es) to add to parent element. */

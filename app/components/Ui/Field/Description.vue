@@ -34,4 +34,9 @@
       as: "p",
     }
   );
+
+  defineSlots<{
+    /** Help text. */
+    default?: () => any;
+  }>();
 </script>

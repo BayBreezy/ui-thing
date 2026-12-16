@@ -34,4 +34,9 @@
   });
 
   const item = injectQuestionnaireItemContext();
+
+  defineSlots<{
+    /** `UiQuestionnaireChoice`s and `UiQuestionnaireInput`. */
+    default?: (props: { shortcuts: string | null }) => any;
+  }>();
 </script>

@@ -78,4 +78,9 @@
   function isEmpty() {
     return !hasContent(slots.default?.() ?? []);
   }
+
+  defineSlots<{
+    /** Content of the line. */
+    default?: () => any;
+  }>();
 </script>

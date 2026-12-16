@@ -45,11 +45,19 @@
     class?: HTMLAttributes["class"];
     /** Fills the answer on mount and after a native form reset. */
     defaultValue?: string | number;
-    /** @default false */
+    /**
+     * Disables the input.
+     *
+     * @default false
+     */
     disabled?: boolean;
     /** Controlled value. Use with `v-model`. */
     modelValue?: string | number;
-    /** @default "text" */
+    /**
+     * Type of the input.
+     *
+     * @default "text"
+     */
     type?: QuestionnaireInputType;
   };
 </script>
@@ -66,6 +74,7 @@
   });
 
   const emits = defineEmits<{
+    /** Fired as the user types. */
     "update:modelValue": [value: string];
   }>();
 

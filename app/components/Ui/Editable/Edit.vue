@@ -9,4 +9,9 @@
   import type { EditableEditTriggerProps } from "reka-ui";
 
   const props = defineProps<EditableEditTriggerProps>();
+
+  defineSlots<{
+    /** Button that starts editing. */
+    default?: () => any;
+  }>();
 </script>

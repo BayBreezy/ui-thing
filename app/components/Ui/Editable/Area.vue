@@ -9,4 +9,9 @@
   import type { EditableAreaProps } from "reka-ui";
 
   const props = defineProps<EditableAreaProps>();
+
+  defineSlots<{
+    /** `UiEditablePreview` and `UiEditableInput`. */
+    default?: () => any;
+  }>();
 </script>

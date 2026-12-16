@@ -47,4 +47,9 @@
       errors?: string | string[] | Array<{ message: string }>;
     }
   >();
+
+  defineSlots<{
+    /** Replaces the list made from `errors`. */
+    default?: () => any;
+  }>();
 </script>

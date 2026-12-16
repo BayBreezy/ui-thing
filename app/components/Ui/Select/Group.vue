@@ -10,4 +10,9 @@
 
   const props = defineProps<SelectGroupProps>();
   const forwarded = useForwardProps(props);
+
+  defineSlots<{
+    /** A label and its items. */
+    default?: () => any;
+  }>();
 </script>

@@ -2,7 +2,7 @@
   <ClientOnly>
     <VDatePicker
       ref="datepickerRef"
-      :trim-weeks="props.trimWeeks || true"
+      :trim-weeks="props.trimWeeks"
       :is-dark="$colorMode.value == 'dark'"
       v-bind="$attrs"
     >
@@ -13,9 +13,17 @@
   </ClientOnly>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
   import type { Calendar, DatePicker } from "v-calendar";
 
+  /**
+   * V-calendar date picker, client only. Bind with `v-model` and open it from the default slot,
+   * which gets `inputEvents`, `inputValue` and `togglePopover`.
+   */
+  export default {};
+</script>
+
+<script lang="ts" setup>
   defineOptions({ inheritAttrs: false });
 
   const datepickerRef = useTemplateRef("datepickerRef");
@@ -27,8 +35,28 @@
      /* @vue-ignore */ Partial<InstanceType<typeof Calendar>["$props"]>,
       /* @vue-ignore */ Omit<Partial<InstanceType<typeof DatePicker>["$props"]>, "attributes"> {}
 
-  const props = defineProps<Props & { trimWeeks?: boolean }>();
+  const props = withDefaults(
+    defineProps<
+      Props & {
+        /**
+         * Whether to hide weeks that have no days of the current month.
+         *
+         * @default true
+         */
+        trimWeeks?: boolean;
+      }
+    >(),
+    { trimWeeks: true }
+  );
   defineExpose({ datepickerRef });
+
+  defineSlots<{
+    /**
+     * Every slot is passed to the v-calendar date picker. The default slot renders the input that
+     * opens it.
+     */
+    [name: string]: ((props: any) => any) | undefined;
+  }>();
 </script>
 
 <style>

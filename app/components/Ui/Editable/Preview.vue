@@ -9,4 +9,9 @@
   import type { EditablePreviewProps } from "reka-ui";
 
   const props = defineProps<EditablePreviewProps>();
+
+  defineSlots<{
+    /** Replaces the preview text. */
+    default?: () => any;
+  }>();
 </script>

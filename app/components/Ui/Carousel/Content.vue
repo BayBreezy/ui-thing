@@ -30,4 +30,9 @@
       },
     },
   });
+
+  defineSlots<{
+    /** `UiCarouselItem` slides. */
+    default?: () => any;
+  }>();
 </script>

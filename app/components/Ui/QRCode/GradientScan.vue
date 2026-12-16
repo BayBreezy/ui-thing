@@ -28,4 +28,9 @@
       class?: HTMLAttributes["class"];
     }
   >();
+
+  defineSlots<{
+    /** Usually empty. */
+    default?: () => any;
+  }>();
 </script>

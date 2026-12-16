@@ -9,20 +9,30 @@
   </ToggleGroupRoot>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
   import { ToggleGroupRoot, useForwardPropsEmits } from "reka-ui";
-  import type { ToggleGroupRootEmits, ToggleGroupRootProps } from "reka-ui";
+  import type { AcceptableValue, ToggleGroupRootEmits, ToggleGroupRootProps } from "reka-ui";
   import { normalizeClass } from "vue";
   import type { HTMLAttributes } from "vue";
 
   import type { ToggleVariants } from "../Toggle.vue";
 
+  /**
+   * Set of toggles. `type` is `single` (default) or `multiple`. Add `UiToggleGroupItem`s with a
+   * `value`.
+   */
+  export default {};
+</script>
+
+<script lang="ts" setup>
   const props = withDefaults(
     defineProps<
       ToggleGroupRootProps & {
         /** Custom class to add to the parent. */
         class?: HTMLAttributes["class"];
+        /** Visual style of all items. */
         variant?: ToggleVariants["variant"];
+        /** Size of all items. */
         size?: ToggleVariants["size"];
       }
     >(),
@@ -39,4 +49,9 @@
   });
 
   provide("toggleGroup", { variant: props.variant, size: props.size });
+
+  defineSlots<{
+    /** The items. */
+    default?: (props: { modelValue: AcceptableValue | AcceptableValue[] | undefined }) => any;
+  }>();
 </script>

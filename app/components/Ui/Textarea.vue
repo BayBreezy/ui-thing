@@ -37,6 +37,9 @@
     /** Whether the textarea should be focused when mounted. */
     autofocus?: boolean;
   };
+
+  /** Multi line text input. Bind with `v-model`. It has no autosize and `rows` is a number. */
+  export default {};
 </script>
 
 <script lang="ts" setup>
@@ -45,6 +48,7 @@
   });
 
   const emit = defineEmits<{
+    /** Fired when the text changes. */
     "update:modelValue": [value: string];
   }>();
 

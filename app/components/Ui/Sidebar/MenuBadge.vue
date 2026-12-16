@@ -28,4 +28,9 @@
     /** Additional classes to apply to the parent element. */
     class?: HTMLAttributes["class"];
   }>();
+
+  defineSlots<{
+    /** Count or short label. */
+    default?: () => any;
+  }>();
 </script>

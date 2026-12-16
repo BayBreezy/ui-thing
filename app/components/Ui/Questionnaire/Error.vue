@@ -52,4 +52,9 @@
   );
 
   onBeforeUnmount(unregisterError);
+
+  defineSlots<{
+    /** Replaces the standard error message. */
+    default?: (props: { invalid: boolean }) => any;
+  }>();
 </script>

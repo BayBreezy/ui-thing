@@ -146,6 +146,9 @@
     | "gray-light"
     | (typeof STRIP_TYPES)[number]
     | (typeof VERTICAL_STRIP_TYPES)[number];
+
+  /** Decorative credit card preview. It displays data and collects no input. */
+  export default {};
 </script>
 
 <script lang="ts" setup>

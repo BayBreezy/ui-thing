@@ -32,4 +32,9 @@
       inset: { true: "pl-8" },
     },
   });
+
+  defineSlots<{
+    /** Replaces the `label` text. */
+    default?: () => any;
+  }>();
 </script>

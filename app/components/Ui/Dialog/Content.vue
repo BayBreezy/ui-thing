@@ -38,12 +38,22 @@
   </UiDialogPortal>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
   import { DialogContent, useForwardPropsEmits } from "reka-ui";
   import type { DialogContentEmits, DialogContentProps } from "reka-ui";
   import { normalizeClass } from "vue";
   import type { HTMLAttributes } from "vue";
 
+  /**
+   * Panel of a `UiDialog`, with overlay, portal and close button built in: `<UiDialogContent
+   * title="Edit profile" description="Update your details.">`. Every dialog needs a title (it can
+   * be `sr-only`). The default slot REPLACES `title`, `description` and the other slots; use
+   * `content` and `footer` to keep the built-in header.
+   */
+  export default {};
+</script>
+
+<script lang="ts" setup>
   defineOptions({ inheritAttrs: false });
   const props = defineProps<
     DialogContentProps & {
@@ -83,4 +93,24 @@
       },
     },
   });
+
+  defineSlots<{
+    /**
+     * Replaces the whole body. `title`, `description`, `header`, `content` and `footer` are then
+     * not rendered.
+     */
+    default?: () => any;
+    /** Replaces the header. */
+    header?: () => any;
+    /** Replaces the title. */
+    title?: () => any;
+    /** Replaces the description. */
+    description?: () => any;
+    /** Body under the header. */
+    content?: () => any;
+    /** Footer under the content. */
+    footer?: () => any;
+    /** Extra close control. The built-in button stays unless `hideClose` is set. */
+    close?: () => any;
+  }>();
 </script>

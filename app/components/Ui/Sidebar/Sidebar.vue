@@ -145,6 +145,12 @@
     /** Additional classes to add to the sidebar. */
     class?: HTMLAttributes["class"];
   };
+
+  /**
+   * App sidebar; needs `UiSidebarProvider` around it. Compose `UiSidebarHeader`, `UiSidebarContent`
+   * (groups and menus) and `UiSidebarFooter`. It becomes a sheet on small screens.
+   */
+  export default {};
 </script>
 
 <script setup lang="ts">
@@ -157,4 +163,9 @@
   });
 
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
+
+  defineSlots<{
+    /** Header, content, footer and rail. */
+    default?: () => any;
+  }>();
 </script>

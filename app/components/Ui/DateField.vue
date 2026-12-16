@@ -17,6 +17,7 @@
       <DateFieldInput
         v-else
         :part="item.part"
+        v-bind="String($attrs['aria-invalid']) === 'true' ? { 'aria-invalid': true } : {}"
         class="focus:ring-ring aria-[valuetext=Empty]:text-muted-foreground inline-flex cursor-text items-center rounded px-1 transition focus:ring-1 focus:outline-none"
       >
         {{ item.value }}
@@ -25,13 +26,21 @@
   </DateFieldRoot>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
   import type { DateValue } from "@internationalized/date";
   import { DateFieldInput, DateFieldRoot } from "reka-ui";
   import type { DateFieldRootProps } from "reka-ui";
   import { normalizeClass } from "vue";
   import type { HTMLAttributes } from "vue";
 
+  /**
+   * Segmented date input. Bind `v-model` to a `DateValue` from `@internationalized/date`, not a
+   * `Date`.
+   */
+  export default {};
+</script>
+
+<script lang="ts" setup>
   const props = withDefaults(
     defineProps<
       DateFieldRootProps & {

@@ -13,7 +13,12 @@
   import type { HTMLAttributes } from "vue";
 
   const props = defineProps<
-    ListboxFilterProps & { class?: HTMLAttributes["class"]; placeholder?: string }
+    ListboxFilterProps & {
+      /** Extra classes for the root element, merged with the built-in styles. */
+      class?: HTMLAttributes["class"];
+      /** Placeholder of the filter input. */
+      placeholder?: string;
+    }
   >();
   const emits = defineEmits<ListboxFilterEmits>();
   const forwarded = useForwardPropsEmits(reactiveOmit(props, "class"), emits);

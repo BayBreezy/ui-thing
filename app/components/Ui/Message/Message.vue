@@ -29,6 +29,12 @@
     /** Additional classes to apply to the row. */
     class?: HTMLAttributes["class"];
   };
+
+  /**
+   * One chat message row. Compose `UiMessageAvatar` and `UiMessageContent` (with `UiBubble`).
+   * `align="end"` is for your own messages.
+   */
+  export default {};
 </script>
 
 <script lang="ts" setup>
@@ -37,4 +43,9 @@
   });
 
   const forwarded = reactiveOmit(props, ["align", "class"]);
+
+  defineSlots<{
+    /** Avatar and content. */
+    default?: () => any;
+  }>();
 </script>

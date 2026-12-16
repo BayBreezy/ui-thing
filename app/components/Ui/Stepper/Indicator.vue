@@ -33,7 +33,9 @@
 
   const props = defineProps<
     StepperIndicatorProps & {
+      /** Extra classes for the root element, merged with the built-in styles. */
       class?: HTMLAttributes["class"];
+      /** Shows a spinner in the indicator. */
       isLoading?: boolean;
     }
   >();
@@ -43,4 +45,9 @@
   const styles = tv({
     base: "bg-muted text-muted-foreground group-data-[state=active]/step:bg-primary group-data-[state=active]/step:text-primary-foreground group-data-[state=completed]/step:bg-primary group-data-[state=completed]/step:text-primary-foreground relative flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-medium",
   });
+
+  defineSlots<{
+    /** Replaces the number and check icon. */
+    default?: (props: { step: number }) => any;
+  }>();
 </script>

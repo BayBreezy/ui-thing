@@ -27,4 +27,9 @@
     /** Additional classes to apply to the element. */
     class?: HTMLAttributes["class"];
   }>();
+
+  defineSlots<{
+    /** Optional text on the separator line. */
+    default?: () => any;
+  }>();
 </script>

@@ -25,4 +25,9 @@
 
 <script setup lang="ts">
   const props = defineProps<QuestionnaireChoiceDescriptionProps>();
+
+  defineSlots<{
+    /** Secondary text of a choice. */
+    default?: () => any;
+  }>();
 </script>

@@ -9,13 +9,26 @@
   </TagsInputRoot>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
   import { TagsInputRoot, useForwardPropsEmits } from "reka-ui";
-  import type { TagsInputRootEmits, TagsInputRootProps } from "reka-ui";
+  import type { AcceptableInputValue, TagsInputRootEmits, TagsInputRootProps } from "reka-ui";
   import { normalizeClass } from "vue";
   import type { HTMLAttributes } from "vue";
 
-  const props = defineProps<TagsInputRootProps & { class?: HTMLAttributes["class"] }>();
+  /**
+   * Input that collects tags. Render a `UiTagsInputItem` per value, then `UiTagsInputInput`; bind
+   * `v-model` to an array.
+   */
+  export default {};
+</script>
+
+<script lang="ts" setup>
+  const props = defineProps<
+    TagsInputRootProps & {
+      /** Extra classes for the root element, merged with the built-in styles. */
+      class?: HTMLAttributes["class"];
+    }
+  >();
   const emits = defineEmits<TagsInputRootEmits>();
   const forwarded = useForwardPropsEmits(reactiveOmit(props, "class"), emits);
 
@@ -25,4 +38,9 @@
       "focus-within:border-ring focus-within:ring-ring/50 focus-within:ring-[3px]",
     ],
   });
+
+  defineSlots<{
+    /** Tags, input and clear button. */
+    default?: (props: { modelValue: AcceptableInputValue[] }) => any;
+  }>();
 </script>

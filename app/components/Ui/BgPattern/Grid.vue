@@ -106,6 +106,9 @@
     md: { width: 480, height: 480, cx: 240, cy: 240, step: 32 },
     sm: { width: 336, height: 336, cx: 168, cy: 168, step: 24 },
   };
+
+  /** Decorative grid that fades out, for section backgrounds. Position it with `class`. */
+  export default {};
 </script>
 
 <script lang="ts" setup>

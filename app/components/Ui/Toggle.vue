@@ -36,6 +36,9 @@
   });
 
   export type ToggleVariants = VariantProps<typeof toggleStyles>;
+
+  /** Two state button. Bind with `v-model`, and give icon only toggles an `aria-label`. */
+  export default {};
 </script>
 
 <script lang="ts" setup>
@@ -52,4 +55,14 @@
 
   const emits = defineEmits<ToggleEmits>();
   const forwarded = useForwardPropsEmits(reactiveOmit(props, "class", "variant", "size"), emits);
+
+  defineSlots<{
+    /** Label or icon. */
+    default?: (props: {
+      modelValue: boolean;
+      state: "on" | "off";
+      pressed: boolean;
+      disabled: boolean;
+    }) => any;
+  }>();
 </script>

@@ -25,6 +25,9 @@
     /** Optional hint text to display alongside the label. */
     hint?: string;
   };
+
+  /** Label for a form control. Link it with `for`. */
+  export default {};
 </script>
 
 <script lang="ts" setup>
@@ -35,4 +38,11 @@
   const styles = tv({
     base: "flex items-center justify-between gap-2 text-sm leading-none font-medium select-none not-peer-disabled:cursor-pointer group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
   });
+
+  defineSlots<{
+    /** Label text. */
+    default?: () => any;
+    /** Replaces the `hint`. */
+    hint?: () => any;
+  }>();
 </script>

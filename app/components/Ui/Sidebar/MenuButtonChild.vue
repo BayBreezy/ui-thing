@@ -46,4 +46,9 @@
     variant: "default",
     size: "default",
   });
+
+  defineSlots<{
+    /** Icon and label. */
+    default?: () => any;
+  }>();
 </script>

@@ -15,6 +15,7 @@
         id: inputId,
       }"
       :name="name"
+      :aria="{ 'aria-invalid': !!errorMessage, ...($attrs.aria as object) }"
       :classes="{
         containerActive: 'ring-[3px]! ring-ring/50! transition border-primary!',
         containerOpen: 'rounded-b-md',
@@ -924,6 +925,9 @@
      */
     classes?: Partial<MultiselectClasses>;
   };
+
+  /** Vee-validate multi select (built on @vueform/multiselect). */
+  export default {};
 </script>
 
 <script setup lang="ts" generic="T extends any">

@@ -52,4 +52,9 @@
   });
 
   const forwarded = useForwardPropsEmits(reactiveOmit(props, "class", "translucent"), emits);
+
+  defineSlots<{
+    /** Items of the submenu. */
+    default?: () => any;
+  }>();
 </script>

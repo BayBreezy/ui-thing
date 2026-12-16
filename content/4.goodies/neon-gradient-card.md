@@ -108,6 +108,9 @@ Create the the `NeonGradientCard` component in the `components` directory.
       ],
     },
   });
+
+  /** Card with an animated neon border. */
+  export default {};
 </script>
 
 <script lang="ts" setup>
@@ -136,6 +139,11 @@ Create the the `NeonGradientCard` component in the `components` directory.
     updateDimensions();
   });
   watchEffect(updateDimensions);
+
+  defineSlots<{
+    /** Card content. */
+    default?: () => any;
+  }>();
 </script>
 ```
 

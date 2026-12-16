@@ -16,7 +16,9 @@
 
   const props = defineProps<
     MenubarLabelProps & {
+      /** Extra classes for the root element, merged with the built-in styles. */
       class?: HTMLAttributes["class"];
+      /** Adds left padding to line up with checkable items. */
       inset?: boolean;
     }
   >();
@@ -29,4 +31,9 @@
       },
     },
   });
+
+  defineSlots<{
+    /** Label text. */
+    default?: () => any;
+  }>();
 </script>

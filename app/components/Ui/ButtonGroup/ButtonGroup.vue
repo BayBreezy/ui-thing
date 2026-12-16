@@ -42,6 +42,12 @@
     /** Additional classes to apply to the button group. */
     class?: HTMLAttributes["class"];
   };
+
+  /**
+   * Joins buttons, inputs and separators into one control. `orientation` is `horizontal` or
+   * `vertical`.
+   */
+  export default {};
 </script>
 
 <script lang="ts" setup>
@@ -50,4 +56,9 @@
   });
 
   const forwarded = reactiveOmit(props, ["orientation", "class"]);
+
+  defineSlots<{
+    /** Buttons, inputs, `UiButtonGroupSeparator` and `UiButtonGroupText`. */
+    default?: () => any;
+  }>();
 </script>

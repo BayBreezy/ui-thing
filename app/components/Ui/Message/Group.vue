@@ -28,4 +28,9 @@
   const props = withDefaults(defineProps<MessageGroupProps>(), {});
 
   const forwarded = reactiveOmit(props, ["class"]);
+
+  defineSlots<{
+    /** Consecutive `UiMessage`s. */
+    default?: () => any;
+  }>();
 </script>

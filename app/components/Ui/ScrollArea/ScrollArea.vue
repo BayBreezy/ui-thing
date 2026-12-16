@@ -13,12 +13,17 @@
   </ScrollAreaRoot>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
   import { ScrollAreaRoot } from "reka-ui";
   import type { ScrollAreaRootProps } from "reka-ui";
   import { normalizeClass } from "vue";
   import type { HTMLAttributes } from "vue";
 
+  /** Area with styled scrollbars. Give it a fixed height or width with `class`. */
+  export default {};
+</script>
+
+<script lang="ts" setup>
   const props = withDefaults(
     defineProps<
       ScrollAreaRootProps & {

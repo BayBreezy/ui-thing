@@ -10,4 +10,9 @@
 
   const props = defineProps<PopoverCloseProps>();
   const forwarded = useForwardProps(props);
+
+  defineSlots<{
+    /** Element that closes the popover. */
+    default?: () => any;
+  }>();
 </script>

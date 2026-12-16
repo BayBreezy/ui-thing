@@ -89,6 +89,7 @@
   });
 
   const emits = defineEmits<{
+    /** Fired when the question becomes answered, unanswered or skipped. */
     "update:status": [status: QuestionnaireItemStatus];
   }>();
 
@@ -508,4 +509,13 @@
     status,
     syncControlledAnswerSelection,
   });
+
+  defineSlots<{
+    /** Title, choices and error of the question. */
+    default?: (props: {
+      active: boolean;
+      invalid: boolean;
+      status: "unanswered" | "answered" | "skipped";
+    }) => any;
+  }>();
 </script>

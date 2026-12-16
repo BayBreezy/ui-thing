@@ -51,10 +51,15 @@
 </template>
 
 <!-- eslint-disable vue/one-component-per-file -->
-<script lang="ts" setup>
+<script lang="ts">
   import { normalizeClass } from "vue";
   import type { HTMLAttributes, PropType } from "vue";
 
+  /** Flip clock, client only. Shows the time, or counts down to `targetDate` with `countdown`. */
+  export default {};
+</script>
+
+<script lang="ts" setup>
   type FlipClockVariants = VariantProps<typeof flipClockVariants>;
   type FlipUnitVariants = VariantProps<typeof flipUnitVariants>;
   type FlipClockSize = NonNullable<FlipClockVariants["size"]>;
@@ -181,6 +186,7 @@
        * @default "auto"
        */
       showDays?: "auto" | "always" | "never";
+      /** Extra classes for the root element, merged with the built-in styles. */
       class?: HTMLAttributes["class"];
       /** Size variant of the flip clock. */
       size?: FlipClockVariants["size"];

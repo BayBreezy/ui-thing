@@ -44,4 +44,9 @@
 <script lang="ts" setup>
   const props = defineProps<EmptyMediaProps>();
   const forwarded = reactiveOmit(props, ["class"]);
+
+  defineSlots<{
+    /** Icon or image. */
+    default?: () => any;
+  }>();
 </script>

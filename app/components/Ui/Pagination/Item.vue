@@ -32,4 +32,9 @@
       size: "icon-sm",
     }
   );
+
+  defineSlots<{
+    /** Replaces the button. */
+    default?: () => any;
+  }>();
 </script>

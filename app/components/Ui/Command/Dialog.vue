@@ -1,7 +1,7 @@
 <template>
   <UiDialog v-bind="forwarded">
     <UiDialogContent
-      :hide-close="showCloseButton"
+      :hide-close="!showCloseButton"
       :translucent="translucent"
       class="overflow-hidden rounded-xl! p-0 shadow-lg"
     >
@@ -16,10 +16,18 @@
   </UiDialog>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
   import { useForwardPropsEmits } from "reka-ui";
   import type { DialogRootEmits, DialogRootProps } from "reka-ui";
 
+  /**
+   * `UiCommand` in a dialog. Bind with `v-model:open`. Put `UiCommandInput` and `UiCommandList` in
+   * the default slot.
+   */
+  export default {};
+</script>
+
+<script lang="ts" setup>
   const props = withDefaults(
     defineProps<
       DialogRootProps & {
@@ -50,12 +58,18 @@
     {
       title: "Command Palette",
       description: "Search for a command to run...",
+      showCloseButton: true,
     }
   );
   const emits = defineEmits<DialogRootEmits>();
 
   const forwarded = useForwardPropsEmits(
-    reactiveOmit(props, "translucent", "highlightOnHover"),
+    reactiveOmit(props, "translucent", "highlightOnHover", "showCloseButton"),
     emits
   );
+
+  defineSlots<{
+    /** Input and list of the command menu. */
+    default?: () => any;
+  }>();
 </script>

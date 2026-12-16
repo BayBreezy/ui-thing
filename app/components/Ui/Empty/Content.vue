@@ -27,4 +27,9 @@
 <script lang="ts" setup>
   const props = defineProps<EmptyContentProps>();
   const forwarded = reactiveOmit(props, ["class"]);
+
+  defineSlots<{
+    /** Actions of the empty state. */
+    default?: () => any;
+  }>();
 </script>

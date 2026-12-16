@@ -49,6 +49,13 @@
        */
       size?: "default" | "xs" | "sm" | "lg";
     };
+
+  /**
+   * Image of a user with a text fallback: `<UiAvatar src="/a.png" alt="Ada" fallback="AL" />`.
+   * `size` is `xs`, `sm`, `default` or `lg`. The default slot replaces both the image and the
+   * fallback.
+   */
+  export default {};
 </script>
 
 <script lang="ts" setup>
@@ -60,4 +67,16 @@
   const styles = tv({
     base: "group/avatar after:border-border relative flex size-8 shrink-0 rounded-full select-none after:absolute after:inset-0 after:rounded-full after:border after:mix-blend-darken data-[size=lg]:size-10 data-[size=sm]:size-6 data-[size=xs]:size-4 dark:after:mix-blend-lighten",
   });
+
+  defineSlots<{
+    /**
+     * Replaces the image and fallback. Add `UiAvatarImage`, `UiAvatarFallback` and `UiAvatarBadge`
+     * yourself.
+     */
+    default?: () => any;
+    /** Replaces the image. */
+    image?: () => any;
+    /** Replaces the fallback. */
+    fallback?: () => any;
+  }>();
 </script>

@@ -9,4 +9,9 @@
   import type { DrawerPortalProps } from "reka-ui";
 
   const props = defineProps<DrawerPortalProps>();
+
+  defineSlots<{
+    /** Content to render in the portal. */
+    default?: () => any;
+  }>();
 </script>

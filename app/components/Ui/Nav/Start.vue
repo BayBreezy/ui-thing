@@ -22,4 +22,9 @@
   const forwarded = reactiveOmit(props, "class");
 
   const styles = tv({ base: "p-2 py-4 md:p-2" });
+
+  defineSlots<{
+    /** Logo and leading content. */
+    default?: () => any;
+  }>();
 </script>

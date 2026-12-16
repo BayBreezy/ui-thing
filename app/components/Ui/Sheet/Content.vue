@@ -39,12 +39,21 @@
   </UiSheetPortal>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
   import { DialogContent, useForwardPropsEmits } from "reka-ui";
   import type { DialogContentEmits, DialogContentProps } from "reka-ui";
   import { normalizeClass } from "vue";
   import type { HTMLAttributes } from "vue";
 
+  /**
+   * Panel of a `UiSheet`, from `side` (`left` by default). It includes the overlay, portal and
+   * close button. Every sheet needs a title. The default slot REPLACES `title`, `description` and
+   * the other slots; use `content` and `footer` to keep the built-in header.
+   */
+  export default {};
+</script>
+
+<script lang="ts" setup>
   defineOptions({ inheritAttrs: false });
 
   // Toasts live outside the sheet, don't treat interacting with them as an outside click.

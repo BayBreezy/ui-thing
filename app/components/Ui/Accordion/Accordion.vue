@@ -37,12 +37,20 @@
     icon?: string;
     [key: string]: any;
   }
+
+  /**
+   * Stack of sections that open and close. Pass `items` for the common case, or compose
+   * `UiAccordionItem`, `UiAccordionTrigger` and `UiAccordionContent` in the default slot. `type` is
+   * `single` or `multiple`.
+   */
+  export default {};
 </script>
 
 <script setup lang="ts">
   const props = withDefaults(
     defineProps<
       AccordionRootProps & {
+        /** Sections to render. Leave out to compose the parts in the default slot. */
         items?: AccordionItem[];
       }
     >(),

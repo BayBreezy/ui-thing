@@ -27,21 +27,37 @@
   </div>
 </template>
 
-<script lang="ts" setup generic="T extends any">
+<script lang="ts">
   import { normalizeClass } from "vue";
   import type { HTMLAttributes } from "vue";
 
+  /** Styled native `<select>`. Put `<option>` elements in the default slot and bind with `v-model`. */
+  export default {};
+</script>
+
+<script lang="ts" setup generic="T extends any">
   const props = defineProps<{
+    /** Extra classes for the root element, merged with the built-in styles. */
     class?: HTMLAttributes["class"];
+    /** Id of the select. */
     id?: string;
+    /** Name used in forms. */
     name?: string;
+    /** Placeholder attribute. */
     placeholder?: string;
+    /** Whether the select is disabled. */
     disabled?: boolean;
+    /** Whether a value is required. */
     required?: boolean;
+    /** Selected value, bound with `v-model`. */
     modelValue?: any;
+    /** Whether several options can be selected. */
     multiple?: boolean;
+    /** Number of visible rows. */
     size?: number;
+    /** Focuses the select on mount. */
     autofocus?: boolean;
+    /** Icon name instead of the chevron. */
     trailingIcon?: string;
   }>();
   const styles = tv({
@@ -56,12 +72,22 @@
 
   defineOptions({ inheritAttrs: false });
   const select = ref<HTMLSelectElement | null>(null);
-  defineEmits<{ "update:modelValue": [value: T] }>();
-  const localModel = defineModel<T>();
+  defineEmits<{
+    /** Fired when the selection changes. */
+    "update:modelValue": [value: T];
+  }>();
+  const localModel = defineModel<T>(); // eslint-disable-line vue/no-dupe-keys
 
   onMounted(() => {
     if (props.autofocus) {
       select.value?.focus();
     }
   });
+
+  defineSlots<{
+    /** `<option>` and `<optgroup>` elements. */
+    default?: () => any;
+    /** Replaces the chevron. */
+    trailingIcon?: () => any;
+  }>();
 </script>

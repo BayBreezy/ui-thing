@@ -49,9 +49,20 @@
      */
     orientation?: VariantProps<typeof fieldStyles>["orientation"];
   };
+
+  /**
+   * Layout for one form control: compose `UiFieldLabel`, the control, `UiFieldDescription` and
+   * `UiFieldError`. It does no validation; `UiVee*` components do.
+   */
+  export default {};
 </script>
 <script lang="ts" setup>
   const props = withDefaults(defineProps<FieldProps>(), {
     orientation: "vertical",
   });
+
+  defineSlots<{
+    /** Label, control, description and error. */
+    default?: () => any;
+  }>();
 </script>

@@ -46,11 +46,23 @@
   export type QuestionnaireNextProps = PrimitiveProps & {
     /** Additional classes to apply to the button. */
     class?: HTMLAttributes["class"];
-    /** @default false */
+    /**
+     * Disables the button.
+     *
+     * @default false
+     */
     disabled?: boolean;
-    /** @default "default" */
+    /**
+     * Size of the button.
+     *
+     * @default "default"
+     */
     size?: VariantProps<typeof buttonStyles>["size"];
-    /** @default "default" */
+    /**
+     * Visual style of the button.
+     *
+     * @default "default"
+     */
     variant?: VariantProps<typeof buttonStyles>["variant"];
   };
 </script>
@@ -64,6 +76,7 @@
   });
 
   const emits = defineEmits<{
+    /** Fired on click. Call `event.preventDefault()` to stay on the current question. */
     click: [event: MouseEvent];
   }>();
 
@@ -86,4 +99,9 @@
       root.goNext();
     }
   }
+
+  defineSlots<{
+    /** Button label. */
+    default?: () => any;
+  }>();
 </script>

@@ -29,4 +29,9 @@
   const styles = tv({
     base: "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end",
   });
+
+  defineSlots<{
+    /** Action buttons. */
+    default?: () => any;
+  }>();
 </script>

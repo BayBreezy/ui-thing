@@ -24,4 +24,9 @@
   const styles = tv({
     base: "bg-primary absolute data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full",
   });
+
+  defineSlots<{
+    /** Usually empty. */
+    default?: () => any;
+  }>();
 </script>

@@ -64,4 +64,9 @@
       },
     },
   });
+
+  defineSlots<{
+    /** Groups and items. */
+    default?: () => any;
+  }>();
 </script>

@@ -44,4 +44,9 @@
       },
     },
   });
+
+  defineSlots<{
+    /** Replaces the icon and title. The trailing icon stays. */
+    default?: () => any;
+  }>();
 </script>

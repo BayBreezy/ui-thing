@@ -42,4 +42,9 @@
   );
 
   const forwarded = reactiveOmit(props, "class", "text", "variant", "size");
+
+  defineSlots<{
+    /** Replaces the `text` label. */
+    default?: () => any;
+  }>();
 </script>

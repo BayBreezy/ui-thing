@@ -14,9 +14,19 @@
   import { normalizeClass } from "vue";
   import type { HTMLAttributes } from "vue";
 
-  const props = defineProps<TagsInputItemTextProps & { class?: HTMLAttributes["class"] }>();
+  const props = defineProps<
+    TagsInputItemTextProps & {
+      /** Extra classes for the root element, merged with the built-in styles. */
+      class?: HTMLAttributes["class"];
+    }
+  >();
   const forwarded = reactiveOmit(props, "class");
   const styles = tv({
     base: "",
   });
+
+  defineSlots<{
+    /** Replaces the tag value. */
+    default?: () => any;
+  }>();
 </script>

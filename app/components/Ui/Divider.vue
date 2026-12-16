@@ -25,11 +25,16 @@
   </Primitive>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
   import { Primitive, Separator } from "reka-ui";
   import { normalizeClass } from "vue";
   import type { HTMLAttributes } from "vue";
 
+  /** Line with an optional label, icon or avatar in the middle. Use `UiSeparator` for a plain line. */
+  export default {};
+</script>
+
+<script lang="ts" setup>
   const props = defineProps<{
     /** Custom class for the divider. */
     class?: HTMLAttributes["class"];
@@ -93,4 +98,15 @@
   });
 
   const { base, border, container, icon: iconClass, label: labelClass } = style();
+
+  defineSlots<{
+    /** Replaces the whole middle content. */
+    default?: () => any;
+    /** Replaces the `label` text. */
+    label?: () => any;
+    /** Replaces the `icon`. */
+    icon?: () => any;
+    /** Replaces the `avatar`. */
+    avatar?: () => any;
+  }>();
 </script>

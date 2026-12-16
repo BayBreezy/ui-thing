@@ -9,4 +9,9 @@
   import type { ComboboxPortalProps } from "reka-ui";
 
   const props = defineProps<ComboboxPortalProps>();
+
+  defineSlots<{
+    /** Content to render in the portal. */
+    default?: () => any;
+  }>();
 </script>

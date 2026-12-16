@@ -85,6 +85,9 @@
       ],
     },
   });
+
+  /** Card with an animated neon border. */
+  export default {};
 </script>
 
 <script lang="ts" setup>
@@ -113,4 +116,9 @@
     updateDimensions();
   });
   watchEffect(updateDimensions);
+
+  defineSlots<{
+    /** Card content. */
+    default?: () => any;
+  }>();
 </script>

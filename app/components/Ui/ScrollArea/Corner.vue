@@ -9,4 +9,9 @@
   import type { ScrollAreaCornerProps } from "reka-ui";
 
   const props = defineProps<ScrollAreaCornerProps>();
+
+  defineSlots<{
+    /** Usually empty. */
+    default?: () => any;
+  }>();
 </script>

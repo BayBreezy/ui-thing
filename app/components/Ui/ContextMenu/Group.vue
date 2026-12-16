@@ -9,4 +9,9 @@
   import type { ContextMenuGroupProps } from "reka-ui";
 
   const props = defineProps<ContextMenuGroupProps>();
+
+  defineSlots<{
+    /** A label and its items. */
+    default?: () => any;
+  }>();
 </script>

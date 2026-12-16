@@ -11,4 +11,9 @@
   const props = defineProps<DropdownMenuSubProps>();
   const emits = defineEmits<DropdownMenuSubEmits>();
   const forwarded = useForwardPropsEmits(props, emits);
+
+  defineSlots<{
+    /** `UiDropdownMenuSubTrigger` and `UiDropdownMenuSubContent`. */
+    default?: () => any;
+  }>();
 </script>

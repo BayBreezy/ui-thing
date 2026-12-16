@@ -53,6 +53,12 @@
     /** Additional classes to apply to the parent element. */
     class?: HTMLAttributes["class"];
   };
+
+  /**
+   * Row with media, text and actions. Compose `UiItemMedia`, `UiItemContent` (`UiItemTitle`,
+   * `UiItemDescription`) and `UiItemActions`.
+   */
+  export default {};
 </script>
 
 <script lang="ts" setup>
@@ -62,4 +68,9 @@
   });
 
   const forwarded = reactiveOmit(props, ["variant", "size", "class"]);
+
+  defineSlots<{
+    /** The parts of the item. */
+    default?: () => any;
+  }>();
 </script>

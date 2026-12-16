@@ -16,6 +16,9 @@
     /** Custom class(es) to add to the separator. */
     class?: HTMLAttributes["class"];
   };
+
+  /** Horizontal or vertical divider line. */
+  export default {};
 </script>
 
 <script lang="ts" setup>

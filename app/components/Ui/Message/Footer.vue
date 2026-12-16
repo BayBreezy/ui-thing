@@ -28,4 +28,9 @@
   const props = withDefaults(defineProps<MessageFooterProps>(), {});
 
   const forwarded = reactiveOmit(props, ["class"]);
+
+  defineSlots<{
+    /** Time, status or actions. */
+    default?: () => any;
+  }>();
 </script>

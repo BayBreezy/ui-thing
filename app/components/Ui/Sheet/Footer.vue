@@ -29,4 +29,9 @@
   const styles = tv({
     base: "mt-auto flex flex-col gap-2 p-4",
   });
+
+  defineSlots<{
+    /** Action buttons. */
+    default?: () => any;
+  }>();
 </script>

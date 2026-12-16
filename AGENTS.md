@@ -35,6 +35,7 @@ Treat these as source-of-truth:
 Treat these as generated or derived and do not hand-edit unless you are intentionally changing the generator output format:
 
 - `server/utils/comp.ts`
+- `server/utils/component-api.ts` (props, events and slots with their JSDoc, from `scripts/create-api.js`)
 - `server/utils/block-examples.ts`
 - `app/utils/block-components.ts`
 - `.nuxt/**`
@@ -77,7 +78,12 @@ If you change markdown docs that embed example code, expect `automd` to refresh 
 - When passing class overrides into `tv()` or slot style builders, normalize them at the boundary with `normalizeClass(props.class) || undefined` instead of narrowing the prop type.
 - Export reusable styles and variant types when other components depend on them. Example: `buttonStyles`.
 - Use `withDefaults(defineProps<...>(), ...)` when defaults exist.
-- Use `defineSlots`, `defineExpose`, and typed emits where they improve the component contract.
+- Use `defineExpose` where it improves the component contract.
+- **Document the API with JSDoc.** It shows on hover in the Vue VS Code extension, on the docs site, and in the `api` field agents get from `get-component`. `node scripts/create-api.js --check` fails when one is missing:
+  - a comment on every own prop (with `@default`) and on every emit member (`defineEmits<{...}>`, not the array form). A `defineModel()` with no matching prop needs a comment above it, which describes the prop;
+  - `defineSlots` with a comment and typed slot props for every `<slot>`;
+  - on family roots (and any part with a trap), a component description: a JSDoc comment on `export default {}` in the plain `<script lang="ts">` block. HTML and `<script setup>` comments are not read.
+  - Put each comment on its own line. A comment after `{` or `;` on the same line is ignored.
 - Preserve accessibility behavior from Reka and existing wrappers. Do not strip ARIA, keyboard, focus, or portal behavior for stylistic cleanup.
 
 ## Naming And Import Conventions

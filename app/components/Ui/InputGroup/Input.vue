@@ -22,4 +22,9 @@
   const props = defineProps<InputProps>();
 
   const forwarded = reactiveOmit(props, ["class"]);
+
+  defineSlots<{
+    /** Not rendered; leave empty. */
+    default?: () => any;
+  }>();
 </script>

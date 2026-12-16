@@ -27,4 +27,9 @@
   const styles = tv({
     base: "bg-border -mx-1 h-px",
   });
+
+  defineSlots<{
+    /** Usually empty. */
+    default?: () => any;
+  }>();
 </script>

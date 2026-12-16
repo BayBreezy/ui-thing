@@ -172,15 +172,38 @@
     effect?: ButtonVariants["effect"];
     /** The text to display in the button. */
     text?: string;
-    /** Should the icon be displayed on the `left` or the `right`? */
+    /**
+     * Side of the hover-reveal `icon`.
+     *
+     * @default "left"
+     */
     iconPlacement?: "left" | "right";
-    /** The icon to display in the button. */
+    /**
+     * Icon that is HIDDEN until the button is hovered; usually paired with `effect="expandIcon"`.
+     * For an icon that is always visible, put `<Icon>` in the default slot instead.
+     */
     icon?: string;
     /** The icon to display when the button is loading. */
     loadingIcon?: string;
     /** Applies an inset skeuomorphic shadow for a tactile, raised appearance. */
     skeuomorphic?: boolean;
   };
+
+  /**
+   * Button or link. Renders `<button type="button">`, or a `NuxtLink` when `to`, `href` or `target`
+   * is set.
+   *
+   * - `variant` sets the colors: `default`, `destructive`, `outline`, `secondary`, `ghost`, `link`,
+   *   `gradient`. Animations such as `shine` and `underline` are values of `effect`, not of
+   *   `variant`.
+   * - The label is the default slot or the `text` prop.
+   * - `icon` is HIDDEN until hover. For an icon that is always visible, put it in the default slot:
+   *   `<UiButton><Icon name="lucide:plus" /> Add</UiButton>`.
+   * - Icon only: `<UiButton size="icon" aria-label="Add"><Icon name="lucide:plus" /></UiButton>`.
+   * - `loading` adds a spinner and disables the button.
+   * - Set `type="submit"` to submit a form.
+   */
+  export default {};
 </script>
 
 <script setup lang="ts">
@@ -220,4 +243,15 @@
       "type"
     )
   );
+
+  defineSlots<{
+    /** Content before the label, always visible. Replaces the left hover `icon`. */
+    iconLeft?: () => any;
+    /** Replaces the loading spinner. It renders whether or not `loading` is set. */
+    loading?: () => any;
+    /** The label. Replaces `text`. Put a static `<Icon>` here. */
+    default?: () => any;
+    /** Content after the label, always visible. Replaces the right hover `icon`. */
+    iconRight?: () => any;
+  }>();
 </script>

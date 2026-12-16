@@ -19,6 +19,7 @@
     ContextMenuItemIndicatorProps & {
       /** The icon to display. */
       icon?: string;
+      /** Extra classes for the root element, merged with the built-in styles. */
       class?: HTMLAttributes["class"];
     }
   >();
@@ -27,4 +28,9 @@
   const styles = tv({
     base: "flex items-center justify-center",
   });
+
+  defineSlots<{
+    /** Replaces the indicator icon. */
+    default?: () => any;
+  }>();
 </script>

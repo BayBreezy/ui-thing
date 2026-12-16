@@ -50,10 +50,27 @@
     childClass?: HTMLAttributes["class"];
     /** Custom class(es) to add to the inner element. */
     innerClass?: HTMLAttributes["class"];
+    /**
+     * Style of the bar.
+     *
+     * @default "default"
+     */
     intent?: "default" | "float" | "inset";
+    /** Whether the bar sticks to the top. */
     isSticky?: boolean;
+    /**
+     * Side the mobile sheet opens from.
+     *
+     * @default "left"
+     */
     side?: "left" | "right";
   };
+
+  /**
+   * Responsive top navigation. It must be inside `UiNavProvider`; on small screens its content
+   * moves into a sheet opened by `UiNavTrigger`.
+   */
+  export default {};
 </script>
 
 <script lang="ts" setup>
@@ -102,4 +119,9 @@
       isSticky: false,
     },
   });
+
+  defineSlots<{
+    /** Navigation content. */
+    default?: () => any;
+  }>();
 </script>

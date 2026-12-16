@@ -29,4 +29,9 @@
   const styles = tv({
     base: "[[data-slot=autocomplete-group]:not([hidden])~&:not([hidden])]:border-border [[data-slot=autocomplete-group]:not([hidden])~&:not([hidden])]:mt-1 [[data-slot=autocomplete-group]:not([hidden])~&:not([hidden])]:border-t [[data-slot=autocomplete-group]:not([hidden])~&:not([hidden])]:pt-1",
   });
+
+  defineSlots<{
+    /** A label and its items. */
+    default?: () => any;
+  }>();
 </script>

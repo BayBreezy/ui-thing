@@ -124,6 +124,12 @@
     /** A regex or a function that returns `true` when the password satisfies the requirement. */
     test: RegExp | ((value: string) => boolean);
   }
+
+  /**
+   * Vee-validate password input with a show/hide button and optional strength meter and requirement
+   * list.
+   */
+  export default {};
 </script>
 
 <script lang="ts" setup>
@@ -134,17 +140,29 @@
 
   const props = withDefaults(
     defineProps<{
+      /** Label shown above the field. */
       label?: string;
+      /** Extra text shown next to the label. */
       labelHint?: string;
+      /** Icon name shown inside the field, on the left. */
       icon?: string;
+      /** Help text shown under the field while there is no error. */
       hint?: string;
+      /** Whether the field is disabled. */
       disabled?: boolean;
+      /** The field value, bound with `v-model`. Also used as the initial value. */
       modelValue?: string;
+      /** Field name. Registers the field with the surrounding `useForm()`. */
       name?: string;
+      /** Id of the control. Generated when omitted. */
       id?: string;
+      /** Vee-validate rules for this field. Not needed when the form has a validation schema. */
       rules?: any;
+      /** Whether to validate as soon as the field mounts. */
       validateOnMount?: boolean;
+      /** Placeholder text. */
       placeholder?: string;
+      /** Marks the field as required and adds a `*` to the label. */
       required?: boolean;
       /** Show the show/hide password toggle button. */
       showToggle?: boolean;
@@ -232,4 +250,15 @@
   );
 
   const ariaInvalid = computed(() => (errorMessage.value ? true : undefined));
+
+  defineSlots<{
+    /** Replaces the leading icon. */
+    icon?: () => any;
+    /** Replaces the show/hide button. */
+    toggle?: (props: { visible: boolean }) => any;
+    /** Replaces the hint. */
+    hint?: (props: { errorMessage: string | undefined; value: string }) => any;
+    /** Replaces the error message. */
+    errorMessage?: (props: { errorMessage: string | undefined; value: string }) => any;
+  }>();
 </script>

@@ -28,4 +28,9 @@
       "group-has-data-navbar-sticky/navbar:bg-background group-has-data-navbar-sticky/navbar:sticky group-has-data-navbar-sticky/navbar:top-0 group-has-data-navbar-sticky/navbar:border-b",
     ],
   });
+
+  defineSlots<{
+    /** Content of the mobile bar. */
+    default?: () => any;
+  }>();
 </script>

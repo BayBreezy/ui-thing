@@ -20,10 +20,21 @@
     /** Additional classes to apply to the root element. */
     class?: HTMLAttributes["class"];
   };
+
+  /**
+   * Chat scroll area that follows new messages. Wrap it in `UiMessageScrollerProvider`, then
+   * compose `UiMessageScrollerViewport` > `UiMessageScrollerContent` > `UiMessageScrollerItem`.
+   */
+  export default {};
 </script>
 
 <script lang="ts" setup>
   const props = defineProps<MessageScrollerProps>();
 
   const { setRootElement } = useMessageScrollerContext();
+
+  defineSlots<{
+    /** Viewport and scroll button. */
+    default?: () => any;
+  }>();
 </script>

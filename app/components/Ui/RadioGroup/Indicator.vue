@@ -32,4 +32,9 @@
   const styles = tv({
     base: "relative flex items-center justify-center",
   });
+
+  defineSlots<{
+    /** Replaces the dot icon. */
+    default?: () => any;
+  }>();
 </script>

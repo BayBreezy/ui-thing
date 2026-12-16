@@ -5,7 +5,8 @@
         Last request:
         <span class="font-mono">{{ lastRequest || "waiting for the first request..." }}</span>
       </p>
-      <UiButton size="sm" variant="outline" icon="lucide:refresh-cw" @click="reload">
+      <UiButton size="sm" variant="outline" @click="reload">
+        <Icon name="lucide:refresh-cw" class="size-4" />
         Reload
       </UiButton>
     </div>

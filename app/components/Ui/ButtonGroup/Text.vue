@@ -28,4 +28,9 @@
   const props = defineProps<ButtonGroupTextProps>();
 
   const forwarded = reactiveOmit(props, ["class"]);
+
+  defineSlots<{
+    /** Static text or icon inside the group. */
+    default?: () => any;
+  }>();
 </script>

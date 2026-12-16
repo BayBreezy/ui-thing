@@ -34,9 +34,13 @@
 
   const props = withDefaults(
     defineProps<{
+      /** Accessible name of the button. */
       ariaLabel?: string;
+      /** Extra classes for the root element, merged with the built-in styles. */
       class?: HTMLAttributes["class"];
+      /** Called after the navbar is toggled. */
       onClick?: (event: MouseEvent) => void;
+      /** Icon name of the button. */
       icon?: string;
     }>(),
     {

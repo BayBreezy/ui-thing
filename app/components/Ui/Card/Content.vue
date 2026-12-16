@@ -31,4 +31,9 @@
   const styles = tv({
     base: "px-6",
   });
+
+  defineSlots<{
+    /** Body of the card. Replaces `content`. */
+    default?: () => any;
+  }>();
 </script>

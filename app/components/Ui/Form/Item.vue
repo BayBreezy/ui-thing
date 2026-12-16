@@ -22,6 +22,9 @@
   import type { HTMLAttributes, InjectionKey } from "vue";
 
   export const FORM_ITEM_INJECTION_KEY = Symbol() as InjectionKey<string>;
+
+  /** Low level field wrapper for use inside a vee-validate field. Prefer the `UiVee*` components. */
+  export default {};
 </script>
 
 <script lang="ts" setup>
@@ -31,12 +34,28 @@
   provide(FORM_ITEM_INJECTION_KEY, id);
 
   const props = defineProps<{
+    /** Extra classes for the root element, merged with the built-in styles. */
     class?: HTMLAttributes["class"];
+    /** Label text. */
     label?: string;
+    /** Help text under the control. */
     description?: string;
+    /** Extra text next to the label. */
     hint?: string;
+    /** Whether to hide the validation message. */
     hideMessage?: boolean;
   }>();
 
   const styles = tv({ base: "space-y-1.5" });
+
+  defineSlots<{
+    /** The form control. */
+    default?: () => any;
+    /** Replaces the label. */
+    label?: () => any;
+    /** Replaces the description. */
+    description?: () => any;
+    /** Replaces the validation message. */
+    errorMessage?: () => any;
+  }>();
 </script>

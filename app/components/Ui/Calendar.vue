@@ -4,7 +4,7 @@
       v-bind="{ ...forwarded, ...$attrs }"
       ref="calendarRef"
       :attributes="props.attributes"
-      :trim-weeks="props.trimWeeks || true"
+      :trim-weeks="props.trimWeeks"
       :is-dark="$colorMode.value == 'dark'"
     >
       <template v-for="(_, slot) in $slots" #[slot]="scope">
@@ -189,6 +189,12 @@
     span: number;
     repeat?: Partial<DateRepeatConfig>;
   }
+
+  /**
+   * V-calendar wrapper, client only. It has no `v-model`: react to `@dayclick` and mark days with
+   * `attributes`. Use `UiDatepicker` to bind a date.
+   */
+  export default {};
 </script>
 
 <script lang="ts" setup>
@@ -198,12 +204,29 @@
 
   interface Props extends /* @vue-ignore */ Partial<InstanceType<typeof Calendar>["$props"]> {}
 
-  const props = defineProps<
-    Props & { trimWeeks?: boolean; attributes?: Partial<AttributeConfig> }
-  >();
+  const props = withDefaults(
+    defineProps<
+      Props & {
+        /**
+         * Whether to hide weeks that have no days of the current month.
+         *
+         * @default true
+         */
+        trimWeeks?: boolean;
+        /** Highlights, dots, bars and popovers for dates. */
+        attributes?: Partial<AttributeConfig>;
+      }
+    >(),
+    { trimWeeks: true }
+  );
 
   const forwarded = useForwardPropsEmits(reactiveOmit(props, ["trimWeeks", "attributes"]));
   defineExpose({ calendarRef });
+
+  defineSlots<{
+    /** Every slot is passed to v-calendar, such as `footer` or `day-content`. */
+    [name: string]: ((props: any) => any) | undefined;
+  }>();
 </script>
 
 <style>

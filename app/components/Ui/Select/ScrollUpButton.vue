@@ -20,6 +20,7 @@
     SelectScrollUpButtonProps & {
       /** Icon to render. */
       icon?: string;
+      /** Extra classes for the root element, merged with the built-in styles. */
       class?: HTMLAttributes["class"];
     }
   >();
@@ -27,4 +28,9 @@
   const styles = tv({
     base: "flex cursor-default items-center justify-center py-1",
   });
+
+  defineSlots<{
+    /** Replaces the icon. */
+    default?: () => any;
+  }>();
 </script>

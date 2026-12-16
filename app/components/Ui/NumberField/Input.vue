@@ -15,6 +15,7 @@
   const props = withDefaults(
     defineProps<
       NumberFieldInputProps & {
+        /** Extra classes for the root element, merged with the built-in styles. */
         class?: HTMLAttributes["class"];
       }
     >(),

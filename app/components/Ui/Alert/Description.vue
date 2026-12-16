@@ -8,12 +8,17 @@
   </Primitive>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
   import { Primitive } from "reka-ui";
   import type { PrimitiveProps } from "reka-ui";
   import { normalizeClass } from "vue";
   import type { HTMLAttributes } from "vue";
 
+  /** Text of a `UiAlert`. Used automatically for the `description` prop. */
+  export default {};
+</script>
+
+<script lang="ts" setup>
   const props = withDefaults(
     defineProps<
       PrimitiveProps & {
@@ -31,4 +36,9 @@
   const styles = tv({
     base: "col-start-2 grid justify-items-start gap-1 text-sm [&_p]:leading-relaxed",
   });
+
+  defineSlots<{
+    /** Replaces the `description` text. */
+    default?: () => any;
+  }>();
 </script>

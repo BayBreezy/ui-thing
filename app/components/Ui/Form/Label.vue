@@ -19,7 +19,14 @@
 
   defineOptions({ inheritAttrs: false });
   const props = defineProps<
-    LabelProps & { class?: HTMLAttributes["class"]; label?: string; hint?: string }
+    LabelProps & {
+      /** Extra classes for the root element, merged with the built-in styles. */
+      class?: HTMLAttributes["class"];
+      /** Label text. */
+      label?: string;
+      /** Extra text next to the label. */
+      hint?: string;
+    }
   >();
 
   const { error, formItemId } = useFormField();
@@ -32,4 +39,9 @@
       },
     },
   });
+
+  defineSlots<{
+    /** Replaces the label and hint. */
+    default?: () => any;
+  }>();
 </script>

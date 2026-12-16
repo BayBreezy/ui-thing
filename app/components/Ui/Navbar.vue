@@ -7,13 +7,18 @@
   </Primitive>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
   import { reactiveOmit } from "@vueuse/core";
   import { Primitive, useForwardProps } from "reka-ui";
   import type { PrimitiveProps } from "reka-ui";
   import { normalizeClass } from "vue";
   import type { HTMLAttributes } from "vue";
 
+  /** Header bar. Set `sticky` to keep it at the top. */
+  export default {};
+</script>
+
+<script lang="ts" setup>
   const props = withDefaults(
     defineProps<
       PrimitiveProps & {
@@ -38,4 +43,9 @@
       },
     },
   });
+
+  defineSlots<{
+    /** Content of the bar. */
+    default?: () => any;
+  }>();
 </script>

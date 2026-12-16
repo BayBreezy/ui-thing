@@ -44,6 +44,12 @@
   export type BadgeGroupColor = BadgeColor;
   export type BadgeGroupTheme = "light" | "modern";
   export type BadgeGroupAlign = "leading" | "trailing";
+
+  /**
+   * Announcement pill: an addon badge next to a short message. `addonText` is the badge; the
+   * message goes in the default slot.
+   */
+  export default {};
 </script>
 
 <script setup lang="ts">
@@ -182,4 +188,9 @@
 
     return [colorCls, sizeCls].filter(Boolean).join(" ");
   });
+
+  defineSlots<{
+    /** The message next to the addon badge. */
+    default?: () => any;
+  }>();
 </script>

@@ -44,11 +44,23 @@
   export type QuestionnaireSkipProps = PrimitiveProps & {
     /** Additional classes to apply to the button. */
     class?: HTMLAttributes["class"];
-    /** @default false */
+    /**
+     * Disables the button.
+     *
+     * @default false
+     */
     disabled?: boolean;
-    /** @default "default" */
+    /**
+     * Size of the button.
+     *
+     * @default "default"
+     */
     size?: VariantProps<typeof buttonStyles>["size"];
-    /** @default "outline" */
+    /**
+     * Visual style of the button.
+     *
+     * @default "outline"
+     */
     variant?: VariantProps<typeof buttonStyles>["variant"];
   };
 </script>
@@ -62,6 +74,7 @@
   });
 
   const emits = defineEmits<{
+    /** Fired on click. Call `event.preventDefault()` to stay on the current question. */
     click: [event: MouseEvent];
   }>();
 
@@ -83,4 +96,9 @@
       root.skipCurrent();
     }
   }
+
+  defineSlots<{
+    /** Button label. */
+    default?: () => any;
+  }>();
 </script>

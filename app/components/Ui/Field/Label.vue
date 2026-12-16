@@ -22,4 +22,9 @@
 </script>
 <script lang="ts" setup>
   const props = defineProps<LabelProps>();
+
+  defineSlots<{
+    /** Label text. */
+    default?: () => any;
+  }>();
 </script>

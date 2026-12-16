@@ -28,4 +28,9 @@
   const styles = tv({
     base: "size-4 shrink-0 opacity-50",
   });
+
+  defineSlots<{
+    /** Replaces the icon. */
+    default?: () => any;
+  }>();
 </script>

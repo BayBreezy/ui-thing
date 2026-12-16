@@ -9,4 +9,9 @@
   import type { ContextMenuPortalProps } from "reka-ui";
 
   const props = defineProps<ContextMenuPortalProps>();
+
+  defineSlots<{
+    /** Content to render in the portal. */
+    default?: () => any;
+  }>();
 </script>

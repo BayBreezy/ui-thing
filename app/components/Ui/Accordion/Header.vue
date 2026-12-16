@@ -26,4 +26,9 @@
   >();
 
   const forwarded = reactiveOmit(props, "class");
+
+  defineSlots<{
+    /** The `UiAccordionTrigger`. */
+    default?: () => any;
+  }>();
 </script>

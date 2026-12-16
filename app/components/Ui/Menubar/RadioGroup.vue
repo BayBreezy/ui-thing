@@ -11,4 +11,9 @@
   const props = defineProps<MenubarRadioGroupProps>();
   const emits = defineEmits<MenubarRadioGroupEmits>();
   const forwarded = useForwardPropsEmits(props, emits);
+
+  defineSlots<{
+    /** `UiMenubarRadioItem`s. */
+    default?: () => any;
+  }>();
 </script>

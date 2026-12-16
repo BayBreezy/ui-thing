@@ -25,4 +25,9 @@
   const styles = tv({
     base: "focus-visible:ring-ring/50 [scrollbar-width:none] rounded-md outline-none focus-visible:ring-[3px] [&::-webkit-scrollbar]:hidden",
   });
+
+  defineSlots<{
+    /** `UiRekaCarouselContent`. */
+    default?: () => any;
+  }>();
 </script>

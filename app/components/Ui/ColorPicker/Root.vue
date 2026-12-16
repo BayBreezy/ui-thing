@@ -4,26 +4,60 @@
   </div>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
   import { colord } from "colord";
   import type { Colord } from "colord";
   import { normalizeClass } from "vue";
   import type { HTMLAttributes } from "vue";
 
+  /** State holder for custom color picker layouts. Place the `UiColorPicker*` controls inside. */
+  export default {};
+</script>
+
+<script lang="ts" setup>
   const styles = tv({
     base: "w-full",
   });
 
   const props = withDefaults(
     defineProps<{
+      /**
+       * Selected color as a string, bound with `v-model`.
+       *
+       * @default "#ff5733"
+       */
       modelValue?: string;
+      /**
+       * Format of the emitted value and of the text input.
+       *
+       * @default "hex"
+       */
       format?: ColorFormat;
+      /** Whether to show the opacity slider. Hex values then include the alpha. */
       showAlpha?: boolean;
+      /**
+       * Whether to show the format select.
+       *
+       * @default true
+       */
       showFormatToggle?: boolean;
+      /**
+       * Whether to show the text input.
+       *
+       * @default true
+       */
       showInput?: boolean;
+      /** Whether to show the `presets` swatches. */
       showPresets?: boolean;
+      /**
+       * Whether to show the preview swatch.
+       *
+       * @default true
+       */
       showResult?: boolean;
+      /** Colors offered as swatches. Needs `showPresets`. */
       presets?: string[];
+      /** Extra classes for the root element, merged with the built-in styles. */
       class?: HTMLAttributes["class"];
     }>(),
     {
@@ -39,7 +73,9 @@
   );
 
   const emit = defineEmits<{
+    /** Fired when the color changes. */
     "update:modelValue": [value: string];
+    /** Fired when another format is selected. */
     "update:format": [format: ColorFormat];
   }>();
 
@@ -196,4 +232,9 @@
   };
 
   provide(COLOR_PICKER_CTX, ctx);
+
+  defineSlots<{
+    /** `UiColorPicker*` controls. */
+    default?: () => any;
+  }>();
 </script>

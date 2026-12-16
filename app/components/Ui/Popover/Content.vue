@@ -26,8 +26,11 @@
   const props = withDefaults(
     defineProps<
       PopoverContentProps & {
+        /** Element or selector to render the panel into. */
         to?: string | HTMLElement;
+        /** Extra classes for the root element, merged with the built-in styles. */
         class?: HTMLAttributes["class"];
+        /** Whether to render the panel with a translucent surface. */
         translucent?: boolean;
       }
     >(),
@@ -52,4 +55,9 @@
       },
     },
   });
+
+  defineSlots<{
+    /** Content of the popover. */
+    default?: () => any;
+  }>();
 </script>

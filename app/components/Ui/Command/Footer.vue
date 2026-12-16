@@ -37,4 +37,13 @@
 
 <script lang="ts" setup>
   const props = defineProps<CommandFooterProps>();
+
+  defineSlots<{
+    /** Replaces the keyboard hints. */
+    default?: () => any;
+    /** Replaces the arrow key hint. */
+    navigate?: () => any;
+    /** Replaces the escape key hint. */
+    escape?: () => any;
+  }>();
 </script>

@@ -54,4 +54,9 @@
       },
     },
   });
+
+  defineSlots<{
+    /** Items of the submenu. */
+    default?: () => any;
+  }>();
 </script>

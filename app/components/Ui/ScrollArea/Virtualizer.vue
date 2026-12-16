@@ -11,6 +11,7 @@
 </template>
 
 <script lang="ts" setup generic="T">
+  import type { VirtualItem, Virtualizer } from "@tanstack/vue-virtual";
   import { ScrollAreaVirtualizer, useForwardProps } from "reka-ui";
   import type { ScrollAreaVirtualizerProps } from "reka-ui";
   import { normalizeClass } from "vue";
@@ -34,4 +35,13 @@
   const styles = tv({
     base: "",
   });
+
+  defineSlots<{
+    /** Renders one option of the virtualized list. */
+    default?: (props: {
+      option: T;
+      virtualizer: Virtualizer<HTMLElement, Element>;
+      virtualItem: VirtualItem;
+    }) => any;
+  }>();
 </script>

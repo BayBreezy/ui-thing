@@ -60,4 +60,9 @@
   });
 
   onBeforeUnmount(() => unregisterTitle?.());
+
+  defineSlots<{
+    /** The question. */
+    default?: () => any;
+  }>();
 </script>

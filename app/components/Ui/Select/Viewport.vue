@@ -16,6 +16,7 @@
 
   const props = defineProps<
     SelectViewportProps & {
+      /** Positioning mode of the surrounding content. */
       position?: "item-aligned" | "popper";
       /** Custom class(es) to add to the parent. */
       class?: HTMLAttributes["class"];
@@ -32,4 +33,9 @@
       },
     },
   });
+
+  defineSlots<{
+    /** The options. */
+    default?: () => any;
+  }>();
 </script>

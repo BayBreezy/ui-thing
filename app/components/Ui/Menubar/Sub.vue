@@ -11,4 +11,9 @@
   const props = defineProps<MenubarSubProps>();
   const emits = defineEmits<MenubarSubEmits>();
   const forwarded = useForwardPropsEmits(props, emits);
+
+  defineSlots<{
+    /** `UiMenubarSubTrigger` and `UiMenubarSubContent`. */
+    default?: () => any;
+  }>();
 </script>

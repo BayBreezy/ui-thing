@@ -9,13 +9,21 @@
   />
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
   import { defu } from "defu";
   import { normalizeClass } from "vue";
   import type { HTMLAttributes } from "vue";
   import { useCurrencyInput } from "vue-currency-input";
   import type { CurrencyInputOptions } from "vue-currency-input";
 
+  /**
+   * Text input that formats a currency amount. Configure with `options` (currency, locale) and bind
+   * with `v-model`.
+   */
+  export default {};
+</script>
+
+<script lang="ts" setup>
   const props = defineProps<{
     /** Custom class(es) to add to the input element. */
     class?: HTMLAttributes["class"];
@@ -29,6 +37,7 @@
     disabled?: boolean;
     /** Whether the input is required. */
     required?: boolean;
+    /** The amount, bound with `v-model`. */
     modelValue?: any;
     /**
      * Options for the currency input.

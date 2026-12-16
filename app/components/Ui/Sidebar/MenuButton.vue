@@ -30,6 +30,7 @@
   const props = withDefaults(
     defineProps<
       SidebarMenuButtonProps & {
+        /** Tooltip shown while the sidebar is collapsed to icons. */
         tooltip?: string | Component;
       }
     >(),
@@ -43,4 +44,9 @@
   const { isMobile, state } = useSidebar();
 
   const forwarded = useForwardProps(reactiveOmit(props, ["tooltip"]));
+
+  defineSlots<{
+    /** Icon and label. */
+    default?: () => any;
+  }>();
 </script>

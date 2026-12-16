@@ -24,10 +24,15 @@
 
   const props = defineProps<
     MenubarSubTriggerProps & {
+      /** Extra classes for the root element, merged with the built-in styles. */
       class?: HTMLAttributes["class"];
+      /** Adds left padding to line up with checkable items. */
       inset?: boolean;
+      /** Icon name shown in the item. */
       icon?: string;
+      /** Text of the item. */
       title?: string;
+      /** Icon at the end instead of the chevron. */
       trailingIcon?: string;
     }
   >();
@@ -40,4 +45,9 @@
       },
     },
   });
+
+  defineSlots<{
+    /** Replaces the icon and title. The trailing icon stays. */
+    default?: () => any;
+  }>();
 </script>

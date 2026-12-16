@@ -43,4 +43,9 @@
   const props = withDefaults(defineProps<SidebarMenuActionProps>(), {
     as: "button",
   });
+
+  defineSlots<{
+    /** Icon button on the row. */
+    default?: () => any;
+  }>();
 </script>

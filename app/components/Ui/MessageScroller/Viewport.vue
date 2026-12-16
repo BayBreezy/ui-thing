@@ -95,4 +95,9 @@
       resizeObserver.observe(element);
     }
   }
+
+  defineSlots<{
+    /** `UiMessageScrollerContent`. */
+    default?: () => any;
+  }>();
 </script>

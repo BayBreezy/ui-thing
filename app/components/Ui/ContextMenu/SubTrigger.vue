@@ -39,4 +39,9 @@
       },
     },
   });
+
+  defineSlots<{
+    /** Replaces the `title` text. The chevron stays. */
+    default?: () => any;
+  }>();
 </script>

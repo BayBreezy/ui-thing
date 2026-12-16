@@ -19,6 +19,7 @@
       TabsListProps & {
         /** Custom class(es) to add to parent element. */
         class?: HTMLAttributes["class"];
+        /** Pill style. Set `false` for the underline style; set it on the triggers too. */
         pill?: boolean;
       }
     >(),
@@ -34,4 +35,9 @@
       },
     },
   });
+
+  defineSlots<{
+    /** `UiTabsTrigger`s. */
+    default?: () => any;
+  }>();
 </script>

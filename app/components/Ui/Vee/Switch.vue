@@ -2,6 +2,7 @@
   <div :class="styles({ class: normalizeClass(props.class) || undefined })">
     <UiSwitch
       :id="inputId"
+      :aria-invalid="!!errorMessage"
       v-bind="$attrs"
       :name="name"
       :required="required"
@@ -49,28 +50,45 @@
   </div>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
   import { AnimatePresence, motion } from "motion-v";
   import { normalizeClass } from "vue";
   import type { HTMLAttributes } from "vue";
 
+  /** `UiSwitch` with label, hint and vee-validate error. */
+  export default {};
+</script>
+
+<script lang="ts" setup>
   const variants = {
     initial: { opacity: 0, y: -2 },
     animate: { opacity: 1, y: 0 },
   };
 
   const props = defineProps<{
+    /** Label shown above the field. */
     label?: string;
+    /** Help text shown under the field while there is no error. */
     hint?: string;
+    /** The field value, bound with `v-model`. Also used as the initial value. */
     modelValue?: any;
+    /** Field name. Registers the field with the surrounding `useForm()`. */
     name?: string;
+    /** Id of the control. Generated when omitted. */
     id?: string;
+    /** Vee-validate rules for this field. Not needed when the form has a validation schema. */
     rules?: any;
+    /** Whether to validate as soon as the field mounts. */
     validateOnMount?: boolean;
+    /** Marks the field as required and adds a `*` to the label. */
     required?: boolean;
+    /** Whether the field is disabled. */
     disabled?: boolean;
+    /** Value when on (`true` when not set). */
     trueValue?: any;
+    /** Value when off (`false` when not set). */
     falseValue?: any;
+    /** Extra classes for the wrapper element. */
     class?: HTMLAttributes["class"];
   }>();
 
@@ -95,4 +113,16 @@
       syncVModel: true,
     }
   );
+
+  defineSlots<{
+    /** Replaces the label. */
+    label?: (props: { errorMessage: string | undefined; checked: boolean | undefined }) => any;
+    /** Replaces the hint. */
+    hint?: (props: { errorMessage: string | undefined; checked: boolean | undefined }) => any;
+    /** Replaces the error message. */
+    errorMessage?: (props: {
+      errorMessage: string | undefined;
+      checked: boolean | undefined;
+    }) => any;
+  }>();
 </script>

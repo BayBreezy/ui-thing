@@ -25,4 +25,9 @@
   const styles = tv({
     base: "data-[orientation=horizontal]:-ms-4 data-[orientation=vertical]:-mt-4 data-[orientation=vertical]:h-[calc(100%+1rem)]",
   });
+
+  defineSlots<{
+    /** `UiRekaCarouselItem`s. */
+    default?: () => any;
+  }>();
 </script>

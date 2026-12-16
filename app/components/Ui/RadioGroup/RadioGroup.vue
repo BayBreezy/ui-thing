@@ -8,12 +8,20 @@
   </RadioGroupRoot>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
   import { RadioGroupRoot, useForwardPropsEmits } from "reka-ui";
   import type { RadioGroupRootEmits, RadioGroupRootProps } from "reka-ui";
   import { normalizeClass } from "vue";
   import type { HTMLAttributes } from "vue";
 
+  /**
+   * Single choice from a set. Add a `UiRadioGroupItem` with a `value` and a `<UiLabel :for>` for
+   * each option.
+   */
+  export default {};
+</script>
+
+<script lang="ts" setup>
   const props = withDefaults(
     defineProps<
       RadioGroupRootProps & {
@@ -31,4 +39,9 @@
   const forwarded = useForwardPropsEmits(reactiveOmit(props, "class"), emits);
 
   const styles = tv({ base: "grid gap-3" });
+
+  defineSlots<{
+    /** Items and their labels. */
+    default?: () => any;
+  }>();
 </script>

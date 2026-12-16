@@ -33,4 +33,9 @@
   const styles = tv({
     base: "text-muted-foreground text-sm",
   });
+
+  defineSlots<{
+    /** Replaces the `description` text. */
+    default?: () => any;
+  }>();
 </script>

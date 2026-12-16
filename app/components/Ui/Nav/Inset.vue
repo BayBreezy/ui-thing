@@ -31,4 +31,9 @@
   const styles = tv({
     base: ["bg-background flex flex-1 flex-col pb-2 md:px-2"],
   });
+
+  defineSlots<{
+    /** Page content beside an `inset` navbar. */
+    default?: () => any;
+  }>();
 </script>

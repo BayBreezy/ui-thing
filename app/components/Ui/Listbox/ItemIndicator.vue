@@ -16,11 +16,21 @@
   import type { HTMLAttributes } from "vue";
 
   const props = defineProps<
-    ListboxItemIndicatorProps & { class?: HTMLAttributes["class"]; icon?: string }
+    ListboxItemIndicatorProps & {
+      /** Extra classes for the root element, merged with the built-in styles. */
+      class?: HTMLAttributes["class"];
+      /** Icon that marks the selected option. */
+      icon?: string;
+    }
   >();
   const forwarded = useForwardPropsEmits(reactiveOmit(props, "class"));
 
   const styles = tv({
     base: "text-primary size-4 shrink-0",
   });
+
+  defineSlots<{
+    /** Replaces the indicator icon. */
+    default?: () => any;
+  }>();
 </script>

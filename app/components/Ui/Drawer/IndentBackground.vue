@@ -24,4 +24,9 @@
   const styles = tv({
     base: "bg-muted absolute inset-0",
   });
+
+  defineSlots<{
+    /** Usually empty. */
+    default?: () => any;
+  }>();
 </script>

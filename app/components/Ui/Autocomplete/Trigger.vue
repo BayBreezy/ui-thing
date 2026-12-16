@@ -22,4 +22,9 @@
   >();
   const forwarded = reactiveOmit(props, "class");
   const styles = tv({ base: "inline-flex shrink-0 cursor-pointer items-center justify-center" });
+
+  defineSlots<{
+    /** Content of the open button. */
+    default?: () => any;
+  }>();
 </script>

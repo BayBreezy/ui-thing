@@ -29,4 +29,9 @@
   const styles = tv({
     base: "flex flex-col gap-1.5 p-4",
   });
+
+  defineSlots<{
+    /** Title and description. */
+    default?: () => any;
+  }>();
 </script>

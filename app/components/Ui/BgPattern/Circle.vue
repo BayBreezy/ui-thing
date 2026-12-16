@@ -91,6 +91,9 @@
       radii: [47.5, 71.5, 95.5, 119.5, 143.5, 167.5],
     },
   };
+
+  /** Decorative concentric circles that fade out, for section backgrounds. Position it with `class`. */
+  export default {};
 </script>
 
 <script lang="ts" setup>

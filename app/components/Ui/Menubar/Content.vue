@@ -26,8 +26,11 @@
   const props = withDefaults(
     defineProps<
       MenubarContentProps & {
+        /** Element or selector to render the panel into. */
         to?: string | HTMLElement;
+        /** Extra classes for the root element, merged with the built-in styles. */
         class?: HTMLAttributes["class"];
+        /** Whether to render the panel with a translucent surface. */
         translucent?: boolean;
       }
     >(),
@@ -54,4 +57,9 @@
       },
     },
   });
+
+  defineSlots<{
+    /** Items, labels, separators and submenus. */
+    default?: () => any;
+  }>();
 </script>

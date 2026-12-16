@@ -22,6 +22,7 @@
             class: normalizeClass(props.class) || undefined,
           })
         "
+        :aria-invalid="!!errorMessage"
         v-bind="{ ...forwarded, ...$attrs }"
         @change="handleChange"
         @input="handleChange"
@@ -178,6 +179,9 @@
     /** The value to use when the checkbox is unchecked. */
     unCheckedValue?: any;
   };
+
+  /** Native checkbox with label, description and vee-validate error. */
+  export default {};
 </script>
 
 <script lang="ts" setup>
@@ -218,4 +222,11 @@
       uncheckedValue: props.unCheckedValue || false,
     }
   );
+
+  defineSlots<{
+    /** Replaces the label. */
+    label?: () => any;
+    /** Replaces the description. */
+    description?: () => any;
+  }>();
 </script>

@@ -17,7 +17,14 @@
   import type { HtmlHTMLAttributes } from "vue";
 
   const props = withDefaults(
-    defineProps<TagsInputClearProps & { icon?: string; class?: HtmlHTMLAttributes["class"] }>(),
+    defineProps<
+      TagsInputClearProps & {
+        /** Icon of the button. */
+        icon?: string;
+        /** Extra classes for the root element, merged with the built-in styles. */
+        class?: HtmlHTMLAttributes["class"];
+      }
+    >(),
     {
       icon: "lucide:x",
     }
@@ -25,4 +32,9 @@
   const styles = tv({
     base: "hover:bg-muted-foreground flex items-center justify-center rounded bg-transparent p-1 opacity-40 transition hover:opacity-100 focus:opacity-100 focus-visible:outline-none",
   });
+
+  defineSlots<{
+    /** Replaces the icon. */
+    default?: () => any;
+  }>();
 </script>

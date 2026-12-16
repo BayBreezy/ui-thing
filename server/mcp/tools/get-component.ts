@@ -3,7 +3,7 @@ import { buildComponentDetail, findComponent } from "~~/server/mcp/utils/library
 
 export default defineMcpTool({
   description:
-    "Get the exact UI Thing component contract, full source, docs markdown, dependencies, and install plan for a single component.",
+    "Get the exact UI Thing component contract, full source, docs markdown, dependencies, and install plan for a single component. Call this BEFORE writing any Ui* tag: the `api` field lists every prop, event and slot of each file with what it does. UI Thing does not share the shadcn (React) API, so do not assume prop names or variants.",
   inputSchema: {
     componentName: z
       .string()

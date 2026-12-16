@@ -50,10 +50,15 @@
   </div>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
   import { motion } from "motion-v";
   import type { NumberFieldRootProps } from "reka-ui";
 
+  /** Vee-validate number input. Compose the `UiNumberField*` parts in the default slot. */
+  export default {};
+</script>
+
+<script lang="ts" setup>
   const variants = {
     initial: { opacity: 0, y: -2 },
     animate: { opacity: 1, y: 0 },
@@ -80,7 +85,10 @@
     required?: boolean;
   }
   const props = defineProps<Props>();
-  defineEmits<{ "update:modelValue": [value: number | undefined] }>();
+  defineEmits<{
+    /** Fired when the value changes. */
+    "update:modelValue": [value: number | undefined];
+  }>();
   const fieldProps = reactiveOmit(
     props,
     "modelValue",
@@ -103,4 +111,9 @@
       syncVModel: true,
     }
   );
+
+  defineSlots<{
+    /** Slots are passed through to `UiNumberField`. */
+    [name: string]: ((props: any) => any) | undefined;
+  }>();
 </script>

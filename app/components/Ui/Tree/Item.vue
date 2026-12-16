@@ -18,4 +18,16 @@
   const emit = defineEmits<TreeItemEmits<T>>();
 
   const forwarded = useForwardPropsEmits(props, emit);
+
+  defineSlots<{
+    /** Content of one node. */
+    default?: (props: {
+      isExpanded: boolean;
+      isSelected: boolean;
+      isIndeterminate: boolean | undefined;
+      isDisabled: boolean;
+      handleToggle: () => void;
+      handleSelect: () => void;
+    }) => any;
+  }>();
 </script>

@@ -24,4 +24,9 @@
   const styles = tv({
     base: "text-muted-foreground px-2 py-1.5 text-xs",
   });
+
+  defineSlots<{
+    /** Heading of a group. */
+    default?: () => any;
+  }>();
 </script>

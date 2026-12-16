@@ -22,4 +22,9 @@
     /** Additional classes to apply to the parent element. */
     class?: HTMLAttributes["class"];
   }>();
+
+  defineSlots<{
+    /** Usually empty. */
+    default?: () => any;
+  }>();
 </script>

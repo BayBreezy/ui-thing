@@ -1,0 +1,15 @@
+{
+  "slug": "2026-12-15-component-api-docs",
+  "date": "2026-12-15",
+  "title": "Documented Props, Events and Slots on Every Component",
+  "category": "improvement",
+  "tags": ["jsdoc", "mcp", "agents", "accessibility", "forms", "dependencies"],
+  "summary": "Every component now describes its props, events and slots, and agents can read that API before they use a component.",
+  "body": "- **JSDoc on every component**: hover a `Ui*` tag or attribute in VS Code to read what it does. Turn on the Vue extension's `vue.hover.rich` setting to see the whole props and slots table.\n- **MCP and API**: [`get-component`](/getting-started/mcp) and `/api/components/<name>` now return an `api` field listing every prop, event and slot.\n- **Agent guidance**: the UI Thing skill now tells agents to read a component before using it, with fixed [Button](/components/button) and [Alert](/components/alert) examples. The MCP page has a snippet for your `CLAUDE.md` or `AGENTS.md`.\n- **Form accessibility**: the remaining `UiVee*` fields now set `aria-invalid` when they have an error.\n- **Fixes**: `show-close-button` on `UiCommandDialog` now shows the close button when `true` and hides it when `false` (it did the opposite), and `:trim-weeks=\"false\"` now works on `UiCalendar` and `UiDatepicker`. Nothing changes if you don't set these props.\n- **Dependencies**: minor updates, and `reka-ui` is now listed as a direct dependency. `ui-thing add scroll-area` and `add tree` also install `@tanstack/vue-virtual`, which their slot types use.\n\nRun `ui-thing diff <name>` to compare your copy of a component with the new one.",
+  "links": [
+    {
+      "label": "MCP Server",
+      "href": "/getting-started/mcp"
+    }
+  ]
+}

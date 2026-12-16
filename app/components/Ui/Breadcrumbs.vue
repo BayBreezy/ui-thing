@@ -68,11 +68,17 @@
 
 <script lang="ts">
   import { normalizeClass } from "vue";
+  import type { HTMLAttributes } from "vue";
+
+  /**
+   * Breadcrumb trail from data: `<UiBreadcrumbs :items="[{ label: 'Home', link: '/' }, { label:
+   * 'Settings' }]" />`. There are no child parts to compose. An item without `link` renders as
+   * text.
+   */
+  export default {};
 </script>
 
 <script setup lang="ts">
-  import type { HTMLAttributes } from "vue";
-
   export interface BreadcrumbItem {
     label?: string;
     icon?: string;
@@ -110,4 +116,21 @@
   const styles = tv({
     base: "flex w-full flex-wrap items-center gap-1.5 text-sm wrap-break-word sm:gap-2.5",
   });
+
+  defineSlots<{
+    /** Replaces an item that has no `slot` name (the whole crumb). */
+    default?: () => any;
+    /** Replaces the icon of each item. */
+    crumbIcon?: (props: { item: BreadcrumbItem; index: number }) => any;
+    /** Replaces the label or link of each item. */
+    link?: (props: {
+      item: BreadcrumbItem;
+      isNotLastItem: (index: number) => boolean;
+      index: number;
+    }) => any;
+    /** Replaces the separator between items. */
+    separator?: (props: { item: BreadcrumbItem; index: number }) => any;
+    /** Replaces the whole item whose `slot` property matches the slot name. */
+    [name: string]: ((props: any) => any) | undefined;
+  }>();
 </script>

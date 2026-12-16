@@ -14,6 +14,7 @@
 
   const props = defineProps<
     PinInputInputProps & {
+      /** Extra classes for the root element, merged with the built-in styles. */
       class?: HTMLAttributes["class"];
     }
   >();

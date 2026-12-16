@@ -45,11 +45,23 @@
   export type QuestionnaireSubmitProps = PrimitiveProps & {
     /** Additional classes to apply to the button. */
     class?: HTMLAttributes["class"];
-    /** @default false */
+    /**
+     * Disables the button.
+     *
+     * @default false
+     */
     disabled?: boolean;
-    /** @default "default" */
+    /**
+     * Size of the button.
+     *
+     * @default "default"
+     */
     size?: VariantProps<typeof buttonStyles>["size"];
-    /** @default "default" */
+    /**
+     * Visual style of the button.
+     *
+     * @default "default"
+     */
     variant?: VariantProps<typeof buttonStyles>["variant"];
   };
 </script>
@@ -66,4 +78,9 @@
 
   const visible = computed(() => root.total.value > 0 && root.last.value);
   const shortcut = computed(() => (visible.value && !props.disabled ? "Enter" : null));
+
+  defineSlots<{
+    /** Button label. */
+    default?: () => any;
+  }>();
 </script>

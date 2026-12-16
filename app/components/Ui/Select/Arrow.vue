@@ -20,7 +20,9 @@
   const props = withDefaults(
     defineProps<
       SelectArrowProps & {
+        /** Extra classes for the root element, merged with the built-in styles. */
         class?: HTMLAttributes["class"];
+        /** Whether the arrow matches a translucent panel. */
         translucent?: boolean;
       }
     >(),

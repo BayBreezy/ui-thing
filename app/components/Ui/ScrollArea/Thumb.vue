@@ -19,6 +19,7 @@
       ScrollAreaThumbProps & {
         /** Custom class(es) to add to the parent. */
         class?: HTMLAttributes["class"];
+        /** Direction of the scrollbar. */
         orientation?: "vertical" | "horizontal";
       }
     >(),
@@ -36,4 +37,9 @@
       },
     },
   });
+
+  defineSlots<{
+    /** Usually empty. */
+    default?: () => any;
+  }>();
 </script>

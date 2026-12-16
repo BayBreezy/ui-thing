@@ -45,4 +45,9 @@
   });
 
   const forwarded = useForwardProps(reactiveOmit(props, "class", "bordered"));
+
+  defineSlots<{
+    /** Nested lines. */
+    default?: () => any;
+  }>();
 </script>

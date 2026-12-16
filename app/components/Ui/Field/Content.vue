@@ -25,4 +25,9 @@
       class?: HTMLAttributes["class"];
     }
   >();
+
+  defineSlots<{
+    /** Label and description beside a control. */
+    default?: () => any;
+  }>();
 </script>

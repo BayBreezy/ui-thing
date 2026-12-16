@@ -22,7 +22,10 @@ export default defineMcpResource({
 
 ## Using components
 
-- Reka UI primitives power behavior and accessibility. Props and events follow Reka (\`v-model\`, \`@update:open\`...). Read the docs page from \`get-component\` for the exact API.
+- **Before writing any \`Ui*\` tag, call \`get-component\` (read its \`api\` field) or read the installed \`.vue\` file.** UI Thing does not share the shadcn (React) API, and Vue silently accepts unknown props.
+- \`UiButton\`: \`icon\` is hidden until hover, so put a static \`<Icon>\` in the default slot. \`variant\` sets colors; animations such as \`shine\` are \`effect\`.
+- \`UiAlert\`: use the \`icon\`, \`title\` and \`description\` props. Its default slot replaces the title and description.
+- Reka UI primitives power behavior and accessibility. Props and events follow Reka (\`v-model\`, \`@update:open\`...). The \`api\` field of \`get-component\` is the exact API.
 - Pass layout or color tweaks with \`class\`; it is merged by the component's \`tv()\` variants, so later classes win.
 - Compose using the parts: \`<UiDialog><UiDialogTrigger as-child>…</UiDialogTrigger><UiDialogContent>…</UiDialogContent></UiDialog>\`. Use \`as-child\` to render a trigger as your own element instead of nesting buttons.
 - Elements carry \`data-slot\` attributes. Target them for styling instead of deep descendant selectors.

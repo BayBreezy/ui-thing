@@ -32,11 +32,16 @@
   />
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
   import { stringToIcon, validateIconName } from "@iconify/utils";
   import { Icon } from "@iconify/vue";
   import type { IconProps } from "@iconify/vue";
 
+  /** Icon by Iconify name (`lucide:check`), emoji or image URL. */
+  export default {};
+</script>
+
+<script lang="ts" setup>
   const props = withDefaults(
     defineProps<
       Omit<IconProps, "icon"> & {

@@ -22,6 +22,12 @@
     /** Custom class(es) to add to the trace. */
     class?: HTMLAttributes["class"];
   };
+
+  /**
+   * List of agent or tool steps. Compose `UiTraceLine`, `UiTraceIcon`, `UiTraceTitle` and
+   * `UiTraceDescription`.
+   */
+  export default {};
 </script>
 
 <script lang="ts" setup>
@@ -30,4 +36,9 @@
   });
 
   const forwarded = reactiveOmit(props, "class");
+
+  defineSlots<{
+    /** Lines and collapsibles. */
+    default?: () => any;
+  }>();
 </script>

@@ -24,4 +24,9 @@
   const styles = tv({
     base: "bg-primary h-full w-full flex-1 rounded-full transition-all",
   });
+
+  defineSlots<{
+    /** Usually empty. */
+    default?: () => any;
+  }>();
 </script>

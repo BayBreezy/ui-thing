@@ -25,4 +25,9 @@
   const styles = tv({
     base: "bg-muted relative block size-full overflow-hidden rounded-md border",
   });
+
+  defineSlots<{
+    /** The region. */
+    default?: () => any;
+  }>();
 </script>

@@ -30,4 +30,9 @@
   const props = withDefaults(defineProps<DescriptionDetailsProps>(), {
     as: "dt",
   });
+
+  defineSlots<{
+    /** Replaces the `text`. */
+    default?: () => any;
+  }>();
 </script>

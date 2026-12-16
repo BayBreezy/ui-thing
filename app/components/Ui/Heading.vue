@@ -43,6 +43,9 @@
     /** Custom class(es) to apply to the heading element. */
     class?: HTMLAttributes["class"];
   };
+
+  /** Heading element styled by `level` (1 to 6). */
+  export default {};
 </script>
 
 <script lang="ts" setup>
@@ -53,4 +56,9 @@
   const hTag = computed(() => `h${props.level}`);
 
   const forwarded = reactiveOmit(props, ["class"]);
+
+  defineSlots<{
+    /** Heading text. */
+    default?: () => any;
+  }>();
 </script>

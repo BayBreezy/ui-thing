@@ -32,4 +32,9 @@
   });
 
   const forwarded = reactiveOmit(props, "class");
+
+  defineSlots<{
+    /** Copy, download and wrap buttons. */
+    default?: () => any;
+  }>();
 </script>

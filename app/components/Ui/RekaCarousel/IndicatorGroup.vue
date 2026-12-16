@@ -25,4 +25,9 @@
   const styles = tv({
     base: "flex items-center justify-center gap-1 data-[orientation=vertical]:flex-col",
   });
+
+  defineSlots<{
+    /** `UiRekaCarouselIndicator`s. */
+    default?: () => any;
+  }>();
 </script>

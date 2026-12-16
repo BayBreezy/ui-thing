@@ -94,4 +94,9 @@
     if (itemIndex === null) return;
     sequence.value.completeItem(itemIndex);
   };
+
+  defineSlots<{
+    /** Replaces the `text`. */
+    default?: () => any;
+  }>();
 </script>

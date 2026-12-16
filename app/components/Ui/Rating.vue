@@ -177,6 +177,9 @@
     /** Reading direction of the rating (editable only). */
     dir?: RatingRootProps["dir"];
   };
+
+  /** Star rating. Read only unless `editable` is set. Bind with `v-model`. */
+  export default {};
 </script>
 
 <script lang="ts" setup>
@@ -189,6 +192,7 @@
     step: 1,
   });
 
+  /** The rating. Bind with `v-model`. */
   const modelValue = defineModel<number>({ default: 0 });
 
   if (modelValue.value < 0 || modelValue.value > props.maxRating) {
@@ -199,7 +203,9 @@
   }
 
   const emit = defineEmits<{
+    /** Fired when the user picks a rating. */
     ratingChange: [payload: number];
+    /** Fired with the hovered rating, or `null` when the pointer leaves. */
     starHover: [payload: number | null];
   }>();
 

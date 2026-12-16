@@ -17,6 +17,7 @@
   const forwardRef = ref<InstanceType<typeof SplitterPanel>>();
   const emit = defineEmits<
     SplitterPanelEmits & {
+      /** Fired on mount with the panel instance. */
       ready: [value: InstanceType<typeof SplitterPanel>];
     }
   >();
@@ -27,4 +28,9 @@
     await nextTick();
     emit("ready", forwardRef.value!);
   });
+
+  defineSlots<{
+    /** Content of the panel. */
+    default?: (props: { isCollapsed: boolean; isExpanded: boolean }) => any;
+  }>();
 </script>

@@ -29,4 +29,9 @@
   const props = withDefaults(defineProps<ItemGroupProps>(), {});
 
   const forwarded = reactiveOmit(props, ["class"]);
+
+  defineSlots<{
+    /** `UiItem`s and separators. */
+    default?: () => any;
+  }>();
 </script>

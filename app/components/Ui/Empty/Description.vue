@@ -27,4 +27,9 @@
 <script lang="ts" setup>
   const props = defineProps<EmptyDescriptionProps>();
   const forwarded = reactiveOmit(props, ["class"]);
+
+  defineSlots<{
+    /** Explanation text. */
+    default?: () => any;
+  }>();
 </script>

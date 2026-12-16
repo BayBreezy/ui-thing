@@ -58,6 +58,12 @@
     /** The initial offset position (0-100). */
     initialOffset?: number;
   }
+
+  /**
+   * Animated light that travels around the border of its parent. The parent needs `relative`, a
+   * border radius and `overflow-hidden`.
+   */
+  export default {};
 </script>
 
 <script lang="ts" setup>

@@ -24,4 +24,9 @@
   const styles = tv({
     base: "flex-1 outline-none",
   });
+
+  defineSlots<{
+    /** Panel of one tab. */
+    default?: () => any;
+  }>();
 </script>

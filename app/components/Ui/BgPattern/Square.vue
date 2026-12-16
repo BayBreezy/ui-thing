@@ -137,6 +137,9 @@
       ],
     },
   };
+
+  /** Decorative rotated squares that fade out, for section backgrounds. Position it with `class`. */
+  export default {};
 </script>
 
 <script lang="ts" setup>

@@ -9,4 +9,9 @@
   import type { DialogTriggerProps } from "reka-ui";
 
   const props = defineProps<DialogTriggerProps>();
+
+  defineSlots<{
+    /** Element that opens the dialog. Pass `as-child` when it is your own button. */
+    default?: () => any;
+  }>();
 </script>

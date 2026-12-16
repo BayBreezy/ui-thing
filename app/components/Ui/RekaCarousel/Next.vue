@@ -53,4 +53,9 @@
       icon: "size-4 text-current rtl:rotate-180",
     },
   });
+
+  defineSlots<{
+    /** Replaces the icon. */
+    default?: () => any;
+  }>();
 </script>

@@ -9,4 +9,9 @@
   import type { MenubarGroupProps } from "reka-ui";
 
   const props = defineProps<MenubarGroupProps>();
+
+  defineSlots<{
+    /** A label and its items. */
+    default?: () => any;
+  }>();
 </script>

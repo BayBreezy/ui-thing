@@ -11,4 +11,9 @@
   const props = defineProps<NavigationMenuSubProps>();
   const emits = defineEmits<NavigationMenuSubEmits>();
   const forwarded = useForwardPropsEmits(props, emits);
+
+  defineSlots<{
+    /** Nested menu. */
+    default?: () => any;
+  }>();
 </script>

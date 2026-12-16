@@ -74,6 +74,12 @@
       size: "md",
     },
   });
+
+  /**
+   * Avatar with a name and a second line: `<UiAvatarLabelGroup src="/a.png" title="Ada"
+   * subtitle="ada@example.com" />`
+   */
+  export default {};
 </script>
 
 <script lang="ts" setup>

@@ -22,4 +22,9 @@
   const forwarded = reactiveOmit(props, "class");
 
   const styles = tv({ base: "mx-2" });
+
+  defineSlots<{
+    /** Usually empty. */
+    default?: () => any;
+  }>();
 </script>

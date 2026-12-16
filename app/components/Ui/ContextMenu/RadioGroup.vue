@@ -13,4 +13,9 @@
   const emits = defineEmits<ContextMenuRadioGroupEmits>();
 
   const forwarded = useForwardPropsEmits(props, emits);
+
+  defineSlots<{
+    /** `UiContextMenuRadioItem`s. */
+    default?: () => any;
+  }>();
 </script>

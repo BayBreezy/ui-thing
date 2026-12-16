@@ -31,4 +31,9 @@
   const styles = tv({
     base: "size-4",
   });
+
+  defineSlots<{
+    /** Replaces the check icon. */
+    default?: () => any;
+  }>();
 </script>

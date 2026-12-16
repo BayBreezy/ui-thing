@@ -47,4 +47,9 @@
       ],
     },
   });
+
+  defineSlots<{
+    /** Link text. */
+    default?: () => any;
+  }>();
 </script>

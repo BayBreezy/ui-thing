@@ -55,4 +55,9 @@
   const label = computed(() =>
     root.total.value ? `Question ${root.current.value} of ${root.total.value}` : undefined
   );
+
+  defineSlots<{
+    /** Replaces the "Question 1 of 3" text. */
+    default?: (props: { current: number; first: boolean; last: boolean; total: number }) => any;
+  }>();
 </script>

@@ -9,4 +9,9 @@
   import type { DropdownMenuGroupProps } from "reka-ui";
 
   const props = defineProps<DropdownMenuGroupProps>();
+
+  defineSlots<{
+    /** A label and its items. */
+    default?: () => any;
+  }>();
 </script>

@@ -99,4 +99,15 @@
   onUnmounted(() => {
     allItems.value.delete(id);
   });
+
+  defineSlots<{
+    /** Replaces the icon, text and shortcut. */
+    default?: () => any;
+    /** Replaces the `icon`. */
+    icon?: () => any;
+    /** Replaces the `text`. */
+    text?: () => any;
+    /** Replaces the `shortcut`. */
+    shortcut?: () => any;
+  }>();
 </script>

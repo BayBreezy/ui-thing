@@ -18,6 +18,16 @@
   defineOptions({ inheritAttrs: false });
 
   const { formDescriptionId } = useFormField();
-  const props = defineProps<{ class?: HTMLAttributes["class"]; description?: string }>();
+  const props = defineProps<{
+    /** Extra classes for the root element, merged with the built-in styles. */
+    class?: HTMLAttributes["class"];
+    /** Help text, rendered as HTML. Never pass user input. */
+    description?: string;
+  }>();
   const styles = tv({ base: "text-muted-foreground text-sm" });
+
+  defineSlots<{
+    /** Replaces the `description`. */
+    default?: () => any;
+  }>();
 </script>

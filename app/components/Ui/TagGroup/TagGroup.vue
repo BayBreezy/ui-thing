@@ -10,8 +10,8 @@
 </template>
 
 <script lang="ts">
+  import type { AcceptableValue, TagGroupRootEmits, TagGroupRootProps } from "reka-ui";
   import { TagGroupRoot, useForwardPropsEmits } from "reka-ui";
-  import type { TagGroupRootEmits, TagGroupRootProps } from "reka-ui";
   import { normalizeClass } from "vue";
   import type { ComputedRef, HTMLAttributes, InjectionKey } from "vue";
 
@@ -31,6 +31,9 @@
 
   /** Used by the items to read the defaults set on the group. */
   export const tagGroupInjectionKey: InjectionKey<TagGroupContext> = Symbol("tag-group");
+
+  /** Selectable and removable tags. Add `UiTagGroupItem`s with a `value`; bind with `v-model`. */
+  export default {};
 </script>
 
 <script lang="ts" setup>
@@ -64,4 +67,11 @@
     size: computed(() => props.size),
     shape: computed(() => props.shape),
   });
+
+  defineSlots<{
+    /** The tags. */
+    default?: (props: {
+      modelValue: AcceptableValue | AcceptableValue[] | null | undefined;
+    }) => any;
+  }>();
 </script>

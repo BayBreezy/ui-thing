@@ -63,6 +63,13 @@ This consists of four(4) components
   const styles = tv({
     base: "border-border bg-background relative z-0 size-full max-w-lg overflow-auto rounded-lg border",
   });
+
+  /**
+   * Animated terminal window. Each line is a `UiTerminalAnimatedSpan` or
+   * `UiTerminalTypingAnimation`; wrap each in `UiTerminalItem` with its `index` to play them in
+   * order.
+   */
+  export default {};
 </script>
 
 <script lang="ts" setup>
@@ -135,6 +142,11 @@ This consists of four(4) components
       });
     }
   }
+
+  defineSlots<{
+    /** The lines. */
+    default?: () => any;
+  }>();
 </script>
 ```
 
@@ -152,10 +164,16 @@ This consists of four(4) components
   import { ItemIndexKey } from "./Terminal.vue";
 
   const props = defineProps<{
+    /** Position of the line in the sequence, starting at 0. */
     index: number;
   }>();
 
   provide(ItemIndexKey, props.index);
+
+  defineSlots<{
+    /** One animated line. */
+    default?: () => any;
+  }>();
 </script>
 ```
 
@@ -262,6 +280,11 @@ This consists of four(4) components
     if (itemIndex === null) return;
     sequence.value.completeItem(itemIndex);
   };
+
+  defineSlots<{
+    /** Replaces the `text`. */
+    default?: () => any;
+  }>();
 </script>
 ```
 

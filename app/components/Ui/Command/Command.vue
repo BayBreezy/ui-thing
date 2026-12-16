@@ -27,11 +27,22 @@
   export const [useCommandGroup, provideCommandGroupContext] = createContext<{
     id?: string;
   }>("CommandGroup");
+
+  /**
+   * Searchable list of commands. Compose `UiCommandInput`, `UiCommandList`, `UiCommandEmpty`,
+   * `UiCommandGroup` and `UiCommandItem`.
+   */
+  export default {};
 </script>
 
 <script setup lang="ts">
   const props = withDefaults(
-    defineProps<ListboxRootProps & { class?: HTMLAttributes["class"] }>(),
+    defineProps<
+      ListboxRootProps & {
+        /** Extra classes for the root element, merged with the built-in styles. */
+        class?: HTMLAttributes["class"];
+      }
+    >(),
     {
       modelValue: "",
     }
@@ -98,4 +109,9 @@
     }
   );
   provideCommandContext({ allItems, allGroups, filterState });
+
+  defineSlots<{
+    /** Input and list. */
+    default?: () => any;
+  }>();
 </script>

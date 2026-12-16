@@ -22,9 +22,20 @@
     /** Additional classes to apply to the empty state container. */
     class?: HTMLAttributes["class"];
   };
+
+  /**
+   * Empty state. Compose `UiEmptyHeader` (`UiEmptyMedia`, `UiEmptyTitle`, `UiEmptyDescription`) and
+   * `UiEmptyContent`.
+   */
+  export default {};
 </script>
 
 <script lang="ts" setup>
   const props = defineProps<EmptyProps>();
   const forwarded = reactiveOmit(props, ["class"]);
+
+  defineSlots<{
+    /** Header and content. */
+    default?: () => any;
+  }>();
 </script>

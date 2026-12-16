@@ -32,4 +32,9 @@
   onMounted(() => {
     engine.context.applyDefaultScrollPosition();
   });
+
+  defineSlots<{
+    /** The `UiMessageScroller` and anything that controls it. */
+    default?: () => any;
+  }>();
 </script>

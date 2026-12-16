@@ -29,4 +29,9 @@
   const styles = tv({
     base: "flex items-center justify-center",
   });
+
+  defineSlots<{
+    /** Replaces the indicator icon. */
+    default?: () => any;
+  }>();
 </script>

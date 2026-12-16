@@ -34,4 +34,9 @@
   const styles = tv({
     base: "leading-none font-semibold",
   });
+
+  defineSlots<{
+    /** Replaces the `title` text. */
+    default?: () => any;
+  }>();
 </script>

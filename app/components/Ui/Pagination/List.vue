@@ -26,4 +26,11 @@
   const styles = tv({
     base: "flex flex-row items-center gap-1",
   });
+
+  defineSlots<{
+    /** The page buttons and ellipses. */
+    default?: (props: {
+      items: Array<{ type: "ellipsis" } | { type: "page"; value: number }>;
+    }) => any;
+  }>();
 </script>

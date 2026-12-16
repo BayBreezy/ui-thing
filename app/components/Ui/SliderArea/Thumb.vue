@@ -25,4 +25,9 @@
   const styles = tv({
     base: "border-primary bg-background ring-ring/50 block size-4 shrink-0 cursor-grab rounded-full border shadow-sm transition-[box-shadow] outline-none hover:ring-4 focus-visible:ring-4 active:cursor-grabbing data-disabled:pointer-events-none",
   });
+
+  defineSlots<{
+    /** Usually empty. */
+    default?: () => any;
+  }>();
 </script>

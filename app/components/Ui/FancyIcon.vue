@@ -9,10 +9,15 @@
   </div>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
   import { normalizeClass } from "vue";
   import type { HTMLAttributes } from "vue";
 
+  /** Icon inside a decorated box, for feature lists. */
+  export default {};
+</script>
+
+<script lang="ts" setup>
   const props = withDefaults(
     defineProps<{
       /** Custom class(es) to add to the icon container. */
@@ -230,4 +235,9 @@
     ],
     defaultVariants: { theme: "light", size: "md", color: "primary" },
   });
+
+  defineSlots<{
+    /** Replaces the icon. */
+    default?: () => any;
+  }>();
 </script>

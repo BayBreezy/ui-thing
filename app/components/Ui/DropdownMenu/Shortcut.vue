@@ -41,4 +41,9 @@
       },
     },
   });
+
+  defineSlots<{
+    /** Keyboard hint text. */
+    default?: () => any;
+  }>();
 </script>

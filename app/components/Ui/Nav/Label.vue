@@ -23,4 +23,9 @@
   const forwarded = reactiveOmit(props, "class");
 
   const styles = tv({ base: "col-start-2 row-start-1 truncate" });
+
+  defineSlots<{
+    /** Label text. */
+    default?: () => any;
+  }>();
 </script>

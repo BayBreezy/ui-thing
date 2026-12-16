@@ -9,4 +9,9 @@
   import type { MenubarMenuProps } from "reka-ui";
 
   const props = defineProps<MenubarMenuProps>();
+
+  defineSlots<{
+    /** `UiMenubarTrigger` and `UiMenubarContent`. */
+    default?: () => any;
+  }>();
 </script>

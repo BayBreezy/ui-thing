@@ -28,4 +28,9 @@
   const props = withDefaults(defineProps<ItemActionsProps>(), {});
 
   const forwarded = reactiveOmit(props, ["class"]);
+
+  defineSlots<{
+    /** Buttons at the end of the item. */
+    default?: () => any;
+  }>();
 </script>

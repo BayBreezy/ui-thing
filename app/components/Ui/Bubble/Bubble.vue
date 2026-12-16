@@ -60,6 +60,9 @@
     /** Additional classes to apply to the root element. */
     class?: HTMLAttributes["class"];
   };
+
+  /** Chat message bubble. Put the text in `UiBubbleContent`; `align` is `start` or `end`. */
+  export default {};
 </script>
 
 <script lang="ts" setup>
@@ -69,4 +72,9 @@
   });
 
   const forwarded = reactiveOmit(props, ["variant", "align", "class"]);
+
+  defineSlots<{
+    /** `UiBubbleContent` and optional `UiBubbleReactions`. */
+    default?: () => any;
+  }>();
 </script>

@@ -46,4 +46,9 @@
     as: "legend",
     variant: "legend",
   });
+
+  defineSlots<{
+    /** Title of the fieldset. */
+    default?: () => any;
+  }>();
 </script>

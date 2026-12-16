@@ -26,4 +26,9 @@
     }
   >();
   const forwarded = useForwardProps(reactiveOmit(props, ["class"]));
+
+  defineSlots<{
+    /** Content pinned to the bottom. */
+    default?: () => any;
+  }>();
 </script>

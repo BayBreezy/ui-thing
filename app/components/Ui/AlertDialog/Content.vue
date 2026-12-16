@@ -60,4 +60,11 @@
       },
     },
   });
+
+  defineSlots<{
+    /** Replaces the backdrop. */
+    overlay?: () => any;
+    /** Header, footer and any other dialog content. */
+    default?: () => any;
+  }>();
 </script>

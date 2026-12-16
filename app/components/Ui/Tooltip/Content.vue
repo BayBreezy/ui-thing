@@ -24,8 +24,11 @@
   const props = withDefaults(
     defineProps<
       TooltipContentProps & {
+        /** Element or selector to render the panel into. */
         to?: string | HTMLElement;
+        /** Extra classes for the root element, merged with the built-in styles. */
         class?: HTMLAttributes["class"];
+        /** Whether to show the arrow. */
         showArrow?: boolean;
       }
     >(),
@@ -47,4 +50,11 @@
   const styles = tv({
     base: "animate-in bg-popover text-popover-foreground fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 relative z-50 max-w-70 rounded-md border px-3 py-1.5 text-xs",
   });
+
+  defineSlots<{
+    /** Tooltip text. */
+    default?: () => any;
+    /** Replaces the arrow. */
+    arrow?: () => any;
+  }>();
 </script>

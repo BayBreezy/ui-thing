@@ -43,4 +43,9 @@
 
   const forwarded = reactiveOmit(props, "class", "text", "icon");
   const context = inject(codeBlockInjectionKey, null);
+
+  defineSlots<{
+    /** Replaces the icon and text. */
+    default?: () => any;
+  }>();
 </script>

@@ -28,4 +28,9 @@
   const styles = tv({
     base: "flex flex-col gap-1 leading-none",
   });
+
+  defineSlots<{
+    /** Title and subtitle of an item. */
+    default?: () => any;
+  }>();
 </script>

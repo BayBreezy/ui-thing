@@ -62,4 +62,9 @@
     // Focus the associated input, textarea, or textbox when the addon is clicked.
     e.currentTarget?.parentElement?.querySelector("input, textarea, [role='textbox']")?.focus();
   };
+
+  defineSlots<{
+    /** Icons, text or buttons beside the input. */
+    default?: () => any;
+  }>();
 </script>

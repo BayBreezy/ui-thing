@@ -20,6 +20,7 @@
       PrimitiveProps & {
         /** Custom class(es) to add to the parent. */
         class?: HTMLAttributes["class"];
+        /** Use `destructive` on destructive items. */
         variant?: "default" | "destructive";
       }
     >(),
@@ -29,4 +30,9 @@
   const styles = tv({
     base: "text-muted-foreground data-[variant=destructive]:text-destructive ml-auto text-xs tracking-widest",
   });
+
+  defineSlots<{
+    /** Keyboard hint text. */
+    default?: () => any;
+  }>();
 </script>

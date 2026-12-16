@@ -51,4 +51,9 @@
       },
     },
   });
+
+  defineSlots<{
+    /** Content of the card. */
+    default?: () => any;
+  }>();
 </script>

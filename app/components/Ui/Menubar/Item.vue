@@ -30,11 +30,17 @@
 
   const props = defineProps<
     MenubarItemProps & {
+      /** Adds left padding to line up with checkable items. */
       inset?: boolean;
+      /** Extra classes for the root element, merged with the built-in styles. */
       class?: HTMLAttributes["class"];
+      /** Keyboard hint on the right. */
       shortcut?: string;
+      /** Text of the item. */
       title?: string;
+      /** Icon name shown in the item. */
       icon?: string;
+      /** Use `destructive` for actions that delete. */
       variant?: "default" | "destructive";
     }
   >();
@@ -53,4 +59,15 @@
       },
     },
   });
+
+  defineSlots<{
+    /** Replaces the icon and title. */
+    default?: () => any;
+    /** Replaces the `icon`. */
+    icon?: () => any;
+    /** Replaces the `title`. */
+    title?: () => any;
+    /** Replaces the `shortcut` hint. */
+    shortcut?: () => any;
+  }>();
 </script>

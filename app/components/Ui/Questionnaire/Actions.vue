@@ -29,4 +29,9 @@
   const props = withDefaults(defineProps<QuestionnaireActionsProps>(), {
     as: "div",
   });
+
+  defineSlots<{
+    /** Previous, skip, next and submit buttons. */
+    default?: () => any;
+  }>();
 </script>

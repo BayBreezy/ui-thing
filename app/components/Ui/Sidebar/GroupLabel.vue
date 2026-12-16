@@ -28,4 +28,9 @@
       label?: string;
     }
   >();
+
+  defineSlots<{
+    /** Replaces the `label`. */
+    default?: () => any;
+  }>();
 </script>

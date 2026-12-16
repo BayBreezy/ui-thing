@@ -31,6 +31,7 @@
     ListboxGroupProps & {
       /** Custom class(es) to add to the element. */
       class?: HTMLAttributes["class"];
+      /** Heading shown above the group. */
       heading?: string;
     }
   >();
@@ -55,4 +56,9 @@
   onUnmounted(() => {
     allGroups.value.delete(id);
   });
+
+  defineSlots<{
+    /** `UiCommandItem`s. */
+    default?: () => any;
+  }>();
 </script>

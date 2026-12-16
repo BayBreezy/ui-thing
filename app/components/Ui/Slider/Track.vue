@@ -24,4 +24,9 @@
   const styles = tv({
     base: "bg-muted relative grow overflow-hidden rounded-full data-[orientation=horizontal]:h-1.5 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5",
   });
+
+  defineSlots<{
+    /** The range. */
+    default?: () => any;
+  }>();
 </script>

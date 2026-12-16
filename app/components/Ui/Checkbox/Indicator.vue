@@ -51,4 +51,9 @@
   const styles = tv({
     base: "group flex items-center justify-center text-current transition-none",
   });
+
+  defineSlots<{
+    /** Replaces the check or indeterminate icon. */
+    default?: () => any;
+  }>();
 </script>

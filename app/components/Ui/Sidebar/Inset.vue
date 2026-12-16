@@ -19,4 +19,9 @@
     /** Additional classes to apply to the parent element. */
     class?: HTMLAttributes["class"];
   }>();
+
+  defineSlots<{
+    /** Page content beside the sidebar. */
+    default?: () => any;
+  }>();
 </script>

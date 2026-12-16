@@ -44,4 +44,9 @@
     if (props.onClick) return "button";
     return "li";
   });
+
+  defineSlots<{
+    /** Content of the row. */
+    default?: () => any;
+  }>();
 </script>

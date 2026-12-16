@@ -29,4 +29,9 @@
   const styles = tv({
     base: "[scrollbar-width:thin]! [scrollbar-color:var(--border)_transparent]! overflow-x-hidden! [&::-webkit-scrollbar]:block!",
   });
+
+  defineSlots<{
+    /** The scrollable list of options. */
+    default?: () => any;
+  }>();
 </script>

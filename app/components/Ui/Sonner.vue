@@ -17,8 +17,15 @@
   import type { ToasterProps } from "vue-sonner";
 
   export type SonnerProps = Omit<ToasterProps, "class"> & {
+    /** Extra classes for the root element, merged with the built-in styles. */
     class?: HTMLAttributes["class"];
   };
+
+  /**
+   * Toast container. Render `<UiSonner />` once (in `app.vue`), then call `useSonner("Saved", {
+   * description })` or `useSonner.success(...)`.
+   */
+  export default {};
 </script>
 
 <script setup lang="ts">

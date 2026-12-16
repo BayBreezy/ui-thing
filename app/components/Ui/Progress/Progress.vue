@@ -12,12 +12,20 @@
   </ProgressRoot>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
   import { ProgressRoot, useForwardPropsEmits } from "reka-ui";
   import type { ProgressRootEmits, ProgressRootProps } from "reka-ui";
   import { normalizeClass } from "vue";
   import type { HTMLAttributes } from "vue";
 
+  /**
+   * Progress bar. `v-model` goes from 0 to `max` (100), unlike `UiCircularProgress` which takes 0
+   * to 1.
+   */
+  export default {};
+</script>
+
+<script lang="ts" setup>
   defineOptions({ inheritAttrs: false });
   const props = withDefaults(
     defineProps<
@@ -38,4 +46,9 @@
   const styles = tv({
     base: "bg-primary/20 relative h-2 w-full overflow-hidden rounded-full",
   });
+
+  defineSlots<{
+    /** Replaces the indicator. */
+    default?: () => any;
+  }>();
 </script>

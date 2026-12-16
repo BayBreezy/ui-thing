@@ -50,4 +50,11 @@
   );
 
   const forwarded = reactiveOmit(props, "class", "icon", "title");
+
+  defineSlots<{
+    /** Replaces the `title` text. The icon stays. */
+    default?: (props: { props: Record<string, any> }) => any;
+    /** Replaces the chevron icon. */
+    icon?: (props: { props: Record<string, any> }) => any;
+  }>();
 </script>

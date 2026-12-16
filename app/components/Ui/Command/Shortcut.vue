@@ -25,4 +25,9 @@
   const styles = tv({
     base: "text-muted-foreground group-data-selected/command-item:text-foreground ml-auto text-xs tracking-widest",
   });
+
+  defineSlots<{
+    /** Replaces the `shortcut` text. */
+    default?: () => any;
+  }>();
 </script>

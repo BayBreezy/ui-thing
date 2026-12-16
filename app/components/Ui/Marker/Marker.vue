@@ -43,6 +43,12 @@
     /** Additional classes to apply to the root element. */
     class?: HTMLAttributes["class"];
   };
+
+  /**
+   * Small status or separator line in a chat, such as a date or "agent joined". Compose
+   * `UiMarkerIcon` and `UiMarkerContent`.
+   */
+  export default {};
 </script>
 
 <script lang="ts" setup>
@@ -51,4 +57,9 @@
   });
 
   const forwarded = reactiveOmit(props, ["variant", "class"]);
+
+  defineSlots<{
+    /** Icon and content. */
+    default?: () => any;
+  }>();
 </script>

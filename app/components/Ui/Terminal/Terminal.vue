@@ -39,6 +39,13 @@
   const styles = tv({
     base: "border-border bg-background relative z-0 size-full max-w-lg overflow-auto rounded-lg border",
   });
+
+  /**
+   * Animated terminal window. Each line is a `UiTerminalAnimatedSpan` or
+   * `UiTerminalTypingAnimation`; wrap each in `UiTerminalItem` with its `index` to play them in
+   * order.
+   */
+  export default {};
 </script>
 
 <script lang="ts" setup>
@@ -111,4 +118,9 @@
       });
     }
   }
+
+  defineSlots<{
+    /** The lines. */
+    default?: () => any;
+  }>();
 </script>

@@ -2,7 +2,8 @@
   <div class="space-y-4">
     <div class="flex items-center justify-between gap-4">
       <p class="text-muted-foreground text-sm">Data is loaded through the `ajax` option.</p>
-      <UiButton variant="outline" size="sm" icon="lucide:refresh-cw" @click="reload">
+      <UiButton variant="outline" size="sm" @click="reload">
+        <Icon name="lucide:refresh-cw" class="size-4" />
         Reload data
       </UiButton>
     </div>

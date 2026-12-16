@@ -45,10 +45,19 @@
   </div>
 </template>
 
-<script setup lang="ts">
+<script lang="ts">
   import { normalizeClass } from "vue";
   import type { HTMLAttributes } from "vue";
 
+  /**
+   * Drop zone that also opens the file picker on click: `<UiDropfile @dropped="add" />`. `title`
+   * and `subtext` are rendered as HTML: never pass user input. It has no keyboard access, so add a
+   * real "Browse files" button.
+   */
+  export default {};
+</script>
+
+<script setup lang="ts">
   const props = withDefaults(
     defineProps<{
       /**
@@ -110,6 +119,7 @@
 
   const dropZoneRef = useTemplateRef("dropZoneRef");
   const emits = defineEmits<{
+    /** Fired with the array of files that were dropped or picked. */
     dropped: [any];
   }>();
 
@@ -129,4 +139,17 @@
   });
 
   defineExpose({ dropZoneRef });
+
+  defineSlots<{
+    /** Replaces everything inside the drop zone. */
+    default?: () => any;
+    /** Replaces the icon, title and subtext. */
+    message?: () => any;
+    /** Replaces the icon. */
+    icon?: () => any;
+    /** Replaces the title. */
+    title?: () => any;
+    /** Replaces the subtext. */
+    subtext?: () => any;
+  }>();
 </script>

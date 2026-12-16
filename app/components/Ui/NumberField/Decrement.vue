@@ -19,7 +19,9 @@
   const props = withDefaults(
     defineProps<
       NumberFieldDecrementProps & {
+        /** Extra classes for the root element, merged with the built-in styles. */
         class?: HTMLAttributes["class"];
+        /** Icon of the button. */
         icon?: string;
       }
     >(),
@@ -31,4 +33,9 @@
   const styles = tv({
     base: "flex h-full shrink-0 items-center justify-center bg-transparent p-3 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50",
   });
+
+  defineSlots<{
+    /** Replaces the icon. */
+    default?: () => any;
+  }>();
 </script>

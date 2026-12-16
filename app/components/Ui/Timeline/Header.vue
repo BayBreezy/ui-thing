@@ -9,4 +9,9 @@
   import type { PrimitiveProps } from "reka-ui";
 
   defineProps<PrimitiveProps>();
+
+  defineSlots<{
+    /** Indicator, separator, date and title. */
+    default?: () => any;
+  }>();
 </script>

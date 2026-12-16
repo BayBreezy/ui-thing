@@ -9,4 +9,9 @@
   import type { SelectPortalProps } from "reka-ui";
 
   const props = defineProps<SelectPortalProps>();
+
+  defineSlots<{
+    /** Content to render in the portal. */
+    default?: () => any;
+  }>();
 </script>

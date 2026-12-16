@@ -47,4 +47,9 @@
     previous = element;
     if (props.messageId) register(props.messageId, element, prev);
   }
+
+  defineSlots<{
+    /** One message. */
+    default?: () => any;
+  }>();
 </script>

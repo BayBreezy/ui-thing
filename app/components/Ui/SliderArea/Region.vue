@@ -25,4 +25,9 @@
   const styles = tv({
     base: "bg-primary/15 block",
   });
+
+  defineSlots<{
+    /** Usually empty. */
+    default?: () => any;
+  }>();
 </script>

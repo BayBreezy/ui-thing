@@ -37,4 +37,9 @@
       size: "icon-xs",
     }
   );
+
+  defineSlots<{
+    /** Icon or label of the action. Icon only actions need an `aria-label`. */
+    default?: () => any;
+  }>();
 </script>

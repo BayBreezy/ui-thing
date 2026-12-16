@@ -10,7 +10,13 @@
 
   const props = defineProps<
     ComboboxItemIndicatorProps & {
+      /** Icon that marks the selected option. */
       icon?: string;
     }
   >();
+
+  defineSlots<{
+    /** Replaces the indicator icon. */
+    default?: () => any;
+  }>();
 </script>

@@ -1,5 +1,5 @@
 <template>
-  <div class="w-full">
+  <div ref="root" class="w-full">
     <UiLabel
       v-if="label"
       :for="inputId"
@@ -188,6 +188,7 @@
     options?: Record<string, any>;
     /** Initial value of the slider. */
     modelValue?: any;
+    /** Not used; bind with `v-model`. */
     value?: any;
     /** An object of class names that gets merged with the default values. */
     classes?: Record<string, any>;
@@ -226,6 +227,9 @@
     /** Emitted when the slider's value is updated. */
     "update:modelValue": [v: any];
   };
+
+  /** Vee-validate slider built on @vueform/slider. */
+  export default {};
 </script>
 <script lang="ts" setup>
   defineOptions({ inheritAttrs: false });
@@ -249,6 +253,15 @@
       syncVModel: true,
     }
   );
+
+  // noUiSlider only reads `aria` when it is created, so set the error state on the handles directly
+  const root = useTemplateRef<HTMLElement>("root");
+  const markInvalid = () =>
+    root.value
+      ?.querySelectorAll('[role="slider"]')
+      .forEach((handle) => handle.setAttribute("aria-invalid", String(!!errorMessage.value)));
+  onMounted(markInvalid);
+  watch(errorMessage, markInvalid, { flush: "post" });
 </script>
 
 <style src="@vueform/slider/themes/default.css"></style>

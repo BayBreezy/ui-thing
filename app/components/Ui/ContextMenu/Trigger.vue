@@ -9,4 +9,9 @@
   import type { ContextMenuTriggerProps } from "reka-ui";
 
   const props = defineProps<ContextMenuTriggerProps>();
+
+  defineSlots<{
+    /** Area that opens the menu. */
+    default?: () => any;
+  }>();
 </script>

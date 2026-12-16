@@ -25,6 +25,7 @@ export interface CarouselProps {
 }
 
 export interface CarouselEmits {
+  /** Fired once with the Embla API, to call or listen to the carousel from outside. */
   (e: "init-api", payload: CarouselApi): void;
 }
 

@@ -10,4 +10,9 @@
 
   const props = defineProps<PopoverAnchorProps>();
   const forwarded = useForwardProps(props);
+
+  defineSlots<{
+    /** Element the popover is positioned against. */
+    default?: () => any;
+  }>();
 </script>

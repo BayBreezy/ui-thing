@@ -27,4 +27,9 @@
       class?: HTMLAttributes["class"];
     }
   >();
+
+  defineSlots<{
+    /** Title text where a `<label>` would be wrong. */
+    default?: () => any;
+  }>();
 </script>

@@ -164,18 +164,25 @@
   export const mobileDockStyles = tv({
     base: "relative block md:hidden",
   });
+
+  /** MacOS style dock that magnifies on hover. Pass `items` with `title`, `href` and `icon`. */
+  export default {};
 </script>
 
 <script lang="ts" setup>
   const slots = useSlots();
 
   defineSlots<{
+    /** Replaces the rendering of one item. */
     item(props: { item: FloatingDockItem; index: number; isMobile: boolean }): unknown;
   }>();
 
   const props = defineProps<{
+    /** Entries of the dock. */
     items: FloatingDockItem[];
+    /** Extra classes for the desktop dock. */
     desktopClass?: HTMLAttributes["class"];
+    /** Extra classes for the mobile menu. */
     mobileClass?: HTMLAttributes["class"];
   }>();
 

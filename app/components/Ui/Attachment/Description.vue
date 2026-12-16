@@ -30,4 +30,9 @@
   });
 
   const forwarded = reactiveOmit(props, ["class"]);
+
+  defineSlots<{
+    /** Secondary text such as type and size. */
+    default?: () => any;
+  }>();
 </script>

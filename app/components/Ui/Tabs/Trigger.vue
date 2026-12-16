@@ -38,4 +38,9 @@
       },
     },
   });
+
+  defineSlots<{
+    /** Tab label. */
+    default?: () => any;
+  }>();
 </script>

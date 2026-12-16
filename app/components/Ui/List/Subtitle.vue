@@ -30,4 +30,9 @@
   const styles = tv({
     base: "text-muted-foreground text-sm",
   });
+
+  defineSlots<{
+    /** Replaces the `subtitle`. */
+    default?: () => any;
+  }>();
 </script>

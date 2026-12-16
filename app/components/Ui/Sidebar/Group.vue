@@ -27,4 +27,9 @@
   >();
 
   const forwarded = useForwardProps(reactiveOmit(props, ["class"]));
+
+  defineSlots<{
+    /** Label, action and content of a section. */
+    default?: () => any;
+  }>();
 </script>

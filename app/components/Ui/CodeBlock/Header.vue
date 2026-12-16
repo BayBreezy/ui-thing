@@ -30,4 +30,9 @@
   });
 
   const forwarded = reactiveOmit(props, "class");
+
+  defineSlots<{
+    /** `UiCodeBlockTitle` and `UiCodeBlockActions`. */
+    default?: () => any;
+  }>();
 </script>

@@ -49,10 +49,78 @@ Known shortcut props:
 
 - `UiDialogContent`: `title`, `description`, `hideClose`, and slots `header`, `title`, `description`, `content`, `footer`, `close`.
 - `UiAlert`: `variant` (`default`, `destructive`, `info`, `success`, `warning`), `filled`, `icon`, `title`, `description`. Add `role="alert"` or `role="status"` for alerts that appear after an action.
-- `UiButton`: `icon`, `iconPlacement`, `loading`, `loadingIcon`.
+- `UiButton`: `text`, `loading`, `loadingIcon`, and `icon` / `iconPlacement` (a hover-reveal icon, see below).
 - `UiBadge`: `variant`, `color`, `shape`.
 
-Check the component's docs for the exact props before assuming a shortcut exists.
+Check the component's API before assuming a shortcut exists.
+
+---
+
+## Button
+
+`icon` is not a leading icon: it stays hidden until the button is hovered. `variant` only sets colors, animations are `effect`.
+
+**Incorrect:**
+
+```vue
+<UiButton icon="lucide:plus">Add member</UiButton>
+<!-- the icon is invisible until hover -->
+<UiButton variant="shine">Upgrade</UiButton>
+<!-- `shine` is not a variant -->
+<UiButton size="icon" icon="lucide:trash-2" />
+<!-- an empty button -->
+```
+
+**Correct:**
+
+```vue
+<UiButton><Icon name="lucide:plus" class="size-4" /> Add member</UiButton>
+<UiButton effect="shine">Upgrade</UiButton>
+<UiButton size="icon" aria-label="Delete"><Icon name="lucide:trash-2" class="size-4" /></UiButton>
+<!-- The one use for `icon`: an icon that slides in on hover -->
+<UiButton effect="expandIcon" icon="lucide:arrow-right" icon-placement="right">Continue</UiButton>
+```
+
+---
+
+## Alert
+
+Use the props. The default slot **replaces** the whole text column, so `title` and `description` disappear when you add children. The icon goes in `icon` or `#icon`.
+
+**Incorrect:**
+
+```vue
+<!-- `title` is never shown -->
+<UiAlert title="Payment failed">
+  <p>Update your card.</p>
+</UiAlert>
+
+<!-- the icon lands in the text column, and there is no AlertTitle layout -->
+<UiAlert>
+  <Icon name="lucide:circle-alert" />
+  Payment failed
+</UiAlert>
+```
+
+**Correct:**
+
+```vue
+<UiAlert
+  variant="destructive"
+  icon="lucide:circle-alert"
+  title="Payment failed"
+  description="Update your card."
+/>
+
+<!-- Rich content under the title -->
+<UiAlert icon="lucide:circle-alert" title="Payment failed">
+  <template #description>
+    <UiAlertDescription>
+      <NuxtLink to="/billing" class="underline">Update your card</NuxtLink> and try again.
+    </UiAlertDescription>
+  </template>
+</UiAlert>
+```
 
 ---
 

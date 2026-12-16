@@ -9,4 +9,9 @@
   import type { AlertDialogPortalProps } from "reka-ui";
 
   const props = defineProps<AlertDialogPortalProps>();
+
+  defineSlots<{
+    /** Content to render in the portal. */
+    default?: () => any;
+  }>();
 </script>

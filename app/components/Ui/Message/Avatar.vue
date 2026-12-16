@@ -28,4 +28,9 @@
   const props = withDefaults(defineProps<MessageAvatarProps>(), {});
 
   const forwarded = reactiveOmit(props, ["class"]);
+
+  defineSlots<{
+    /** `UiAvatar` of the sender. */
+    default?: () => any;
+  }>();
 </script>

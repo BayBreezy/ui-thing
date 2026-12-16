@@ -60,4 +60,11 @@
       },
     },
   });
+
+  defineSlots<{
+    /** Replaces the `title` text. */
+    default?: () => any;
+    /** Replaces the `shortcut` hint. */
+    shortcut?: () => any;
+  }>();
 </script>

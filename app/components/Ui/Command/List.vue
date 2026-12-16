@@ -30,4 +30,9 @@
   const styles = tv({
     base: "no-scrollbar max-h-72 scroll-py-1 overflow-x-hidden overflow-y-auto outline-none",
   });
+
+  defineSlots<{
+    /** Empty state, groups and items. */
+    default?: () => any;
+  }>();
 </script>

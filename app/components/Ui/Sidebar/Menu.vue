@@ -20,4 +20,9 @@
     /** Additional classes to apply to the parent element. */
     class?: HTMLAttributes["class"];
   }>();
+
+  defineSlots<{
+    /** `UiSidebarMenuItem`s. */
+    default?: () => any;
+  }>();
 </script>

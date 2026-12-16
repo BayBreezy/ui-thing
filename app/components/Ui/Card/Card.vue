@@ -30,12 +30,21 @@
   </Primitive>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
   import { Primitive } from "reka-ui";
   import type { PrimitiveProps } from "reka-ui";
   import { normalizeClass } from "vue";
   import type { HTMLAttributes } from "vue";
 
+  /**
+   * Panel with header, content and footer. Compose `UiCardHeader`, `UiCardContent` and
+   * `UiCardFooter` in the default slot, or pass `title`, `description` and `content`. `content` is
+   * rendered as HTML: never pass user input. It has `py-6 gap-6` built in.
+   */
+  export default {};
+</script>
+
+<script lang="ts" setup>
   const props = withDefaults(
     defineProps<
       PrimitiveProps & {
@@ -55,4 +64,21 @@
   const styles = tv({
     base: "bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm",
   });
+
+  defineSlots<{
+    /** Replaces everything. The usual way to compose a card. */
+    default?: () => any;
+    /** Replaces the header. Without the default slot. */
+    header?: () => any;
+    /** Replaces the title in the built-in header. */
+    title?: () => any;
+    /** Control at the top right of the built-in header. */
+    action?: () => any;
+    /** Replaces the description in the built-in header. */
+    description?: () => any;
+    /** Replaces the content area. */
+    content?: () => any;
+    /** Footer under the content. */
+    footer?: () => any;
+  }>();
 </script>

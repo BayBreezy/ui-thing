@@ -24,4 +24,9 @@
   const styles = tv({
     base: "pointer-events-none fixed inset-x-0 top-0 bottom-(--drawer-keyboard-inset,0px) z-50 flex items-end",
   });
+
+  defineSlots<{
+    /** The drawer panel. */
+    default?: () => any;
+  }>();
 </script>

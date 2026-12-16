@@ -153,11 +153,16 @@
   </div>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
   import { AnimatePresence, motion } from "motion-v";
   import { normalizeClass } from "vue";
   import type { HTMLAttributes } from "vue";
 
+  /** Vee-validate combobox with search. Pass `options`; set `multiple` for tags. */
+  export default {};
+</script>
+
+<script lang="ts" setup>
   const variants = {
     initial: { opacity: 0, y: -2 },
     animate: { opacity: 1, y: 0 },
@@ -174,18 +179,29 @@
   };
 
   const props = defineProps<{
+    /** Label shown above the field. */
     label?: string;
+    /** Extra text shown next to the label. */
     labelHint?: string;
+    /** Help text shown under the field while there is no error. */
     hint?: string;
+    /** Icon name shown inside the field, on the left. */
     icon?: string;
+    /** Placeholder text. */
     placeholder?: string;
+    /** The field value, bound with `v-model`. Also used as the initial value. */
     modelValue?: any;
+    /** Field name. Registers the field with the surrounding `useForm()`. */
     name?: string;
+    /** Id of the control. Generated when omitted. */
     id?: string;
+    /** Vee-validate rules for this field. Not needed when the form has a validation schema. */
     rules?: any;
+    /** Whether to validate as soon as the field mounts. */
     validateOnMount?: boolean;
     /** Shows the required asterisk and sets `aria-required`. Add a rule to enforce it. */
     required?: boolean;
+    /** Whether the field is disabled. */
     disabled?: boolean;
     /** Allow selecting more than one option. The value is an array and shown as tags. */
     multiple?: boolean;
@@ -207,6 +223,7 @@
     clearable?: boolean;
     /** Show a chevron button that toggles the list. */
     showTrigger?: boolean;
+    /** Extra classes for the wrapper element. */
     class?: HTMLAttributes["class"];
   }>();
 
@@ -288,4 +305,19 @@
       ...[...map].map(([label, items]) => ({ label, items })),
     ];
   });
+
+  defineSlots<{
+    /** Replaces the label. */
+    label?: (props: { errorMessage: string | undefined; value: any }) => any;
+    /** Content before the input. */
+    icon?: () => any;
+    /** Shown when nothing matches. */
+    empty?: () => any;
+    /** Replaces the generated options. */
+    default?: (props: { errorMessage: string | undefined; value: any }) => any;
+    /** Replaces the hint. */
+    hint?: (props: { errorMessage: string | undefined; value: any }) => any;
+    /** Replaces the error message. */
+    errorMessage?: (props: { errorMessage: string | undefined; value: any }) => any;
+  }>();
 </script>

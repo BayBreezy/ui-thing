@@ -61,4 +61,15 @@
       },
     },
   });
+
+  defineSlots<{
+    /** Replaces the icon and title. */
+    default?: () => any;
+    /** Replaces the `icon`. */
+    icon?: () => any;
+    /** Replaces the `title`. */
+    title?: () => any;
+    /** Replaces the `shortcut` hint. */
+    shortcut?: () => any;
+  }>();
 </script>

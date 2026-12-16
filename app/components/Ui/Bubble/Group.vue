@@ -28,4 +28,9 @@
   const props = withDefaults(defineProps<BubbleGroupProps>(), {});
 
   const forwarded = reactiveOmit(props, ["class"]);
+
+  defineSlots<{
+    /** Consecutive `UiBubble`s from one sender. */
+    default?: () => any;
+  }>();
 </script>

@@ -21,9 +21,15 @@
   });
   const props = defineProps<
     PrimitiveProps & {
+      /** Extra classes for the root element, merged with the built-in styles. */
       class?: HTMLAttributes["class"];
     }
   >();
 
   const forwarded = useForwardProps(reactiveOmit(props, ["class"]));
+
+  defineSlots<{
+    /** Content of the dot. */
+    default?: () => any;
+  }>();
 </script>

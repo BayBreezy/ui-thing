@@ -21,6 +21,7 @@
   const props = withDefaults(
     defineProps<
       PrimitiveProps & {
+        /** Extra classes for the root element, merged with the built-in styles. */
         class?: HTMLAttributes["class"];
       }
     >(),
@@ -30,4 +31,9 @@
   );
 
   const forwarded = useForwardProps(reactiveOmit(props, ["class"]));
+
+  defineSlots<{
+    /** Date text. */
+    default?: () => any;
+  }>();
 </script>

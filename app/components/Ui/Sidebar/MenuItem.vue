@@ -20,4 +20,9 @@
     /** Additional classes to apply to the parent element. */
     class?: HTMLAttributes["class"];
   }>();
+
+  defineSlots<{
+    /** A menu button with optional action, badge or submenu. */
+    default?: () => any;
+  }>();
 </script>

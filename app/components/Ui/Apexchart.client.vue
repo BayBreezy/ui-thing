@@ -167,6 +167,12 @@
     clearAnnotations(): void;
     dataURI(options?: { scale?: number; width?: number }): Promise<void>;
   };
+
+  /**
+   * ApexCharts chart, client only. Pass `options`, `series`, `type` and `height` as for
+   * `vue3-apexcharts`.
+   */
+  export default {};
 </script>
 
 <script lang="ts" setup>
@@ -186,26 +192,62 @@
    */
   const chart = useTemplateRef<ChartInstanceMethods>("chart");
 
-  const emits = defineEmits([
-    "animationEnd",
-    "beforeMount",
-    "mounted",
-    "updated",
-    "click",
-    "mouseMove",
-    "mouseLeave",
-    "legendClick",
-    "markerClick",
-    "selection",
-    "dataPointSelection",
-    "dataPointMouseEnter",
-    "dataPointMouseLeave",
-    "beforeZoom",
-    "beforeResetZoom",
-    "zoomed",
-    "scrolled",
-    "brushScrolled",
-  ]);
+  const emits = defineEmits<{
+    /**
+     * Fired when the initial animation finishes. Same arguments as the ApexCharts `animationEnd`
+     * event.
+     */
+    animationEnd: any[];
+    /** Fired before the chart is drawn. Same arguments as the ApexCharts `beforeMount` event. */
+    beforeMount: any[];
+    /** Fired when the chart is drawn. Same arguments as the ApexCharts `mounted` event. */
+    mounted: any[];
+    /**
+     * Fired when the chart is redrawn after new options or series. Same arguments as the ApexCharts
+     * `updated` event.
+     */
+    updated: any[];
+    /** Fired when the chart area is clicked. Same arguments as the ApexCharts `click` event. */
+    click: any[];
+    /**
+     * Fired when the pointer moves over the chart. Same arguments as the ApexCharts `mouseMove`
+     * event.
+     */
+    mouseMove: any[];
+    /** Fired when the pointer leaves the chart. Same arguments as the ApexCharts `mouseLeave` event. */
+    mouseLeave: any[];
+    /** Fired when a legend item is clicked. Same arguments as the ApexCharts `legendClick` event. */
+    legendClick: any[];
+    /** Fired when a marker is clicked. Same arguments as the ApexCharts `markerClick` event. */
+    markerClick: any[];
+    /** Fired when a range is selected. Same arguments as the ApexCharts `selection` event. */
+    selection: any[];
+    /**
+     * Fired when a data point is selected. Same arguments as the ApexCharts `dataPointSelection`
+     * event.
+     */
+    dataPointSelection: any[];
+    /**
+     * Fired when the pointer enters a data point. Same arguments as the ApexCharts
+     * `dataPointMouseEnter` event.
+     */
+    dataPointMouseEnter: any[];
+    /**
+     * Fired when the pointer leaves a data point. Same arguments as the ApexCharts
+     * `dataPointMouseLeave` event.
+     */
+    dataPointMouseLeave: any[];
+    /** Fired before the chart zooms. Same arguments as the ApexCharts `beforeZoom` event. */
+    beforeZoom: any[];
+    /** Fired before the zoom is reset. Same arguments as the ApexCharts `beforeResetZoom` event. */
+    beforeResetZoom: any[];
+    /** Fired when the chart is zoomed. Same arguments as the ApexCharts `zoomed` event. */
+    zoomed: any[];
+    /** Fired when the chart is panned. Same arguments as the ApexCharts `scrolled` event. */
+    scrolled: any[];
+    /** Fired when the brush selection moves. Same arguments as the ApexCharts `brushScrolled` event. */
+    brushScrolled: any[];
+  }>();
 
   const forwarded = useForwardPropsEmits(props, emits);
 

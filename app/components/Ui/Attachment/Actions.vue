@@ -28,4 +28,9 @@
   const props = withDefaults(defineProps<AttachmentActionsProps>(), {});
 
   const forwarded = reactiveOmit(props, ["class"]);
+
+  defineSlots<{
+    /** `UiAttachmentAction` buttons. */
+    default?: () => any;
+  }>();
 </script>

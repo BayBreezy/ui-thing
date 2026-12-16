@@ -20,7 +20,9 @@
 
   const props = defineProps<
     ListboxItemProps & {
+      /** Extra classes for the root element, merged with the built-in styles. */
       class?: HTMLAttributes["class"];
+      /** Icon that marks the selected option. */
       icon?: string;
     }
   >();
@@ -30,4 +32,9 @@
   const styles = tv({
     base: "focus:bg-accent focus:text-accent-foreground data-highlighted:ring-border relative flex w-full cursor-pointer items-center rounded-sm py-2 pr-8 pl-3 text-sm outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:ring-1",
   });
+
+  defineSlots<{
+    /** Content of the option. */
+    default?: (props: { selected: boolean }) => any;
+  }>();
 </script>

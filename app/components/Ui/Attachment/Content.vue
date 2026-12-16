@@ -28,4 +28,9 @@
   const props = withDefaults(defineProps<AttachmentContentProps>(), {});
 
   const forwarded = reactiveOmit(props, ["class"]);
+
+  defineSlots<{
+    /** `UiAttachmentTitle` and `UiAttachmentDescription`. */
+    default?: () => any;
+  }>();
 </script>

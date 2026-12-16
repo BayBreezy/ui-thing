@@ -11,4 +11,9 @@
   const props = withDefaults(defineProps<TooltipProviderProps>(), {
     delayDuration: 0,
   });
+
+  defineSlots<{
+    /** Tooltips that share these settings. */
+    default?: () => any;
+  }>();
 </script>

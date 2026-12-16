@@ -12,4 +12,9 @@
   const emits = defineEmits<ContextMenuSubEmits>();
 
   const forwarded = useForwardPropsEmits(props, emits);
+
+  defineSlots<{
+    /** `UiContextMenuSubTrigger` and `UiContextMenuSubContent`. */
+    default?: () => any;
+  }>();
 </script>

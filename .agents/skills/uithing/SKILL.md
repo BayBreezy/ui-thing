@@ -34,6 +34,10 @@ Before changing anything, run `npx ui-thing@latest info --json`. It reports, wit
 
 Each rule file has Incorrect/Correct examples.
 
+### Read the component before using it
+
+**Before you write any `Ui*` tag, read that component's API: the installed `.vue` file (every prop, event and slot has a JSDoc comment), or MCP `get-component` and its `api` field.** Do this for simple ones too, such as `UiButton` and `UiAlert`. UI Thing is not shadcn/ui: prop names, variants and slots differ, so what you know from React or from memory is often wrong, and Vue silently accepts an unknown prop.
+
 ### Styling & Tokens → [rules/styling.md](./rules/styling.md)
 
 - Use semantic tokens. Brand color and radius come from the theme, not per-component classes.
@@ -87,7 +91,10 @@ Each rule file has Incorrect/Correct examples.
 </UiDialog>
 
 <!-- Button: variants and props, one primary action per view. -->
-<UiButton icon="lucide:save" :loading="isSubmitting" type="submit">Save</UiButton>
+<UiButton :loading="isSubmitting" type="submit">
+  <Icon name="lucide:save" class="size-4" />
+  Save
+</UiButton>
 <UiButton variant="outline">Cancel</UiButton>
 
 <!-- Form field: wrapper owns label, hint and error. -->
@@ -101,7 +108,7 @@ useSonner.success("Saved", { description: "Your changes are live." });
 
 | Need | Use |
 | --- | --- |
-| Action | `UiButton` (variants: `default` `secondary` `outline` `ghost` `link` `destructive` `gradient` `shine` `underline`) |
+| Action | `UiButton` (`variant`: `default` `secondary` `outline` `ghost` `link` `destructive` `gradient`; animations are `effect`: `expandIcon` `ringHover` `shine` `shineHover` `gooeyRight` `gooeyLeft` `underline` `hoverUnderline` `gradientSlideShow`) |
 | Form inputs | `UiVeeInput`, `UiVeeTextarea`, `UiVeeSelect`, `UiVeeCombobox`, `UiVeeCheckbox`, `UiVeeSwitch`, `UiVeeRadioGroup`, `UiVeeDatepicker`, `UiVeePinInput`, `UiVeeFileInput`, `UiVeeTagsInput`, `UiVeeNumberField`, ... |
 | Quick dynamic form | `UiFormBuilder` |
 | Custom form layout | `UiField*` family (`UiFieldGroup`, `UiFieldLabel`, `UiFieldError`, ...) |

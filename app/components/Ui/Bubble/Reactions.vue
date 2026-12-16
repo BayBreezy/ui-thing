@@ -62,4 +62,9 @@
   });
 
   const forwarded = reactiveOmit(props, ["side", "align", "class"]);
+
+  defineSlots<{
+    /** Emoji or reaction buttons. */
+    default?: () => any;
+  }>();
 </script>

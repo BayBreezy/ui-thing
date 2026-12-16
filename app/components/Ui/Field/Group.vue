@@ -27,4 +27,9 @@
       class?: HTMLAttributes["class"];
     }
   >();
+
+  defineSlots<{
+    /** Several `UiField`s. */
+    default?: () => any;
+  }>();
 </script>

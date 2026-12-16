@@ -55,6 +55,13 @@
     /** Assigns a keyboard shortcut to every choice. */
     shortcuts?: QuestionnaireShortcutMode;
   };
+
+  /**
+   * Multi step form that shows one question at a time. Compose `UiQuestionnaireItem`s (title,
+   * choices, error) and `UiQuestionnaireActions`. Read the answers from the `submit` event's
+   * `FormData`.
+   */
+  export default {};
 </script>
 
 <script setup lang="ts">
@@ -63,8 +70,11 @@
   });
 
   const emits = defineEmits<{
+    /** Fired when the form is reset. */
     reset: [event: Event];
+    /** Fired when all questions are valid and the form is submitted. */
     submit: [event: Event];
+    /** Fired when the visible question changes. */
     "update:item": [item: string];
   }>();
 
@@ -468,4 +478,9 @@
     skipCurrent,
     total,
   });
+
+  defineSlots<{
+    /** Progress, items and actions. */
+    default?: (props: { current: number; first: boolean; last: boolean; total: number }) => any;
+  }>();
 </script>

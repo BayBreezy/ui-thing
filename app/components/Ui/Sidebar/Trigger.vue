@@ -49,4 +49,9 @@
   );
 
   const { toggleSidebar, state } = useSidebar();
+
+  defineSlots<{
+    /** Replaces the icon and label. */
+    default?: (props: { state: "expanded" | "collapsed" }) => any;
+  }>();
 </script>

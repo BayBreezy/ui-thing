@@ -29,4 +29,9 @@
     as: "div",
   });
   const forwarded = useForwardProps(reactiveOmit(props, ["class"]));
+
+  defineSlots<{
+    /** Title and description. */
+    default?: () => any;
+  }>();
 </script>

@@ -32,4 +32,9 @@
   const styles = tv({
     base: "absolute bottom-0 left-0 h-[3px] rounded-full px-2 transition-[width,transform] duration-300",
   });
+
+  defineSlots<{
+    /** Replaces the indicator bar. */
+    default?: () => any;
+  }>();
 </script>

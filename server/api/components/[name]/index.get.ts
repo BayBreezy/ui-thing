@@ -21,5 +21,5 @@ export default defineEventHandler(async (event) => {
       statusMessage: `Component "${name}" not found`,
     });
   }
-  return component;
+  return { ...component, api: getComponentApi(component) };
 });

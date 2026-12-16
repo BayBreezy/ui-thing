@@ -358,11 +358,13 @@
     useTable,
   } from "@tanstack/vue-table";
   import type {
+    Cell,
     Column,
     ColumnDef,
     ColumnFiltersState,
     ColumnPinningPosition,
     ColumnPinningState,
+    Header,
     Row,
     RowData,
     RowPinningPosition,
@@ -420,6 +422,13 @@
       };
     }
   }
+
+  /**
+   * Data table built on TanStack Table: sorting, filtering, paging, selection, pinning and
+   * expanding. Pass `data` and `columns`. Slots are named by column id: `#<columnId>-header`,
+   * `#<columnId>-cell="{ row }"` and `#<columnId>-footer`.
+   */
+  export default {};
 </script>
 
 <script lang="ts" setup generic="T extends RowData">
@@ -819,6 +828,50 @@
     rowPinning,
     columnPinning,
   });
+
+  type SlotTable = ReturnType<typeof useTable<TanStackTableFeatures, T>>;
+
+  defineSlots<{
+    /** Replaces the loading state. */
+    loading?: (props: { loading: boolean }) => any;
+    /** Shown when there are no rows. Replaces `emptyText`. */
+    empty?: () => any;
+    /** Panel under an expanded row. */
+    "expanded-row"?: (props: { row: Row<TanStackTableFeatures, T>; table: SlotTable }) => any;
+    /** Replaces the whole bar under the table. */
+    footer?: (props: { table: SlotTable }) => any;
+    /** Replaces the left side of the bar under the table. */
+    "footer-left"?: (props: { table: SlotTable }) => any;
+    /** Replaces the right side of the bar under the table. */
+    "footer-right"?: (props: { table: SlotTable }) => any;
+    /** Heading of the column with this id: `#<columnId>-header`. */
+    [header: `${string}-header`]:
+      | ((props: {
+          header: Header<TanStackTableFeatures, T, unknown>;
+          column: Column<TanStackTableFeatures, T, unknown>;
+          table: SlotTable;
+        }) => any)
+      | undefined;
+    /** Cells of the column with this id: `#<columnId>-cell`. The record is `row.original`. */
+    [cell: `${string}-cell`]:
+      | ((props: {
+          cell: Cell<TanStackTableFeatures, T, unknown>;
+          column: Column<TanStackTableFeatures, T, unknown>;
+          row: Row<TanStackTableFeatures, T>;
+          table: SlotTable;
+          getValue: () => unknown;
+          renderValue: () => unknown;
+        }) => any)
+      | undefined;
+    /** Footer of the column with this id: `#<columnId>-footer`. Needs `footer` on the column. */
+    [columnFooter: `${string}-footer`]:
+      | ((props: {
+          footer: Header<TanStackTableFeatures, T, unknown>;
+          column: Column<TanStackTableFeatures, T, unknown>;
+          table: SlotTable;
+        }) => any)
+      | undefined;
+  }>();
 </script>
 
 <style>

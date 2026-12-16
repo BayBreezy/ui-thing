@@ -25,12 +25,12 @@ UI Thing uses [Nuxt Icon](https://nuxt.com/modules/icon) (Iconify). `ui-thing in
   </UiTooltipTrigger>
   <UiTooltipContent>Delete</UiTooltipContent>
 </UiTooltip>
-<UiButton icon="lucide:save">Save</UiButton>
+<UiButton><Icon name="lucide:save" class="size-4" /> Save</UiButton>
 ```
 
 ## Props that take icons
 
-Components with an `icon` prop (`UiButton`, `UiAlert`, ...) take the **string name**, not an imported component: `icon="lucide:circle-alert"`. Buttons also have `iconPlacement="left|right"` and `loadingIcon`.
+Components with an `icon` prop (`UiButton`, `UiAlert`, ...) take the **string name**, not an imported component: `icon="lucide:circle-alert"`. On `UiButton`, `icon` is **hidden until hover**: put a static `<Icon>` in the default slot. Buttons also have `iconPlacement="left|right"` and `loadingIcon`.
 
 ## Gotchas
 

@@ -5,14 +5,12 @@
         {{ rows.length }} {{ rows.length === 1 ? "person" : "people" }} in the table
       </p>
       <div class="flex gap-2">
-        <UiButton size="sm" icon="lucide:plus" @click="addRow">Add person</UiButton>
-        <UiButton
-          size="sm"
-          variant="outline"
-          icon="lucide:minus"
-          :disabled="!rows.length"
-          @click="removeRow"
-        >
+        <UiButton size="sm" @click="addRow">
+          <Icon name="lucide:plus" class="size-4" />
+          Add person
+        </UiButton>
+        <UiButton size="sm" variant="outline" :disabled="!rows.length" @click="removeRow">
+          <Icon name="lucide:minus" class="size-4" />
           Remove last
         </UiButton>
       </div>

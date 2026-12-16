@@ -5,9 +5,14 @@
   </div>
 </template>
 
-<script setup lang="ts">
+<script lang="ts">
   import type { HTMLAttributes } from "vue";
 
+  /** Highlights the navigation link of the section in view. */
+  export default {};
+</script>
+
+<script setup lang="ts">
   type TargetLike = HTMLElement | Window | Document | null | undefined;
 
   const props = withDefaults(
@@ -41,7 +46,10 @@
     }
   );
 
-  const emit = defineEmits<{ (e: "change", id: string): void }>();
+  const emit = defineEmits<{
+    /** Fired with the id of the section that became active. */
+    (e: "change", id: string): void;
+  }>();
 
   const { root } = useScrollspy({
     target: props.target,
@@ -56,4 +64,9 @@
       emit("change", id);
     },
   });
+
+  defineSlots<{
+    /** Navigation links. */
+    default?: () => any;
+  }>();
 </script>

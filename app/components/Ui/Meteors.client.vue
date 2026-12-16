@@ -9,17 +9,29 @@
   </span>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
   import { normalizeClass } from "vue";
   import type { CSSProperties, HTMLAttributes } from "vue";
 
+  /** Falling meteor background, client only. Put it in a `relative overflow-hidden` parent. */
+  export default {};
+</script>
+
+<script lang="ts" setup>
   interface MeteorsProps {
+    /** How many meteors to draw. */
     number?: number;
+    /** Shortest start delay in seconds. */
     minDelay?: number;
+    /** Longest start delay in seconds. */
     maxDelay?: number;
+    /** Shortest fall time in seconds. */
     minDuration?: number;
+    /** Longest fall time in seconds. */
     maxDuration?: number;
+    /** Angle of the fall in degrees. */
     angle?: number;
+    /** Extra classes for the root element, merged with the built-in styles. */
     class?: HTMLAttributes["class"];
   }
 

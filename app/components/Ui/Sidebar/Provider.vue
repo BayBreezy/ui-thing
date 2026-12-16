@@ -20,6 +20,12 @@
   export const sideBarProviderStyles = tv({
     base: "group/sidebar-wrapper has-data-[variant=inset]:bg-sidebar flex min-h-svh w-full",
   });
+
+  /**
+   * Holds the sidebar state. Wrap `UiSidebar` and the page (`UiSidebarInset`) in it. Cmd/Ctrl + B
+   * toggles.
+   */
+  export default {};
 </script>
 
 <script setup lang="ts">
@@ -53,7 +59,10 @@
     default: () => undefined,
   });
 
-  const emits = defineEmits<{ "update:open": [open: boolean] }>();
+  const emits = defineEmits<{
+    /** Fired when the sidebar is expanded or collapsed. */
+    "update:open": [open: boolean];
+  }>();
 
   const isMobile = useMediaQuery("(max-width: 768px)");
   const openMobile = ref(false);
@@ -105,4 +114,17 @@
     setOpenMobile,
     toggleSidebar,
   });
+
+  defineSlots<{
+    /** Sidebar and page. */
+    default?: (props: {
+      state: string;
+      open: boolean;
+      setOpen: (value: MaybeRefOrGetter<boolean>) => void;
+      isMobile: boolean;
+      openMobile: boolean;
+      setOpenMobile: (value: MaybeRefOrGetter<boolean>) => void;
+      toggleSidebar: () => void;
+    }) => any;
+  }>();
 </script>

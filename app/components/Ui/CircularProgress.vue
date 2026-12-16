@@ -43,6 +43,12 @@
   });
 
   export type CircularProgressVariants = VariantProps<typeof circularProgressStyles>;
+
+  /**
+   * Circular progress or spinner. Pass `progress` from 0 to 1 (not 0 to 100), or `current-step` and
+   * `total-steps`, or `indeterminate`.
+   */
+  export default {};
 </script>
 
 <script setup lang="ts">
@@ -114,6 +120,11 @@
       indeterminate: props.indeterminate,
     })
   );
+
+  defineSlots<{
+    /** Content in the middle of the ring. */
+    default?: () => any;
+  }>();
 </script>
 
 <template>

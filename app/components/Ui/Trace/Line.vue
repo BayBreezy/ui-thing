@@ -48,4 +48,9 @@
   });
 
   const forwarded = reactiveOmit(props, "class", "status", "size");
+
+  defineSlots<{
+    /** Icon, title and description. */
+    default?: () => any;
+  }>();
 </script>

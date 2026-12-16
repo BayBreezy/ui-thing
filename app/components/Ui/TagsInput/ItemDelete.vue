@@ -17,7 +17,14 @@
   import type { HTMLAttributes } from "vue";
 
   const props = withDefaults(
-    defineProps<TagsInputItemDeleteProps & { icon?: string; class?: HTMLAttributes["class"] }>(),
+    defineProps<
+      TagsInputItemDeleteProps & {
+        /** Icon of the button. */
+        icon?: string;
+        /** Extra classes for the root element, merged with the built-in styles. */
+        class?: HTMLAttributes["class"];
+      }
+    >(),
     {
       icon: "lucide:x",
     }
@@ -26,4 +33,9 @@
   const styles = tv({
     base: "text-muted-foreground/80 hover:text-foreground focus-visible:border-ring focus-visible:ring-ring/50 flex items-center justify-center p-0 transition-[color,box-shadow] outline-none focus-visible:ring-[3px]",
   });
+
+  defineSlots<{
+    /** Replaces the icon. */
+    default?: () => any;
+  }>();
 </script>

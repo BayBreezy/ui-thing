@@ -28,4 +28,9 @@
   const props = defineProps<InputGroupText>();
 
   const forwarded = reactiveOmit(props, ["class"]);
+
+  defineSlots<{
+    /** Static text. */
+    default?: () => any;
+  }>();
 </script>

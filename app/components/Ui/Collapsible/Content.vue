@@ -24,4 +24,9 @@
   const styles = tv({
     base: "data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down overflow-hidden transition duration-200 will-change-auto",
   });
+
+  defineSlots<{
+    /** Content that is shown while open. */
+    default?: () => any;
+  }>();
 </script>

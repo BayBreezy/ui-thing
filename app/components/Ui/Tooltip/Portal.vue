@@ -9,4 +9,9 @@
   import type { TooltipPortalProps } from "reka-ui";
 
   const props = defineProps<TooltipPortalProps>();
+
+  defineSlots<{
+    /** Content to render in the portal. */
+    default?: () => any;
+  }>();
 </script>

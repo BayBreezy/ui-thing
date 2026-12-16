@@ -55,25 +55,41 @@
   </div>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
   import { AnimatePresence, motion } from "motion-v";
 
+  /** `UiSelect` wired to vee-validate. Put `UiSelectContent` with its items in the `content` slot. */
+  export default {};
+</script>
+
+<script lang="ts" setup>
   const variants = {
     initial: { opacity: 0, y: -2 },
     animate: { opacity: 1, y: 0 },
   };
 
   const props = defineProps<{
+    /** Label shown above the field. */
     label?: string;
+    /** Icon name shown before the field. */
     icon?: string;
+    /** Help text shown while there is no error. */
     hint?: string;
+    /** The selected value, bound with `v-model`. */
     modelValue?: string;
+    /** Field name in the form. */
     name?: string;
+    /** Id of the trigger. Generated when omitted. */
     id?: string;
+    /** Vee-validate rules for this field. */
     rules?: any;
+    /** Whether to validate on mount. */
     validateOnMount?: boolean;
+    /** Text shown when nothing is selected. */
     placeholder?: string;
+    /** Whether the field is disabled. */
     disabled?: boolean;
+    /** Marks the field as required. */
     required?: boolean;
   }>();
 
@@ -89,4 +105,19 @@
     validateOnMount: props.validateOnMount,
     syncVModel: true,
   });
+
+  defineSlots<{
+    /** Replaces the trigger and content. */
+    default?: () => any;
+    /** Replaces the icon. */
+    icon?: () => any;
+    /** Replaces the select trigger. */
+    trigger?: () => any;
+    /** `UiSelectContent` with the options. */
+    content?: () => any;
+    /** Replaces the hint. */
+    hint?: (props: { errorMessage: string | undefined; value: string }) => any;
+    /** Replaces the error message. */
+    errorMessage?: (props: { errorMessage: string | undefined; value: string }) => any;
+  }>();
 </script>

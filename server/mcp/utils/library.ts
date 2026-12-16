@@ -2,6 +2,7 @@ import { queryCollection } from "@nuxt/content/server";
 import Fuse from "fuse.js";
 import blockRegistry from "~~/server/utils/block-examples";
 import componentRegistry from "~~/server/utils/comp";
+import { getComponentApi } from "~~/server/utils/get-component-api";
 
 export type PackageManager = "npm" | "pnpm" | "yarn" | "bun";
 export type LibraryKind = "component" | "block";
@@ -3913,6 +3914,8 @@ export async function buildComponentDetail(event: any, component: ComponentRecor
     documentation: documentation?.markdown ?? null,
     documentationPage: documentation?.page ?? null,
     documentationUrl: docsPath ? `https://uithing.com${docsPath}` : null,
+    // Listed before the source so it is read first
+    api: getComponentApi(component),
     source: {
       files: component.files ?? [],
       composables: component.composables ?? [],

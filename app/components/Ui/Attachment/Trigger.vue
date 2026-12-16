@@ -22,6 +22,12 @@
     /** Additional classes to apply to the trigger. */
     class?: HTMLAttributes["class"];
   };
+
+  /**
+   * Invisible button stretched over a `UiAttachment` to make all of it clickable. Give it an
+   * `aria-label`.
+   */
+  export default {};
 </script>
 
 <script lang="ts" setup>
@@ -30,4 +36,9 @@
   });
 
   const forwarded = reactiveOmit(props, ["class"]);
+
+  defineSlots<{
+    /** Optional content, usually screen reader text. */
+    default?: () => any;
+  }>();
 </script>
