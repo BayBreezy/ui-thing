@@ -1,0 +1,15 @@
+{
+  "slug": "2026-12-27-input-date-icon",
+  "date": "2026-12-27",
+  "title": "Date and Time Picker Icons Sit at the End of the Field",
+  "category": "update",
+  "tags": ["input", "forms", "chrome"],
+  "summary": "In Chrome, UiInput showed the native picker icon right after the text on date and time fields. It now sits at the end of the field.",
+  "body": "- **Affected types**: `date`, `datetime-local`, `month`, `time` and `week`, on [Input](/components/input) and `UiVeeInput`.\n- **Cause**: the input's `flex` class. These types now use `grid`, which also keeps the text centred in Safari.\n\nRun `ui-thing diff input` to compare your copy with the new one.",
+  "links": [
+    {
+      "label": "Input",
+      "href": "/components/input"
+    }
+  ]
+}
