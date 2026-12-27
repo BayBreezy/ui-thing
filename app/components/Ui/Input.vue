@@ -91,6 +91,13 @@
         search:
           "[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none [&::-webkit-search-results-button]:appearance-none [&::-webkit-search-results-decoration]:appearance-none",
         file: "text-muted-foreground/70 file:border-input file:text-foreground p-0 pr-3 italic file:me-3 file:h-full file:border-0 file:border-r file:border-solid file:bg-transparent file:px-3 file:text-sm file:font-medium file:not-italic",
+        // As a flex box, Chrome leaves the picker icon right after the text instead of at the end.
+        // A grid puts it at the end, and keeps the text centred in Safari.
+        date: "grid items-center",
+        "datetime-local": "grid items-center",
+        month: "grid items-center",
+        time: "grid items-center",
+        week: "grid items-center",
       },
     },
   });
