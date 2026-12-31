@@ -7,11 +7,8 @@ export default defineNuxtModule({
   setup() {
     extendViteConfig((config) => {
       config.optimizeDeps = config.optimizeDeps || {};
-      // The docd layer pre-bundles these by name, which picks up the version Nuxt DevTools installs.
-      // `@vue/devtools-api` needs its own older `@vue/devtools-kit`, so the app then fails to load.
-      const skip = ["@vue/devtools-core", "@vue/devtools-kit"];
       config.optimizeDeps.include = [
-        ...(config.optimizeDeps.include || []).filter((id) => !skip.includes(id)),
+        ...(config.optimizeDeps.include || []),
         "colord",
         "vuedraggable", // CJS
         "@internationalized/date",
@@ -43,30 +40,6 @@ export default defineNuxtModule({
         "@iconify/utils",
         "maska/vue",
         "@vueuse/integrations/useFuse",
-        "@shikijs/engine-oniguruma",
-        "@shikijs/engine-javascript",
-        "@shikijs/core",
-        "@shikijs/transformers",
-        "@shikijs/langs/json",
-        "@shikijs/langs/javascript",
-        "@shikijs/langs/typescript",
-        "@shikijs/langs/css",
-        "@shikijs/langs/html",
-        "@shikijs/langs/markdown",
-        "@shikijs/langs/yaml",
-        "@shikijs/langs/vue",
-        "@shikijs/langs/vue-html",
-        "@shikijs/langs/shellscript",
-        "@shikijs/langs/svelte",
-        "@shikijs/langs/tsx",
-        "@shikijs/langs/jsx",
-        "@shikijs/langs/prisma",
-        "@shikijs/langs/sql",
-        "@shikijs/langs/docker",
-        "@shikijs/langs/python",
-        "@shikijs/themes/github-light",
-        "@shikijs/themes/github-dark",
-        "shiki/wasm",
         "vue-currency-input",
         "datatables.net",
         "datatables.net-buttons-dt",
