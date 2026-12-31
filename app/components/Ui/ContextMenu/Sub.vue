@@ -1,6 +1,6 @@
 <template>
-  <ContextMenuSub data-slot="context-menu-sub" v-bind="forwarded">
-    <slot />
+  <ContextMenuSub v-slot="slotProps" data-slot="context-menu-sub" v-bind="forwarded">
+    <slot v-bind="slotProps" />
   </ContextMenuSub>
 </template>
 
@@ -15,6 +15,6 @@
 
   defineSlots<{
     /** `UiContextMenuSubTrigger` and `UiContextMenuSubContent`. */
-    default?: () => any;
+    default?: (props: { open: boolean }) => any;
   }>();
 </script>

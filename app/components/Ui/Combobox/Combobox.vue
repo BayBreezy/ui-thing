@@ -1,5 +1,6 @@
 <template>
   <ComboboxRoot
+    ref="root"
     v-slot="slotProps"
     data-slot="combobox"
     v-bind="forwarded"
@@ -11,7 +12,12 @@
 
 <script lang="ts">
   import { ComboboxRoot, useForwardPropsEmits } from "reka-ui";
-  import type { AcceptableValue, ComboboxRootEmits, ComboboxRootProps } from "reka-ui";
+  import type {
+    AcceptableValue,
+    ComboboxRootEmits,
+    ComboboxRootProps,
+    ListboxHighlightItemOptions,
+  } from "reka-ui";
   import { normalizeClass } from "vue";
   import type { HTMLAttributes } from "vue";
 
@@ -33,6 +39,29 @@
   const emits = defineEmits<ComboboxRootEmits>();
   const forwarded = useForwardPropsEmits(reactiveOmit(props, "class"), emits);
   const styles = tv({ base: "relative" });
+
+  const root = useTemplateRef<{
+    filtered: { count: number; items: Map<string, number>; groups: Set<string> };
+    highlightedElement: HTMLElement | undefined;
+    highlightItem?: (value: AcceptableValue, options?: ListboxHighlightItemOptions) => void;
+    highlightFirstItem?: () => void;
+    highlightSelected?: (event?: Event, scroll?: boolean) => Promise<void>;
+  }>("root");
+
+  defineExpose({
+    /** The options and groups that match the typed text. */
+    filtered: computed(() => root.value?.filtered),
+    /** The highlighted option element. */
+    highlightedElement: computed(() => root.value?.highlightedElement),
+    /** Highlights the option with this value. */
+    highlightItem: (value: AcceptableValue, options?: ListboxHighlightItemOptions) =>
+      root.value?.highlightItem?.(value, options),
+    /** Highlights the first option. */
+    highlightFirstItem: () => root.value?.highlightFirstItem?.(),
+    /** Highlights the selected option. */
+    highlightSelected: (event?: Event, scroll?: boolean) =>
+      root.value?.highlightSelected?.(event, scroll),
+  });
 
   defineSlots<{
     /** The anchor, input and content. */

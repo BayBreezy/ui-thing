@@ -77,9 +77,7 @@ Click :SourceCodeLink{component="List"} to see the source code for this componen
           <UiAvatar :src="`https://avatar.vercel.sh/${n.product}`" />
           <UiListContent>
             <UiListTitle :title="n.product" />
-            <UiListSubtitle>
-              <p>Qty: {{ n.quantity }}</p>
-            </UiListSubtitle>
+            <UiListSubtitle> Qty: {{ n.quantity }} </UiListSubtitle>
           </UiListContent>
           <p class="ml-auto text-sm font-semibold">
             {{

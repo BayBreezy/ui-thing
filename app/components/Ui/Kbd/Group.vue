@@ -25,7 +25,8 @@
 </script>
 
 <script lang="ts" setup>
-  const props = withDefaults(defineProps<KbdGroupProps>(), {});
+  // A `<span>`, so the group stays valid inside a paragraph.
+  const props = withDefaults(defineProps<KbdGroupProps>(), { as: "span" });
   const forwarded = reactiveOmit(props, "class");
 
   defineSlots<{

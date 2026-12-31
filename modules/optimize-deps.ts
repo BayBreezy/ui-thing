@@ -7,8 +7,11 @@ export default defineNuxtModule({
   setup() {
     extendViteConfig((config) => {
       config.optimizeDeps = config.optimizeDeps || {};
+      // The docd layer pre-bundles these by name, which picks up the version Nuxt DevTools installs.
+      // `@vue/devtools-api` needs its own older `@vue/devtools-kit`, so the app then fails to load.
+      const skip = ["@vue/devtools-core", "@vue/devtools-kit"];
       config.optimizeDeps.include = [
-        ...(config.optimizeDeps.include || []),
+        ...(config.optimizeDeps.include || []).filter((id) => !skip.includes(id)),
         "colord",
         "vuedraggable", // CJS
         "@internationalized/date",
@@ -38,8 +41,6 @@ export default defineNuxtModule({
         "mermaid",
         "@baybreezy/file-extension-icon",
         "@iconify/utils",
-        "@vue/devtools-core",
-        "@vue/devtools-kit",
         "maska/vue",
         "@vueuse/integrations/useFuse",
         "@shikijs/engine-oniguruma",

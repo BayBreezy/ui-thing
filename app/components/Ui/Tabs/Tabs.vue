@@ -1,10 +1,11 @@
 <template>
   <TabsRoot
+    v-slot="slotProps"
     data-slot="tabs"
     v-bind="forwarded"
     :class="styles({ class: normalizeClass(props.class) || undefined })"
   >
-    <slot />
+    <slot v-bind="slotProps" />
   </TabsRoot>
 </template>
 
@@ -41,6 +42,6 @@
 
   defineSlots<{
     /** List and contents. */
-    default?: () => any;
+    default?: (props: { modelValue: TabsRootProps["modelValue"] }) => any;
   }>();
 </script>

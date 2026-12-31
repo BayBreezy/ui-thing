@@ -1,5 +1,6 @@
 <template>
   <AccordionItem
+    ref="root"
     v-slot="slotProps"
     data-slot="accordion-item"
     v-bind="forwarded"
@@ -30,6 +31,13 @@
   >();
 
   const forwarded = useForwardProps(reactiveOmit(props, "class"));
+
+  const root = useTemplateRef<InstanceType<typeof AccordionItem>>("root");
+
+  defineExpose({
+    /** Whether the section is open. */
+    open: computed(() => root.value?.open),
+  });
 
   defineSlots<{
     /** The trigger (inside `UiAccordionHeader`) and the content of the section. */

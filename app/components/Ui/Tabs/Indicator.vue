@@ -1,5 +1,6 @@
 <template>
   <TabsIndicator
+    ref="root"
     data-slot="tabs-indicator"
     v-bind="{ ...forwarded, ...$attrs }"
     :class="styles({ class: normalizeClass(props.class) || undefined })"
@@ -31,6 +32,13 @@
   const forwarded = reactiveOmit(props, "class");
   const styles = tv({
     base: "absolute bottom-0 left-0 h-[3px] rounded-full px-2 transition-[width,transform] duration-300",
+  });
+
+  const root = useTemplateRef<InstanceType<typeof TabsIndicator>>("root");
+
+  defineExpose({
+    /** Measures the active tab again, for example after its label changes. */
+    updateIndicatorStyle: () => root.value?.updateIndicatorStyle(),
   });
 
   defineSlots<{

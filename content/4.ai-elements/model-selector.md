@@ -157,7 +157,7 @@ description: Two menus. One picks the model the agent runs, the other picks how 
 
 ## Installation
 
-Model Selector is built with the [Dropdown Menu](/components/dropdown-menu) and [Input Group](/components/input-group) components.
+Model Selector is built with the [Dropdown Menu](/components/dropdownmenu) and [Input Group](/components/input-group) components.
 
 :prose-pm-x{command="ui-thing@latest add dropdown-menu input-group"}
 

@@ -221,7 +221,10 @@
   );
 
   const forwarded = useForwardPropsEmits(reactiveOmit(props, ["trimWeeks", "attributes"]));
-  defineExpose({ calendarRef });
+  defineExpose({
+    /** The v-calendar instance, for methods such as `move()`. */
+    calendarRef,
+  });
 
   defineSlots<{
     /** Every slot is passed to v-calendar, such as `footer` or `day-content`. */

@@ -331,7 +331,7 @@
                 <span
                   class="inline-flex items-center gap-1 text-xs font-medium text-emerald-600 dark:text-emerald-500"
                 >
-                  <Icon name="fluent:arrow-trending-up-24-regular" class="size-3.5" />
+                  <Icon name="fluent:arrow-trending-24-regular" class="size-3.5" />
                   {{ metric.change }} vs last month
                 </span>
               </div>
@@ -372,7 +372,7 @@
                 <span
                   class="inline-flex items-center gap-1 text-sm font-medium text-emerald-600 dark:text-emerald-500"
                 >
-                  <Icon name="fluent:arrow-trending-up-24-regular" class="size-4" />
+                  <Icon name="fluent:arrow-trending-24-regular" class="size-4" />
                   2.4%
                 </span>
               </div>

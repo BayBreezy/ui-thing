@@ -478,7 +478,10 @@ You can create a responsive combobox by using the `<Popover />` on desktop and t
   ];
 
   const [UseTemplate, StatusList] = createReusableTemplate();
-  const isDesktop = useMediaQuery("(min-width: 768px)");
+  // Match the server until mounted, then follow the screen width.
+  const mounted = useMounted();
+  const wide = useMediaQuery("(min-width: 768px)");
+  const isDesktop = computed(() => mounted.value && wide.value);
 
   const isOpen = ref(false);
   const selectedStatus = ref<Status | null>(null);

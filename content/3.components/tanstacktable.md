@@ -1411,7 +1411,6 @@ Table footer with column totals using aggregation functions.
     {
       accessorKey: "description",
       header: "Description",
-      footer: () => "",
     },
     {
       accessorKey: "quantity",
@@ -1552,6 +1551,7 @@ Table with loading indicator - includes custom loader slot support.
 <script lang="ts" setup>
   import { faker } from "@faker-js/faker";
   import type { ColumnDef } from "@tanstack/vue-table";
+  import { colord } from "colord";
 
   import type { TanStackTableFeatures } from "~/components/Ui/TanStackTable.vue";
 
@@ -1602,8 +1602,9 @@ Table with loading indicator - includes custom loader slot support.
       header: "Category",
       cell: ({ getValue }) => {
         const category = getValue() as string;
-        // assign a random color based on the category string
-        const color = faker.color.rgb({ format: "hex" });
+        // Derive the colour from the category, so the server and the browser agree on it.
+        const hash = [...category].reduce((sum, char) => (sum * 31 + char.charCodeAt(0)) % 360, 7);
+        const color = colord({ h: hash, s: 65, l: 42 }).toHex();
         const colorLight = `${color}33`; // add opacity for light bg
 
         return h(

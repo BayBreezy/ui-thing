@@ -221,7 +221,10 @@
   useResizeObserver(wrap, rafMeasure);
   useEventListener(window, "resize", rafMeasure);
 
-  defineExpose({ measure });
+  defineExpose({
+    /** Measures the rail again after the layout changes. */
+    measure,
+  });
 
   defineSlots<{
     /** The list. */

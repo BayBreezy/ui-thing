@@ -1,6 +1,6 @@
 <template>
-  <DialogRoot data-slot="sheet" v-bind="forwarded">
-    <slot />
+  <DialogRoot v-slot="slotProps" data-slot="sheet" v-bind="forwarded">
+    <slot v-bind="slotProps" />
   </DialogRoot>
 </template>
 
@@ -20,6 +20,6 @@
 
   defineSlots<{
     /** Trigger and content. */
-    default?: () => any;
+    default?: (props: { open: boolean; close: () => void }) => any;
   }>();
 </script>

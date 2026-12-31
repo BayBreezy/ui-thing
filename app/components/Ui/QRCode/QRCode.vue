@@ -115,6 +115,7 @@
   }>();
 
   defineExpose({
+    /** The `qr-code-styling` instance. */
     qrCodeInstance,
   });
 </script>

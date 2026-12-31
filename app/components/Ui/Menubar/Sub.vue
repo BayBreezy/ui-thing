@@ -1,6 +1,6 @@
 <template>
-  <MenubarSub data-slot="menubar-sub" v-bind="forwarded">
-    <slot />
+  <MenubarSub v-slot="slotProps" data-slot="menubar-sub" v-bind="forwarded">
+    <slot v-bind="slotProps" />
   </MenubarSub>
 </template>
 
@@ -14,6 +14,6 @@
 
   defineSlots<{
     /** `UiMenubarSubTrigger` and `UiMenubarSubContent`. */
-    default?: () => any;
+    default?: (props: { open: boolean }) => any;
   }>();
 </script>

@@ -1,10 +1,11 @@
 <template>
   <ProgressRoot
+    v-slot="slotProps"
     data-slot="progress"
     v-bind="{ ...forwarded, ...$attrs }"
     :class="styles({ class: normalizeClass(props.class) || undefined })"
   >
-    <slot>
+    <slot v-bind="slotProps">
       <UiProgressIndicator
         :style="{ transform: `translateX(-${100 - ((modelValue || 0) / max) * 100}%)` }"
       />
@@ -49,6 +50,6 @@
 
   defineSlots<{
     /** Replaces the indicator. */
-    default?: () => any;
+    default?: (props: { modelValue: ProgressRootProps["modelValue"] }) => any;
   }>();
 </script>

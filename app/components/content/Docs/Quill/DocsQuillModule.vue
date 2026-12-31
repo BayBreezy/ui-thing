@@ -23,7 +23,9 @@
   const modules = ref<ModuleObject | null>(null);
 
   onMounted(async () => {
-    const BlotFormatter = (await import("quill-blot-formatter")).default;
+    // The package is CommonJS, so the class can sit one `default` further down.
+    const exports: any = (await import("quill-blot-formatter")).default;
+    const BlotFormatter = exports.default ?? exports;
     modules.value = {
       name: "blotFormatter",
       module: BlotFormatter,

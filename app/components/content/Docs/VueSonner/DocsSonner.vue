@@ -36,12 +36,7 @@
       v-for="(t, i) in types"
       :key="i"
       variant="outline"
-      @click="
-        (useSonner[t](t),
-        {
-          description: `This is a ${t} message`,
-        })
-      "
+      @click="useSonner[t](t, { description: `This is a ${t} message` })"
       >Show {{ t }}</UiButton
     >
     <UiButton

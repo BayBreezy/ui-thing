@@ -201,7 +201,7 @@ Prompt Input is the field the person types into to message the agent. It is an [
 
 ## Installation
 
-Prompt Input is built with the [Input Group](/components/input-group), [Attachment](/components/attachment) and [Dropdown Menu](/components/dropdown-menu) components.
+Prompt Input is built with the [Input Group](/components/input-group), [Attachment](/components/attachment) and [Dropdown Menu](/components/dropdownmenu) components.
 
 :prose-pm-x{command="ui-thing@latest add input-group attachment dropdown-menu"}
 

@@ -54,6 +54,11 @@
 
   const textarea = useTemplateRef("textarea");
 
+  defineExpose({
+    /** The `<textarea>` element, for example to focus it. */
+    textareaRef: textarea,
+  });
+
   const handleInput = (event: Event) => {
     const target = event.target as HTMLTextAreaElement;
     let value = target.value;

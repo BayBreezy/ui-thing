@@ -377,7 +377,10 @@ You can combine the `Dialog` and `Drawer` components to create a responsive dial
 <script lang="ts" setup>
   // Reuse `form` section
   const [DefinedForm, ReusableForm] = createReusableTemplate();
-  const isDesktop = useMediaQuery("(min-width: 768px)");
+  // Match the server until mounted, then follow the screen width.
+  const mounted = useMounted();
+  const wide = useMediaQuery("(min-width: 768px)");
+  const isDesktop = computed(() => mounted.value && wide.value);
 
   const isOpen = ref(false);
 </script>

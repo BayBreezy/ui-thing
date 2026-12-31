@@ -1,6 +1,6 @@
 <template>
-  <NavigationMenuSub data-slot="navigation-menu-sub" v-bind="forwarded">
-    <slot />
+  <NavigationMenuSub v-slot="slotProps" data-slot="navigation-menu-sub" v-bind="forwarded">
+    <slot v-bind="slotProps" />
   </NavigationMenuSub>
 </template>
 
@@ -14,6 +14,6 @@
 
   defineSlots<{
     /** Nested menu. */
-    default?: () => any;
+    default?: (props: { modelValue: string }) => any;
   }>();
 </script>

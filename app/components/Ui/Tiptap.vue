@@ -249,6 +249,11 @@
     ],
   });
 
+  defineExpose({
+    /** The Tiptap editor, to run commands or read the document. `undefined` until mounted. */
+    editor,
+  });
+
   // Getter properties ensure the template render effect tracks the reactive state
   // properties directly — re-reads fresh values on every render triggered by state changes.
   const formatToggles = [

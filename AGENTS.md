@@ -8,7 +8,7 @@ The important distinction is that this repo does not behave like a typical packa
 
 ## High-Level Stack
 
-- Nuxt `4.5.2`
+- Nuxt `4.7.1`
 - Vue `3.5.x`
 - TypeScript
 - Tailwind CSS `4` via `@tailwindcss/vite`
@@ -78,10 +78,12 @@ If you change markdown docs that embed example code, expect `automd` to refresh 
 - When passing class overrides into `tv()` or slot style builders, normalize them at the boundary with `normalizeClass(props.class) || undefined` instead of narrowing the prop type.
 - Export reusable styles and variant types when other components depend on them. Example: `buttonStyles`.
 - Use `withDefaults(defineProps<...>(), ...)` when defaults exist.
-- Use `defineExpose` where it improves the component contract.
+- Use `defineExpose` where it improves the component contract. A Reka wrapper should not hide the methods of the primitive it wraps: expose them through a `ref="root"`, as functions and `computed` refs. Reading `ref.value?.x` directly in `defineExpose` captures `undefined`.
+- Do not drop Reka's slot props. A wrapper forwards them with `v-slot="slotProps"` on the primitive and `<slot v-bind="slotProps" />`, and types them in `defineSlots`.
 - **Document the API with JSDoc.** It shows on hover in the Vue VS Code extension, on the docs site, and in the `api` field agents get from `get-component`. `node scripts/create-api.js --check` fails when one is missing:
   - a comment on every own prop (with `@default`) and on every emit member (`defineEmits<{...}>`, not the array form). A `defineModel()` with no matching prop needs a comment above it, which describes the prop;
   - `defineSlots` with a comment and typed slot props for every `<slot>`;
+  - a comment on every `defineExpose` member;
   - on family roots (and any part with a trap), a component description: a JSDoc comment on `export default {}` in the plain `<script lang="ts">` block. HTML and `<script setup>` comments are not read.
   - Put each comment on its own line. A comment after `{` or `;` on the same line is ignored.
 - Preserve accessibility behavior from Reka and existing wrappers. Do not strip ARIA, keyboard, focus, or portal behavior for stylistic cleanup.
@@ -155,7 +157,7 @@ Conventions and pitfalls learned while building the Ecommerce, Calendar, Chat, F
 - `UiCardHeader` is a CSS grid, so `flex-row` does nothing. Use a plain `<div class="flex ...">`. `UiCard` has `py-6 gap-6`: use `gap-0 py-0` for an edge to edge image or header.
 - `UiAlert` takes `icon`, `title`, `description` props. Add `role="alert"` or `role="status"` for alerts that appear after an action.
 - `UiBadge`: `variant="soft" :color="..." shape="pill"`. Valid colors are in `app/utils/badge-colors.ts`.
-- `UiTextarea` needs a numeric `:rows`, has no autosize and no exposed ref. `UiCheckbox` needs an `id` plus `<UiLabel :for>` (do not wrap it in a `<label>`) and freezes `aria-label` from the label text at mount, so keep the label constant.
+- `UiTextarea` needs a numeric `:rows`, has no autosize, and exposes its element as `textareaRef`. `UiCheckbox` needs an `id` plus `<UiLabel :for>` (do not wrap it in a `<label>`) and freezes `aria-label` from the label text at mount, so keep the label constant.
 - `UiToggleGroup type="single"` items render as `button[aria-pressed]`. `UiRadioGroupItem` has its own background, so for swatches use a `peer` input with a sibling `<span>` styled by `peer-data-[state=checked]:`.
 - `UiCircularProgress` takes `progress` (0 to 1) or `current-step` and `total-steps`, plus `size`, `radius`, `stroke-width`.
 - `UiCalendar` wraps v-calendar (client only, no `v-model`): use `@dayclick` and a `highlight` attribute, or `UiDatepicker` for a real `v-model`.
@@ -212,6 +214,9 @@ Conventions and pitfalls learned while building the Ecommerce, Calendar, Chat, F
 - Node version target is `>=24.13.1`.
 - Package manager is `bun@1.4.0` (see `packageManager` in `package.json`); the lockfile is `bun.lock`. Use `bun install` / `bun add`. `.npmrc` still sets `legacy-peer-deps=true` for npm-based tooling.
 - `package.json` `overrides` pins `mdast-util-to-markdown` to `2.1.2`. Version 2.1.3 makes `remark-mdc`'s `strong` handler recurse forever, which breaks prerendering `/llms-full.txt`. Remove the pin only after `remark-mdc` is fixed and `bun run build` passes.
+- The build prerenders `/`, the changelog and every page linked from them (`nitro.prerender` in `nuxt.config.ts`), so a broken internal link fails the build, and `PUBLIC_URL` and `GA_ID` are baked in at build time. Pages that depend on the query string or the visitor belong in `prerender.ignore`, and so do pages whose demos show the current date (it would be frozen at build time).
+- Icons are served from local `@iconify-json/*` packages. Using a new icon set means adding its package, and a wrong icon name shows up as a warning in the build.
+- A running `bun run dev` can run out of memory when many content files change at once (`automd --input '**/*.md'` rewrites them all). Stop it first, or start it with `NODE_OPTIONS=--max-old-space-size=8192`.
 - There is no CI workflow that builds the site. Run `bun run build` locally after dependency bumps (a full build also prerenders `llms.txt` and `llms-full.txt`, which dev mode does not catch).
 - Runtime env vars visible in the repo:
   - `PUBLIC_URL`

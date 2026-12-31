@@ -1,6 +1,6 @@
 <template>
-  <PopoverRoot data-slot="popover" v-bind="forwarded">
-    <slot />
+  <PopoverRoot v-slot="slotProps" data-slot="popover" v-bind="forwarded">
+    <slot v-bind="slotProps" />
   </PopoverRoot>
 </template>
 
@@ -20,6 +20,6 @@
 
   defineSlots<{
     /** Trigger and content. */
-    default?: () => any;
+    default?: (props: { open: boolean; close: () => void }) => any;
   }>();
 </script>

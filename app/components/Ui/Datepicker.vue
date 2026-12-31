@@ -48,7 +48,10 @@
     >(),
     { trimWeeks: true }
   );
-  defineExpose({ datepickerRef });
+  defineExpose({
+    /** The v-calendar date picker instance. */
+    datepickerRef,
+  });
 
   defineSlots<{
     /**

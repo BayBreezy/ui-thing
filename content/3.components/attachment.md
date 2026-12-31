@@ -478,7 +478,7 @@ Add an `UiAttachmentTrigger` to make the whole card open a link or dialog. It fi
 
 ## Accessibility
 
-`UiAttachmentAction` renders a [`Button`](/docs/components/button), and `UiAttachmentTrigger` renders a real `<button>` (or your element via `as-child`). Follow the guidance below so both are operable and announced.
+`UiAttachmentAction` renders a [`Button`](/components/button), and `UiAttachmentTrigger` renders a real `<button>` (or your element via `as-child`). Follow the guidance below so both are operable and announced.
 
 ### Label icon-only actions
 
@@ -572,7 +572,7 @@ A container for one or more actions, aligned to the end of the attachment.
 
 ### AttachmentAction
 
-An action button. Renders a [`Button`](/docs/components/button) and accepts Vue fallthrough attributes such as `aria-label`.
+An action button. Renders a [`Button`](/components/button) and accepts Vue fallthrough attributes such as `aria-label`.
 
 | Prop      | Type                          | Default     | Description                                |
 | --------- | ------------------------------ | ----------- | --------------------------------------------- |

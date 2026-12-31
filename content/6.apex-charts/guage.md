@@ -194,8 +194,7 @@ description: Gauge charts display a single value within a defined range, making 
                   ? 'text-yellow-500'
                   : 'text-emerald-500',
             ]"
-            >{{ getStateRangeText }}</span
-          >range <Icon name="lucide:cpu" class="size-4" />
+            >{{ getStateRangeText }}</span>range <Icon name="lucide:cpu" class="size-4" />
         </div>
         <div class="text-muted-foreground leading-none">
           Monitor for spikes during intensive tasks

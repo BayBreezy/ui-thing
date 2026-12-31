@@ -56,12 +56,19 @@
   } = useProvideCarousel(props, emits);
 
   defineExpose({
+    /** Whether there is a next slide. */
     canScrollNext,
+    /** Whether there is a previous slide. */
     canScrollPrev,
+    /** The Embla API, `undefined` until mounted. */
     carouselApi,
+    /** Template ref of the Embla viewport. */
     carouselRef,
+    /** Direction of the carousel. */
     orientation: props.orientation,
+    /** Scrolls to the next slide. */
     scrollNext,
+    /** Scrolls to the previous slide. */
     scrollPrev,
   });
 

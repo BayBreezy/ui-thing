@@ -1,17 +1,24 @@
 <template>
   <ListboxRoot
+    ref="root"
+    v-slot="slotProps"
     cmdk-root
     v-bind="forwarded"
     :class="styles({ class: normalizeClass(props.class) || undefined })"
     data-slot="command"
   >
-    <slot />
+    <slot v-bind="slotProps" />
   </ListboxRoot>
 </template>
 <script lang="ts">
   import { reactiveOmit } from "@vueuse/core";
   import { createContext, ListboxRoot, useFilter, useForwardPropsEmits } from "reka-ui";
-  import type { ListboxRootEmits, ListboxRootProps } from "reka-ui";
+  import type {
+    ListboxRootEmits,
+    ListboxRootProps,
+    AcceptableValue,
+    ListboxHighlightItemOptions,
+  } from "reka-ui";
   import { normalizeClass } from "vue";
   import type { HTMLAttributes } from "vue";
 
@@ -110,8 +117,33 @@
   );
   provideCommandContext({ allItems, allGroups, filterState });
 
+  const root = useTemplateRef<{
+    highlightedElement: HTMLElement | null;
+    highlightItem: (value: AcceptableValue, options?: ListboxHighlightItemOptions) => void;
+    highlightFirstItem: () => void;
+    highlightSelected: (event?: Event, scroll?: boolean) => Promise<void>;
+    getItems: (
+      includeDisabledItem?: boolean
+    ) => Array<{ ref: HTMLElement; value: AcceptableValue }>;
+  }>("root");
+
+  defineExpose({
+    /** The highlighted option element. */
+    highlightedElement: computed(() => root.value?.highlightedElement),
+    /** Highlights the option with this value. */
+    highlightItem: (value: AcceptableValue, options?: ListboxHighlightItemOptions) =>
+      root.value?.highlightItem?.(value, options),
+    /** Highlights the first option. */
+    highlightFirstItem: () => root.value?.highlightFirstItem?.(),
+    /** Highlights the selected option. */
+    highlightSelected: (event?: Event, scroll?: boolean) =>
+      root.value?.highlightSelected?.(event, scroll),
+    /** The rendered options with their values, in DOM order. */
+    getItems: (includeDisabledItem?: boolean) => root.value?.getItems(includeDisabledItem) ?? [],
+  });
+
   defineSlots<{
     /** Input and list. */
-    default?: () => any;
+    default?: (props: { modelValue: ListboxRootProps["modelValue"] }) => any;
   }>();
 </script>

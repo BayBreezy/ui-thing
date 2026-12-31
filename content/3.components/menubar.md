@@ -362,12 +362,7 @@ Use `variant="destructive"` on `UiMenubarItem` to highlight dangerous or irrever
           <UiMenubarItem title="Manage Roles" icon="lucide:shield" />
           <UiMenubarSeparator />
           <UiMenubarItem title="Leave Team" icon="lucide:log-out" variant="destructive" />
-          <UiMenubarItem
-            title="Disband Team"
-            icon="lucide:users-x"
-            variant="destructive"
-            disabled
-          />
+          <UiMenubarItem title="Disband Team" icon="lucide:user-x" variant="destructive" disabled />
         </UiMenubarContent>
       </UiMenubarMenu>
 

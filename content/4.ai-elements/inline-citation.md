@@ -108,13 +108,13 @@ description: A source in the sentence that opens on hover.
 
 ::
 
-Inline Citation is a source that sits in the sentence it supports. It is a [Hover Card](/components/hover-card) on a [Button](/components/button).
+Inline Citation is a source that sits in the sentence it supports. It is a [Hover Card](/components/hovercard) on a [Button](/components/button).
 
 To show a list of sources after the reply, use [Sources](/ai-elements/sources).
 
 ## Installation
 
-Inline Citation is built with the [Hover Card](/components/hover-card) and [Button](/components/button) components.
+Inline Citation is built with the [Hover Card](/components/hovercard) and [Button](/components/button) components.
 
 :prose-pm-x{command="ui-thing@latest add hover-card button"}
 

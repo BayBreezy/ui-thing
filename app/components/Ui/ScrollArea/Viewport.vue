@@ -1,5 +1,6 @@
 <template>
   <ScrollAreaViewport
+    ref="root"
     data-slot="scroll-area-viewport"
     v-bind="forwarded"
     :class="styles({ class: normalizeClass(props.class) || undefined })"
@@ -23,6 +24,13 @@
   const forwarded = reactiveOmit(props, "class");
   const styles = tv({
     base: "focus-visible:ring-ring/50 size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:outline-1",
+  });
+
+  const root = useTemplateRef<InstanceType<typeof ScrollAreaViewport>>("root");
+
+  defineExpose({
+    /** The element that scrolls. */
+    viewportElement: computed(() => root.value?.viewportElement),
   });
 
   defineSlots<{

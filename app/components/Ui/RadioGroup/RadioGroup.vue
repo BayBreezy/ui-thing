@@ -1,10 +1,11 @@
 <template>
   <RadioGroupRoot
+    v-slot="slotProps"
     data-slot="radio-group"
     v-bind="forwarded"
     :class="styles({ class: normalizeClass(props.class) || undefined })"
   >
-    <slot />
+    <slot v-bind="slotProps" />
   </RadioGroupRoot>
 </template>
 
@@ -42,6 +43,6 @@
 
   defineSlots<{
     /** Items and their labels. */
-    default?: () => any;
+    default?: (props: { modelValue: RadioGroupRootProps["modelValue"] }) => any;
   }>();
 </script>

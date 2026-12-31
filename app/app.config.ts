@@ -4,7 +4,7 @@ export default defineAppConfig({
   docd: {
     github: {
       repo: repoBase,
-      branch: "main",
+      branch: "v2",
       contentDir: "content",
     },
     ui: {

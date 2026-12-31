@@ -1,11 +1,12 @@
 <template>
   <NavigationMenuRoot
+    v-slot="slotProps"
     data-slot="navigation-menu"
     :class="styles({ class: normalizeClass(props.class) || undefined })"
     v-bind="forwarded"
     :data-viewport="viewport"
   >
-    <slot />
+    <slot v-bind="slotProps" />
     <slot name="viewport">
       <UiNavigationMenuViewport v-if="viewport" />
     </slot>
@@ -52,7 +53,7 @@
 
   defineSlots<{
     /** The list. */
-    default?: () => any;
+    default?: (props: { modelValue: string }) => any;
     /** Replaces the shared viewport. */
     viewport?: () => any;
   }>();

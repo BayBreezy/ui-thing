@@ -1,6 +1,6 @@
 <template>
-  <AlertDialogRoot data-slot="alert-dialog" v-bind="forwarded">
-    <slot>
+  <AlertDialogRoot v-slot="slotProps" data-slot="alert-dialog" v-bind="forwarded">
+    <slot v-bind="slotProps">
       <slot name="trigger">
         <UiAlertDialogTrigger v-if="triggerText" as-child>
           <UiButton variant="outline">{{ triggerText }}</UiButton>
@@ -71,7 +71,7 @@
      * Replaces the trigger and content. Compose `UiAlertDialogTrigger` and `UiAlertDialogContent`
      * here.
      */
-    default?: () => any;
+    default?: (props: { open: boolean; close: () => void }) => any;
     /** Replaces the trigger button made from `triggerText`. */
     trigger?: () => any;
     /** Replaces the whole dialog panel. */

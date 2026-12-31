@@ -138,7 +138,10 @@
     },
   });
 
-  defineExpose({ dropZoneRef });
+  defineExpose({
+    /** The drop zone element. */
+    dropZoneRef,
+  });
 
   defineSlots<{
     /** Replaces everything inside the drop zone. */

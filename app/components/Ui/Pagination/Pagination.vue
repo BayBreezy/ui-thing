@@ -1,12 +1,13 @@
 <template>
   <PaginationRoot
+    v-slot="slotProps"
     role="navigation"
     aria-label="pagination"
     data-slot="pagination"
     v-bind="forwarded"
     :class="styles({ class: normalizeClass(props.class) || undefined })"
   >
-    <slot>
+    <slot v-bind="slotProps">
       <UiPaginationList v-slot="{ items }">
         <slot name="first"><UiPaginationFirst as-child :icon="firstIcon" /> </slot>
         <slot name="prev"><UiPaginationPrev as-child :icon="prevIcon" /> </slot>
@@ -83,7 +84,7 @@
 
   defineSlots<{
     /** Replaces all controls. */
-    default?: () => any;
+    default?: (props: { page: number; pageCount: number }) => any;
     /** Replaces the first page button. */
     first?: () => any;
     /** Replaces the previous button. */

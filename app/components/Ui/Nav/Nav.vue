@@ -85,7 +85,10 @@
 
   const navRef = useTemplateRef("navRef");
 
-  defineExpose({ navRef });
+  defineExpose({
+    /** The `<nav>` element. */
+    navRef,
+  });
 
   withDefaults(defineProps<NavbarProps>(), {
     intent: "default",

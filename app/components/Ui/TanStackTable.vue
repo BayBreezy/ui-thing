@@ -35,7 +35,7 @@
                     ]"
                     @click="header.column.getToggleSortingHandler()?.($event)"
                   >
-                    <FlexRender :header="header" />
+                    <FlexRender v-if="header.column.columnDef.header" :header="header" />
                     <UiTooltip>
                       <UiTooltipTrigger>
                         <Icon
@@ -64,7 +64,7 @@
                     </UiTooltip>
                   </div>
                   <div v-else class="flex items-center gap-2">
-                    <FlexRender :header="header" />
+                    <FlexRender v-if="header.column.columnDef.header" :header="header" />
                   </div>
                   <UiTooltip>
                     <UiDropdownMenu v-if="shouldShowColumnPinButton(header.column)">
@@ -817,15 +817,25 @@
   });
 
   defineExpose({
+    /** The TanStack Table instance. */
     table,
+    /** Sorting state. */
     sorting,
+    /** Column filter state. */
     columnFilters,
+    /** Which columns are visible. */
     columnVisibility,
+    /** Which rows are selected. */
     rowSelection,
+    /** The global search value. */
     globalFilter,
+    /** Page index and page size. */
     pagination,
+    /** Which rows are expanded. */
     expanded,
+    /** Rows pinned to the top or bottom. */
     rowPinning,
+    /** Columns pinned to the left or right. */
     columnPinning,
   });
 

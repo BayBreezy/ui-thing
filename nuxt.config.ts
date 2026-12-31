@@ -4,7 +4,42 @@ import { TYPESET_FONTS } from "./app/utils/typeset/fonts";
 export default defineNuxtConfig({
   extends: ["@baybreezy/docd"],
   devtools: { enabled: true },
-  nitro: { experimental: { asyncContext: true } },
+  nitro: {
+    experimental: { asyncContext: true },
+    prerender: {
+      // Render the docs and changelog to HTML at build time by following their links. `PUBLIC_URL`
+      // and `GA_ID` are therefore baked in when the app is built.
+      crawlLinks: true,
+      routes: ["/", "/changelog"],
+      // These depend on the query string, the visitor or the request, so they stay server rendered.
+      ignore: [
+        "/api",
+        "/mcp",
+        "/block-renderer",
+        "/typeset",
+        "/preview",
+        "/colors",
+        // Demos on these pages show the current date, which prerendering would freeze.
+        "/apex-charts/funnel",
+        "/apex-charts/heatmap",
+        "/apex-charts/slope",
+        "/apex-charts/treemaps",
+        "/components/datefield",
+        "/components/datepicker",
+        "/components/timeline",
+        "/examples/cards",
+        "/forms/form-builder",
+        "/forms/veedatefield",
+      ],
+    },
+  },
+  experimental: {
+    // Build the route table once instead of once per request. Nothing here calls
+    // `router.addRoute()`; add routes with the `pages:extend` hook.
+    staticRoutes: true,
+    // `staticRoutes` turns this on, but the docs catch-all page matches every path, so it can't work.
+    early404: false,
+  },
   sourcemap: { server: false, client: false },
   modules: [
     "@yuta-inoue-ph/nuxt-vcalendar",
@@ -27,6 +62,14 @@ export default defineNuxtConfig({
     "~/assets/css/full-calendar.css",
     "~/assets/css/tailwind.css",
   ],
+  icon: {
+    // Keep icons out of the entry JavaScript (about 360 KB with every scanned icon). They come from
+    // the `@iconify-json/*` packages through the app's own icon endpoint.
+    clientBundle: { scan: false },
+    // Prerendering renders many pages at once, and the first read of a large icon set can take more
+    // than the default 2 seconds. A timeout leaves the icon out of the HTML.
+    fetchTimeout: 15000,
+  },
   llms: {
     domain: process.env.PUBLIC_URL || "https://uithing.com",
     description: SEO.SITE_DESCRIPTION,
@@ -155,8 +198,6 @@ export default defineNuxtConfig({
         include: [
           "@baybreezy/file-extension-icon",
           "@iconify/utils",
-          "@vue/devtools-core",
-          "@vue/devtools-kit",
           "@vueuse/integrations/useFuse.js",
           "lodash-es",
           "mermaid",

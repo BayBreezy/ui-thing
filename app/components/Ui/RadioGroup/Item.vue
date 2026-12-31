@@ -1,10 +1,11 @@
 <template>
   <RadioGroupItem
+    v-slot="slotProps"
     data-slot="radio-group-item"
     v-bind="forwarded"
     :class="styles({ class: normalizeClass(props.class) || undefined })"
   >
-    <slot>
+    <slot v-bind="slotProps">
       <UiRadioGroupIndicator :icon="props.icon" />
     </slot>
   </RadioGroupItem>
@@ -31,6 +32,6 @@
 
   defineSlots<{
     /** Replaces the indicator. */
-    default?: () => any;
+    default?: (props: { checked: boolean; required: boolean; disabled: boolean }) => any;
   }>();
 </script>

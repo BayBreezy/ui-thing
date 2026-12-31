@@ -1,10 +1,11 @@
 <template>
   <MenubarRoot
+    v-slot="slotProps"
     data-slot="menubar"
     v-bind="forwarded"
     :class="styles({ class: normalizeClass(props.class) || undefined })"
   >
-    <slot />
+    <slot v-bind="slotProps" />
   </MenubarRoot>
 </template>
 
@@ -43,6 +44,6 @@
 
   defineSlots<{
     /** `UiMenubarMenu`s. */
-    default?: () => any;
+    default?: (props: { modelValue: string }) => any;
   }>();
 </script>

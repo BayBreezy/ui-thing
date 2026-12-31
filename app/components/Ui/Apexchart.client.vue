@@ -251,7 +251,10 @@
 
   const forwarded = useForwardPropsEmits(props, emits);
 
-  defineExpose({ chart });
+  defineExpose({
+    /** The ApexCharts instance, `null` until the chart is created. */
+    chart,
+  });
 </script>
 
 <style scoped>

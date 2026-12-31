@@ -37,8 +37,8 @@
      * **Types:**
      *
      * - `string`
-     * - `{ name: string; pull?: boolean | "clone" | string[]; put?: boolean | string[]; revertClone?:
-     *   boolean; };`
+     * - `{ name: string; pull?: boolean | "clone" | string[]; put?: boolean | string[];
+     *   revertClone?: boolean; };`
      *
      * **Example (string):**
      *

@@ -241,13 +241,13 @@ The default orientation of the Navigation Menu is horizontal.
                   </a>
                 </UiNavigationMenuLink>
               </li>
-              <ListItem href="/docs" title="Introduction">
+              <ListItem href="/getting-started/introduction" title="Introduction">
                 Re-usable components built using Radix UI and Tailwind CSS.
               </ListItem>
-              <ListItem href="/docs/installation" title="Installation">
+              <ListItem href="/getting-started/setup" title="Installation">
                 How to install dependencies and structure your app.
               </ListItem>
-              <ListItem href="/docs/primitives/typography" title="Typography">
+              <ListItem href="/components/heading" title="Typography">
                 Styles for headings, paragraphs, lists...etc
               </ListItem>
             </ul>
@@ -267,7 +267,7 @@ The default orientation of the Navigation Menu is horizontal.
         </UiNavigationMenuItem>
         <UiNavigationMenuItem>
           <UiNavigationMenuLink as-child :class="navigationMenuTriggerStyle()">
-            <NuxtLink href="/docs">Docs</NuxtLink>
+            <NuxtLink href="/getting-started/introduction">Docs</NuxtLink>
           </UiNavigationMenuLink>
         </UiNavigationMenuItem>
         <UiNavigationMenuItem>
@@ -353,35 +353,35 @@ The default orientation of the Navigation Menu is horizontal.
   const components: { title: string; href: string; description: string }[] = [
     {
       title: "Alert Dialog",
-      href: "/docs/primitives/alert-dialog",
+      href: "/components/alertdialog",
       description:
         "A modal dialog that interrupts the user with important content and expects a response.",
     },
     {
       title: "Hover Card",
-      href: "/docs/primitives/hover-card",
+      href: "/components/hovercard",
       description: "For sighted users to preview content available behind a link.",
     },
     {
       title: "Progress",
-      href: "/docs/primitives/progress",
+      href: "/components/progress",
       description:
         "Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.",
     },
     {
       title: "Scroll-area",
-      href: "/docs/primitives/scroll-area",
+      href: "/components/scrollarea",
       description: "Visually or semantically separates content.",
     },
     {
       title: "Tabs",
-      href: "/docs/primitives/tabs",
+      href: "/components/tabs",
       description:
         "A set of layered sections of content—known as tab panels—that are displayed one at a time.",
     },
     {
       title: "Tooltip",
-      href: "/docs/primitives/tooltip",
+      href: "/components/tooltip",
       description:
         "A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.",
     },

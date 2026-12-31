@@ -994,18 +994,30 @@
     syncVModel: true,
   });
 
+  // Read the ref when a member is used: it is still empty while `setup` runs.
   defineExpose({
-    multiselect: multiselect.value,
-    open: multiselect.value?.open,
-    close: multiselect.value?.close,
-    select: multiselect.value?.select,
-    deselect: multiselect.value?.deselect,
-    remove: multiselect.value?.remove,
-    selectAll: multiselect.value?.selectAll,
-    clear: multiselect.value?.clear,
-    clearSearch: multiselect.value?.clearSearch,
-    refreshOptions: multiselect.value?.refreshOptions,
-    setPointer: multiselect.value?.setPointer,
+    /** The `@vueform/multiselect` instance. */
+    multiselect: computed(() => multiselect.value),
+    /** Opens the options dropdown. */
+    open: () => multiselect.value?.open(),
+    /** Closes the options dropdown. */
+    close: () => multiselect.value?.close(),
+    /** Selects an option. */
+    select: (option: any) => multiselect.value?.select(option),
+    /** Deselects an option. */
+    deselect: (option: any) => multiselect.value?.deselect(option),
+    /** Alias of `deselect`. */
+    remove: (option: any) => multiselect.value?.remove(option),
+    /** Selects all options in `multiple` and `tags` modes. */
+    selectAll: () => multiselect.value?.selectAll(),
+    /** Deselects all options. */
+    clear: () => multiselect.value?.clear(),
+    /** Clears the search text. */
+    clearSearch: () => multiselect.value?.clearSearch(),
+    /** Loads async options again. */
+    refreshOptions: (callback?: () => void) => multiselect.value?.refreshOptions(callback),
+    /** Sets the highlighted option. */
+    setPointer: (option: any) => multiselect.value?.setPointer(option),
   });
 
   defineSlots<MultiselectSlots>();

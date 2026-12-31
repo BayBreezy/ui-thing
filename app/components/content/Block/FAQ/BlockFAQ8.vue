@@ -65,16 +65,14 @@
             <template v-for="(part, index) in split(faq.question)" :key="index"
               ><mark v-if="part.hit" class="bg-primary/20 text-foreground rounded px-0.5">{{
                 part.text
-              }}</mark
-              ><template v-else>{{ part.text }}</template></template
+              }}</mark><template v-else>{{ part.text }}</template></template
             >
           </h3>
           <p class="text-muted-foreground mt-1.5 text-sm leading-relaxed">
             <template v-for="(part, index) in split(faq.answer)" :key="index"
               ><mark v-if="part.hit" class="bg-primary/20 text-foreground rounded px-0.5">{{
                 part.text
-              }}</mark
-              ><template v-else>{{ part.text }}</template></template
+              }}</mark><template v-else>{{ part.text }}</template></template
             >
           </p>
         </li>

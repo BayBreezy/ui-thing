@@ -1,6 +1,6 @@
 <template>
-  <DropdownMenuSub data-slot="dropdown-menu-sub" v-bind="forwarded">
-    <slot />
+  <DropdownMenuSub v-slot="slotProps" data-slot="dropdown-menu-sub" v-bind="forwarded">
+    <slot v-bind="slotProps" />
   </DropdownMenuSub>
 </template>
 
@@ -14,6 +14,6 @@
 
   defineSlots<{
     /** `UiDropdownMenuSubTrigger` and `UiDropdownMenuSubContent`. */
-    default?: () => any;
+    default?: (props: { open: boolean }) => any;
   }>();
 </script>

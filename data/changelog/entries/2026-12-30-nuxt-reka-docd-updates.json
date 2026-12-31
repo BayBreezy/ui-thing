@@ -1,0 +1,15 @@
+{
+  "slug": "2026-12-30-nuxt-reka-docd-updates",
+  "date": "2026-12-30",
+  "title": "Faster Docs, Reka UI 2.13 and Fuller Component APIs",
+  "category": "update",
+  "tags": ["dependencies", "performance", "reka-ui", "slots", "accessibility"],
+  "summary": "Docs pages are now built ahead of time, dependencies are up to date, and more components pass through their slot props and methods.",
+  "body": "- **Faster docs**: documentation pages and the changelog are rendered when the site is built, so they load almost instantly.\n- **Slot props**: components such as [Dialog](/components/dialog), [Popover](/components/popover), [Dropdown Menu](/components/dropdownmenu), [Tabs](/components/tabs) and [Command](/components/command) now pass their state to the default slot, for example `v-slot=\"{ open, close }\"`.\n- **Template ref methods**: [Stepper](/components/stepper), [Combobox](/components/combobox), [Listbox](/components/listbox), [Splitter](/components/splitter) and others now expose their methods. `get-component` and `/api/components/<name>` list them under `exposed`.\n- **Fixes**: `UiVeeMultiSelect` exposed methods now work, `UiCommandItem` no longer crashes outside a group, [TanStack Table](/components/tanstacktable) no longer causes a hydration warning for empty headers, and `UiKbdGroup` renders a `<span>` by default.\n- **Dependencies**: Nuxt docs layer 0.5.4, Reka UI 2.13, and minor updates elsewhere. With Reka 2.13, Escape now calls `preventDefault()`, a NumberField joins a surrounding Field, and an impossible date is kept until the input loses focus.\n\nRun `ui-thing diff <name>` to compare your copy of a component with the new one.",
+  "links": [
+    {
+      "label": "Components",
+      "href": "/components/accordion"
+    }
+  ]
+}

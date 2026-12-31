@@ -55,7 +55,7 @@
     >
       Changelog
       <span
-        v-if="hasUnread"
+        v-if="mounted && hasUnread"
         class="bg-primary absolute -top-0.5 -right-2 size-1.5 rounded-full"
         aria-hidden="true"
       />
@@ -78,6 +78,8 @@
 <script lang="ts" setup>
   const route = useRoute();
   const { hasUnread } = useChangelogViewed();
+  // The server can't know what this visitor has read, so show the dot only in the browser.
+  const mounted = useMounted();
   const externalProjects = [
     { name: "Settings Dashboard", link: "https://settings-dash.behonbaker.com/" },
     { name: "ETag Topup UI", link: "https://etag-ui.behonbaker.com/" },

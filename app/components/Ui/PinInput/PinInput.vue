@@ -1,10 +1,11 @@
 <template>
   <PinInputRoot
+    v-slot="slotProps"
     data-slot="pin-input"
     v-bind="forwarded"
     :class="styles({ class: normalizeClass(props.class) || undefined })"
   >
-    <slot>
+    <slot v-bind="slotProps">
       <template v-for="(input, k) in inputCount" :key="k">
         <UiPinInputInput :aria-invalid :index="k" />
         <template v-if="k < inputCount - 1">
@@ -59,6 +60,6 @@
 
   defineSlots<{
     /** Replaces the boxes and separators. */
-    default?: () => any;
+    default?: (props: { modelValue: PinInputRootProps["modelValue"] }) => any;
   }>();
 </script>

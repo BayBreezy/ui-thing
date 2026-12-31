@@ -1,10 +1,11 @@
 <template>
   <ToggleGroupItem
+    v-slot="slotProps"
     data-slot="toggle-group-item"
     v-bind="forwarded"
     :class="toggleStyles({ class: normalizeClass(props.class) || undefined, size, variant })"
   >
-    <slot>
+    <slot v-bind="slotProps">
       <Icon v-if="icon" class="size-4" :name="icon" />
     </slot>
   </ToggleGroupItem>
@@ -35,6 +36,11 @@
 
   defineSlots<{
     /** Replaces the icon. */
-    default?: () => any;
+    default?: (props: {
+      modelValue: boolean;
+      state: "on" | "off";
+      pressed: boolean;
+      disabled: boolean;
+    }) => any;
   }>();
 </script>

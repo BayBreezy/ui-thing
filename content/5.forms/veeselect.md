@@ -3,7 +3,7 @@ title: VeeSelect
 description: A select component that uses the composition API provided by Vee-Validate to perform validation.
 links:
   - title: Native Select Source
-    href: /components/nativeselect
+    href: /components/select-native
     icon: lucide:arrow-down-square
 ---
 

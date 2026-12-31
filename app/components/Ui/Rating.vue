@@ -267,5 +267,12 @@
     emit("starHover", null);
   };
 
-  defineExpose({ displayRating, starWidths, modelValue });
+  defineExpose({
+    /** The rating shown, which follows the pointer on hover. */
+    displayRating,
+    /** Fill of each star, from 0 to 100. */
+    starWidths,
+    /** The selected rating. */
+    modelValue,
+  });
 </script>

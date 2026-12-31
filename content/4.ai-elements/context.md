@@ -66,11 +66,11 @@ description: How much of the context window the conversation has used.
 
 ::
 
-Context shows how much of the model's context window the conversation has used. It is a [Hover Card](/components/hover-card) with a [Progress](/components/progress) bar.
+Context shows how much of the model's context window the conversation has used. It is a [Hover Card](/components/hovercard) with a [Progress](/components/progress) bar.
 
 ## Installation
 
-Context is built with the [Hover Card](/components/hover-card) and [Progress](/components/progress) components.
+Context is built with the [Hover Card](/components/hovercard) and [Progress](/components/progress) components.
 
 :prose-pm-x{command="ui-thing@latest add hover-card progress"}
 

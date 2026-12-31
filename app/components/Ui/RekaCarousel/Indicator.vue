@@ -1,10 +1,11 @@
 <template>
   <CarouselIndicator
+    v-slot="slotProps"
     data-slot="reka-carousel-indicator"
     v-bind="forwarded"
     :class="styles({ class: normalizeClass(props.class) || undefined })"
   >
-    <slot />
+    <slot v-bind="slotProps" />
   </CarouselIndicator>
 </template>
 
@@ -29,6 +30,6 @@
 
   defineSlots<{
     /** Usually empty. */
-    default?: () => any;
+    default?: (props: { active: boolean }) => any;
   }>();
 </script>

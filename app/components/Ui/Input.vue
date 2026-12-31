@@ -108,5 +108,8 @@
     }
   });
 
-  defineExpose({ inputRef });
+  defineExpose({
+    /** The `<input>` element, for example to focus it. */
+    inputRef,
+  });
 </script>

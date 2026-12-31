@@ -52,7 +52,6 @@
     {
       accessorKey: "description",
       header: "Description",
-      footer: () => "",
     },
     {
       accessorKey: "quantity",
