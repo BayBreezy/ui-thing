@@ -9,6 +9,7 @@
   },
   "type": "module",
   "scripts": {
+    "audit:mcp": "npx --yes agent-config-guard@0.1.2 scan .mcp.json --fail-on warning",
     "analyze": "NODE_OPTIONS=--max_old_space_size=14000 nuxt analyze",
     "automd": "nlx automd@latest --input '**/*.md' --watch",
     "build": "NODE_OPTIONS=--max_old_space_size=14000 nuxt build",
