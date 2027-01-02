@@ -2,7 +2,7 @@
   "mcpServers": {
     "ui-thing": {
       "command": "npx",
-      "args": ["mcp-remote", "https://uithing.com/mcp"]
+      "args": ["mcp-remote@0.21.4", "https://uithing.com/mcp"]
     }
   }
 }
